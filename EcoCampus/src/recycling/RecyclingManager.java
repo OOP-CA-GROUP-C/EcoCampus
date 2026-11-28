@@ -32,7 +32,13 @@ public class RecyclingManager implements Serializable{
     //adding records
     public void addRecord(RecyclingRecord record){
         if(record != null){
-            record.setId(records.size() + 1);
+            int id = 0;
+            for(RecyclingRecord r :  records){
+                if(r.getId() > id){
+                    id = r.getId();
+                }
+            }
+            record.setId(id + 1);
             records.add(record);
         }else{
             System.out.println("Error!! you have'nt entered anything");
@@ -48,7 +54,18 @@ public class RecyclingManager implements Serializable{
     public ArrayList<RecyclingRecord> searchByMaterial(String material){
         ArrayList<RecyclingRecord> temp = new ArrayList<>();
         for(RecyclingRecord r : records){
-            if(r.getMaterial() != null && r.getMaterial().equalsIgnoreCase(material)){
+            if(r.getMaterial().equalsIgnoreCase(material)){
+                temp.add(r);
+            }
+        }
+        return temp;
+    }
+    
+    //searching by id
+    public ArrayList<RecyclingRecord> searchById(int id){
+        ArrayList<RecyclingRecord> temp = new ArrayList<>();
+        for(RecyclingRecord r : records){
+            if(r.getId() == id){
                 temp.add(r);
             }
         }
