@@ -11,7 +11,7 @@ import java.io.Serializable;
  * @author Shan Narayanan
  */
 public class CanRecord extends RecyclingRecord implements Serializable, RecyclingOperations{
-    //decalre variables
+    //declare variables
     private double pointsPerKg, points;
     private String material;
     private boolean crushed;
@@ -25,7 +25,7 @@ public class CanRecord extends RecyclingRecord implements Serializable, Recyclin
         material = "Can";
     }
 
-    //constructor
+    //defalut constructor
     public CanRecord() {
        pointsPerKg = 5.0;
        material = "Can";

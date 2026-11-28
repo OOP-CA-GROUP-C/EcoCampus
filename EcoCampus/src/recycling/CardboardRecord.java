@@ -22,7 +22,7 @@ public class CardboardRecord extends PaperRecord implements Serializable{
         material = "Cardboard";
     }
 
-    //defalut constructor
+    //default constructor
     public CardboardRecord() {
         material = "Cardboard";
     }

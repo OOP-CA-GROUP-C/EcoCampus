@@ -11,7 +11,7 @@ import java.io.Serializable;
  * @author Shan Narayanan
  */
 public class BottleRecord extends PlasticRecord implements Serializable{
-    //declaring variables
+    //declare variables
     private boolean capOn;
     private String material;
 

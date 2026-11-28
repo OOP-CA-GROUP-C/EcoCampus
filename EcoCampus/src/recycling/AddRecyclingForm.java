@@ -296,7 +296,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
     }
     
     private void loadIndex(){
-        displayTA.setText("Index (Points per Kg) \nPlastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan(crushed):5.0 \nCan(not crushed):7.0");
+        displayTA.setText("Index (Points per Kg) \nPlastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan:5.0 (+2 bonus if crushed)");
     }
     
     private void materialCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialCBActionPerformed
@@ -446,7 +446,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
            }
        }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, "You have entered a invalid weight");
-            displayTA.setText("Record was not added! \nInvaild Weight \nCick Clear and Try Again!");
+            displayTA.setText("Record was not added! \nInvalid Weight \nClick Clear and Try Again!");
         }
         
     }//GEN-LAST:event_saveRecordBTNActionPerformed

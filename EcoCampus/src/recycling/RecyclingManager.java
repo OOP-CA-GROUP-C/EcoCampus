@@ -81,7 +81,7 @@ public class RecyclingManager implements Serializable{
         for(RecyclingRecord r : records){
             if(r.getId() == id){
                 records.remove(r);
-                JOptionPane.showMessageDialog(null, "You have succesfully deleted that record!");
+                JOptionPane.showMessageDialog(null, "You have successfully deleted that record!");
                 count += 1;
                 break;
             }
@@ -106,7 +106,7 @@ public class RecyclingManager implements Serializable{
            
            oStream.close();
        }catch(IOException e){
-           System.out.println("Errror!!");
+           System.out.println("Error!!"+e);
        }
     }
     

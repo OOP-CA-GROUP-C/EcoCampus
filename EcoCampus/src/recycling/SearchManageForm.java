@@ -246,7 +246,7 @@ public class SearchManageForm extends javax.swing.JFrame{
                 manager.writeToFile();
                 loadRecords(manager.getRecords());
             }catch(NumberFormatException e){
-                JOptionPane.showMessageDialog(null, "You have entered the id in a ivalid formate which is a number");
+                JOptionPane.showMessageDialog(null, "You have entered the id in a invalid format(Enter number)");
             }
         }else{
             JOptionPane.showMessageDialog(null, "You haven't entered any value!");
