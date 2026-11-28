@@ -17,6 +17,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
      */
     public SurplusDashboard() {
         initComponents();
+        loadDashboardStats();
     }
 
     /**
@@ -88,7 +89,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
         moneySavedLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         moneySavedLBL.setText("Money Saved");
 
-        moneySavedNum.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        moneySavedNum.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         moneySavedNum.setText("-----");
 
         moneyLBL.setText("Estimated student savings");
@@ -119,7 +120,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
                 .addComponent(moneySavedNum)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(moneyLBL)
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         jPanel4.setBackground(new java.awt.Color(229, 230, 230));
@@ -128,7 +129,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
         totalClaimedLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         totalClaimedLBL.setText("Total Claimed");
 
-        totalClaimedNum.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        totalClaimedNum.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         totalClaimedNum.setText("---");
 
         totalLBL.setText("meals successfully saved");
@@ -168,7 +169,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
         wastePreventedLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         wastePreventedLBL.setText("Waste Prevented");
 
-        wastePreventedNum.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        wastePreventedNum.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         wastePreventedNum.setText("-----");
 
         wasteLBL.setText("Food diverted from landfill");
@@ -198,7 +199,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
                 .addComponent(wastePreventedNum)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(wasteLBL)
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jPanel6.setBackground(new java.awt.Color(231, 230, 230));
@@ -207,7 +208,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
         activeListingsLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         activeListingsLBL.setText("Active Listings");
 
-        activeListingsNum.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        activeListingsNum.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         activeListingsNum.setText("---");
 
         activeLBL.setText("items waiting to be claimed");
@@ -254,19 +255,16 @@ public class SurplusDashboard extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(headerPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(backMainBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(29, 29, 29)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addGap(29, 29, 29)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(backMainBTN, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(34, 34, 34))
         );
         layout.setVerticalGroup(
@@ -278,10 +276,10 @@ public class SurplusDashboard extends javax.swing.JFrame {
                     .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(backMainBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
