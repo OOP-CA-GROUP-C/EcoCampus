@@ -148,4 +148,13 @@ public class SurplusManager implements SurplusOperations {
         nextId = maxId + 1;
     }
     
+    public SurplusItem findListingById(int id) {
+        for (SurplusItem item : listings) {
+            if (item.getId() == id) {
+                return item;
+            }
+        }
+        return null;
+    }
+    
 }
