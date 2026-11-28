@@ -240,10 +240,14 @@ public class SearchManageForm extends javax.swing.JFrame{
         // TODO add your handling code here:
         String input = JOptionPane.showInputDialog(null, "Enter the id of the record to delete:");
         if(input != null){
-            int id = Integer.parseInt(input);
-            manager.deleteRecord(id);
-            manager.writeToFile();
-            loadRecords(manager.getRecords());
+            try{
+                int id = Integer.parseInt(input);
+                manager.deleteRecord(id);
+                manager.writeToFile();
+                loadRecords(manager.getRecords());
+            }catch(NumberFormatException e){
+                JOptionPane.showMessageDialog(null, "You have entered the id in a ivalid formate which is a number");
+            }
         }else{
             JOptionPane.showMessageDialog(null, "You haven't entered any value!");
         }
