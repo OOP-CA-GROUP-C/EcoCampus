@@ -349,100 +349,105 @@ public class AddRecyclingForm extends javax.swing.JFrame implements Serializable
         }
         
         double weight;
-        
+        try{
             weight = Double.parseDouble(weightTF.getText());
-        if(weight > 0){
-            if(material.equals("Plastic")){
-                PlasticRecord p = new PlasticRecord();
-                p.setWeightKg(weight);
-                manager.addRecord(p);
-                pointsTF.setText("" + p.computePoints());
-                manager.writeToFile();
-                displayTA.setText("Record added! Points:" + p.computePoints());
-            }else if(material.equals("Paper")){
-                PaperRecord pa = new PaperRecord();
-                pa.setWeightKg(weight);
-                manager.addRecord(pa);
-                pointsTF.setText("" + pa.computePoints());
-                manager.writeToFile();
-                displayTA.setText("Record added! Points:" + pa.computePoints());
-            }else if(material.equals("NewsPaper")){
-                boolean bundled;
-                if(trueBTN.isSelected()) {
-                    bundled = true;
-                }else if (falseBTN.isSelected()) {
-                    bundled = false;
+
+            if(weight > 0){
+                if(material.equals("Plastic")){
+                    PlasticRecord p = new PlasticRecord();
+                    p.setWeightKg(weight);
+                    manager.addRecord(p);
+                    pointsTF.setText("" + p.computePoints());
+                    manager.writeToFile();
+                    displayTA.setText("Record added! Points:" + p.computePoints());
+                }else if(material.equals("Paper")){
+                    PaperRecord pa = new PaperRecord();
+                    pa.setWeightKg(weight);
+                    manager.addRecord(pa);
+                    pointsTF.setText("" + pa.computePoints());
+                    manager.writeToFile();
+                    displayTA.setText("Record added! Points:" + pa.computePoints());
+                }else if(material.equals("NewsPaper")){
+                    boolean bundled;
+                    if(trueBTN.isSelected()) {
+                        bundled = true;
+                    }else if (falseBTN.isSelected()) {
+                        bundled = false;
+                    }else{
+                        displayTA.setText("Please select Yes or No for Bundled? \nClick Clear and try again!!");
+                        return;
+                    }
+                    NewsPaperRecord np = new NewsPaperRecord();
+                    np.setWeightKg(weight);
+                    np.setBundled(bundled);
+                    manager.addRecord(np);
+                    pointsTF.setText("" + np.computePoints());
+                    manager.writeToFile();        
+                    displayTA.setText("Record added! Points:" + np.computePoints());
+                }else if(material.equals("Bottle")){
+                    boolean capOn;
+                    if(trueBTN.isSelected()) {
+                        capOn = true;
+                    }else if(falseBTN.isSelected()) {
+                        capOn = false;
+                    }else{
+                        displayTA.setText("Please select Yes or No for Cap on? \nClick Clear and try again!!");
+                        return;
+                    }
+                    BottleRecord b = new BottleRecord();
+                    b.setWeightKg(weight);
+                    b.setCap(capOn);
+                    manager.addRecord(b);
+                    pointsTF.setText("" + b.computePoints());
+                    manager.writeToFile();
+                    displayTA.setText("Record added! Points:" + b.computePoints());
+                }else if(material.equals("Can")){
+                    boolean crushed;
+                    if(trueBTN.isSelected()) {
+                        crushed = true;
+                    }else if(falseBTN.isSelected()) {
+                        crushed = false;
+                    }else{
+                        displayTA.setText("Please select Yes or No for Cap on? \nClick Clear and try again!!");
+                        return;
+                    }
+                    CanRecord c = new CanRecord();
+                    c.setWeightKg(weight);
+                    c.setCrushed(crushed);
+                    manager.addRecord(c);
+                    pointsTF.setText("" + c.computePoints());
+                    manager.writeToFile();
+                    DisplayPane.setVisible(true);  
+                    displayTA.setText("Record added! Points" + c.computePoints());
+                }else if(material.equals("Cardboard")){
+                    boolean flattened;
+                    if(trueBTN.isSelected()) {
+                        flattened = true;
+                    }else if(falseBTN.isSelected()) {
+                        flattened = false;
+                    }else{
+                        displayTA.setText("Please select Yes or No for Flattened? \nClick Clear and try again!!");
+                        return;
+                    }
+                    CardboardRecord cb = new CardboardRecord();
+                    cb.setWeightKg(weight);
+                    cb.setFlattened(flattened);
+                    manager.addRecord(cb);
+                    pointsTF.setText("" + cb.computePoints());
+                    manager.writeToFile();
+                    displayTA.setText("Record added! Points:" + cb.computePoints());
                 }else{
-                    displayTA.setText("Please select Yes or No for Bundled? \nClick Clear and try again!!");
-                    return;
+                    displayTA.setText("You have selected material type please select the material type \nClick on Clear and try again!!");
                 }
-                NewsPaperRecord np = new NewsPaperRecord();
-                np.setWeightKg(weight);
-                np.setBundled(bundled);
-                manager.addRecord(np);
-                pointsTF.setText("" + np.computePoints());
-                manager.writeToFile();        
-                displayTA.setText("Record added! Points:" + np.computePoints());
-            }else if(material.equals("Bottle")){
-                boolean capOn;
-                if(trueBTN.isSelected()) {
-                    capOn = true;
-                }else if(falseBTN.isSelected()) {
-                    capOn = false;
-                }else{
-                    displayTA.setText("Please select Yes or No for Cap on? \nClick Clear and try again!!");
-                    return;
-                }
-                BottleRecord b = new BottleRecord();
-                b.setWeightKg(weight);
-                b.setCap(capOn);
-                manager.addRecord(b);
-                pointsTF.setText("" + b.computePoints());
-                manager.writeToFile();
-                displayTA.setText("Record added! Points:" + b.computePoints());
-            }else if(material.equals("Can")){
-                boolean crushed;
-                if(trueBTN.isSelected()) {
-                    crushed = true;
-                }else if(falseBTN.isSelected()) {
-                    crushed = false;
-                }else{
-                    displayTA.setText("Please select Yes or No for Cap on? \nClick Clear and try again!!");
-                    return;
-                }
-                CanRecord c = new CanRecord();
-                c.setWeightKg(weight);
-                c.setCrushed(crushed);
-                manager.addRecord(c);
-                pointsTF.setText("" + c.computePoints());
-                manager.writeToFile();
-                DisplayPane.setVisible(true);  
-                displayTA.setText("Record added! Points" + c.computePoints());
-            }else if(material.equals("Cardboard")){
-                boolean flattened;
-                if(trueBTN.isSelected()) {
-                    flattened = true;
-                }else if(falseBTN.isSelected()) {
-                    flattened = false;
-                }else{
-                    displayTA.setText("Please select Yes or No for Flattened? \nClick Clear and try again!!");
-                    return;
-                }
-                CardboardRecord cb = new CardboardRecord();
-                cb.setWeightKg(weight);
-                cb.setFlattened(flattened);
-                manager.addRecord(cb);
-                pointsTF.setText("" + cb.computePoints());
-                manager.writeToFile();
-                displayTA.setText("Record added! Points:" + cb.computePoints());
+            }else if(weight < 0){
+                 displayTA.setText("You have entered a negative number for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
             }else{
-                displayTA.setText("You have selected material type please select the material type \nClick on Clear and try again!!");
-            }
-        }else if(weight < 0){
-             displayTA.setText("You have entered a negative number for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
-        }else{
-            displayTA.setText("You have'nt entered 0 for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
-       }
+                displayTA.setText("You have'nt entered 0 for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
+           }
+       }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, "You have entered a invalid weight");
+            displayTA.setText("Record was not added! \nInvaild Weight \nCick Clear and Try Again!");
+        }
         
     }//GEN-LAST:event_saveRecordBTNActionPerformed
 
