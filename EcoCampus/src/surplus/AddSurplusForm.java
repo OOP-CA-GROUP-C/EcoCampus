@@ -171,7 +171,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
         dietaryLBL.setText("Dietary Type:");
 
         AllergnLBL.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        AllergnLBL.setText("Allergn Info:");
+        AllergnLBL.setText("Allergen Info:");
 
         bestBeforeLBL.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         bestBeforeLBL.setText("Best Before Date:");

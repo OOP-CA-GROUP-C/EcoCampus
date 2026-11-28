@@ -19,6 +19,15 @@ public class SurplusDashboard extends javax.swing.JFrame {
         initComponents();
         loadDashboardStats();
     }
+    
+    private void loadDashboardStats() {
+        SurplusStats stats = SurplusManager.getInstance().getDashboardStats();
+
+        activeListingsNum.setText(String.valueOf(stats.getActiveListings()));
+        totalClaimedNum.setText(String.valueOf(stats.getTotalClaimed()));
+        moneySavedNum.setText(stats.getFormattedMoneySaved());
+        wastePreventedNum.setText(stats.getFormattedWastePrevented());
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
