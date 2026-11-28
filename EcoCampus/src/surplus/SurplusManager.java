@@ -157,4 +157,36 @@ public class SurplusManager implements SurplusOperations {
         return null;
     }
     
+    public SurplusStats getDashboardStats() {
+        int activeCount = 0;
+        int claimedCount = 0;
+        double totalMoneySaved = 0.0;
+        double totalWastePrevented = 0.0;
+
+        for (SurplusItem item : listings) {
+            if ("Available".equalsIgnoreCase(item.getStatus())) {
+                activeCount++;
+            } else if ("Claimed".equalsIgnoreCase(item.getStatus())) {
+                claimedCount++;
+                totalMoneySaved += item.calculateMoneySaved();
+                totalWastePrevented += item.calculateWastePreventedKg();
+            }
+        }
+
+        return new SurplusStats(activeCount, claimedCount, totalMoneySaved, totalWastePrevented);
+    }
+    
+    private boolean isDeadlinePassed(String deadline) {
+        if (deadline == null || deadline.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("H:mm");
+            LocalTime deadlineTime = LocalTime.parse(deadline.trim(), formatter);
+            return deadlineTime.isBefore(LocalTime.now());
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+    
 }
