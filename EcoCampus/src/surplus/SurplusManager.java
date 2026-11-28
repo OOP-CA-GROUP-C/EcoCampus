@@ -92,4 +92,27 @@ public class SurplusManager implements SurplusOperations {
         }
         return false;
     }
+    
+    @Override
+    public int deleteExpiredListings() {
+        int removedCount = 0;
+        Iterator<SurplusItem> it = listings.iterator();
+
+        while (it.hasNext()) {
+            SurplusItem current = it.next();
+            boolean markedExpired = "Expired".equalsIgnoreCase(current.getStatus());
+            boolean pastDeadline = "Available".equalsIgnoreCase(current.getStatus())&& isDeadlinePassed(current.getPickupDeadline());
+
+            if (markedExpired || pastDeadline) {
+                it.remove();
+                removedCount++;
+            }
+        }
+
+        if (removedCount > 0) {
+            saveToFile();
+        }
+        return removedCount;
+    }
+    
 }
