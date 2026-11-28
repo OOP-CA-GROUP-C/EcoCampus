@@ -51,6 +51,23 @@ public class AddSurplusForm extends javax.swing.JFrame {
             storageTF.setText("");
         }
     }
+    
+    /**
+     * Resets all inputs back to empty default state.
+     */
+    private void clearForm() {
+        foodTitleTF1.setText("");
+        DiscountedPriceTF.setText("");
+        pickupDeadlineTF.setText("");
+        CategoryCB.setSelectedIndex(0);
+        dietaryTF.setText("");
+        portionsTF.setText("");
+        itemCountTF.setText("");
+        AllergnTF.setText("");
+        bestBeforeTF.setText("");
+        storageTF.setText("");
+        updateCategoryFields();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -392,10 +409,12 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
         // TODO add your handling code here:
+        updateCategoryFields();
     }//GEN-LAST:event_saveListingBTNActionPerformed
 
     private void clearFormBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormBTNActionPerformed
         // TODO add your handling code here:
+        clearForm();
     }//GEN-LAST:event_clearFormBTNActionPerformed
 
     /**
