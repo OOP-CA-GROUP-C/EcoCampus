@@ -257,7 +257,8 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
-        // TODO add your handling code here:
+        new ReuseMenu().setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
     /**
