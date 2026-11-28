@@ -28,21 +28,237 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        headerPL = new javax.swing.JPanel();
+        headingLBL = new javax.swing.JLabel();
+        heading1LBL = new javax.swing.JLabel();
+        totalPL = new javax.swing.JPanel();
+        totalLBL = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        totalTA = new javax.swing.JTextArea();
+        totalCategoryPL = new javax.swing.JPanel();
+        totalCategoryLBL = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        totalCategoryTA = new javax.swing.JTextArea();
+        claimPL = new javax.swing.JPanel();
+        claimLBL = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        jTextArea4 = new javax.swing.JTextArea();
+        claimTA = new javax.swing.JPanel();
+        notClaimLBL = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        notClaimTA = new javax.swing.JTextArea();
+        backBTN = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        headerPL.setBackground(new java.awt.Color(27, 94, 32));
+
+        headingLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        headingLBL.setForeground(new java.awt.Color(255, 255, 255));
+        headingLBL.setText("Eco Campus |");
+
+        heading1LBL.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
+        heading1LBL.setForeground(new java.awt.Color(255, 255, 255));
+        heading1LBL.setText("Reuse Statistic Summary");
+
+        javax.swing.GroupLayout headerPLLayout = new javax.swing.GroupLayout(headerPL);
+        headerPL.setLayout(headerPLLayout);
+        headerPLLayout.setHorizontalGroup(
+            headerPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(headerPLLayout.createSequentialGroup()
+                .addGap(54, 54, 54)
+                .addComponent(headingLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(heading1LBL, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        headerPLLayout.setVerticalGroup(
+            headerPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headerPLLayout.createSequentialGroup()
+                .addContainerGap(30, Short.MAX_VALUE)
+                .addGroup(headerPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(headingLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(heading1LBL, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(14, 14, 14))
+        );
+
+        totalPL.setBackground(new java.awt.Color(231, 230, 230));
+
+        totalLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        totalLBL.setText("Total no.of Items:");
+
+        totalTA.setColumns(20);
+        totalTA.setRows(5);
+        jScrollPane1.setViewportView(totalTA);
+
+        javax.swing.GroupLayout totalPLLayout = new javax.swing.GroupLayout(totalPL);
+        totalPL.setLayout(totalPLLayout);
+        totalPLLayout.setHorizontalGroup(
+            totalPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalPLLayout.createSequentialGroup()
+                .addGroup(totalPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(totalPLLayout.createSequentialGroup()
+                        .addGap(69, 69, 69)
+                        .addComponent(totalLBL))
+                    .addGroup(totalPLLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        totalPLLayout.setVerticalGroup(
+            totalPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalPLLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(totalLBL)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        totalCategoryPL.setBackground(new java.awt.Color(231, 230, 230));
+
+        totalCategoryLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        totalCategoryLBL.setText("Total no.of Items in a category:");
+
+        totalCategoryTA.setColumns(20);
+        totalCategoryTA.setRows(5);
+        jScrollPane2.setViewportView(totalCategoryTA);
+
+        javax.swing.GroupLayout totalCategoryPLLayout = new javax.swing.GroupLayout(totalCategoryPL);
+        totalCategoryPL.setLayout(totalCategoryPLLayout);
+        totalCategoryPLLayout.setHorizontalGroup(
+            totalCategoryPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, totalCategoryPLLayout.createSequentialGroup()
+                .addContainerGap(26, Short.MAX_VALUE)
+                .addGroup(totalCategoryPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(totalCategoryLBL))
+                .addGap(30, 30, 30))
+        );
+        totalCategoryPLLayout.setVerticalGroup(
+            totalCategoryPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalCategoryPLLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(totalCategoryLBL)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(23, Short.MAX_VALUE))
+        );
+
+        claimPL.setBackground(new java.awt.Color(231, 230, 230));
+
+        claimLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        claimLBL.setText("Total no.of Claimed Items:");
+
+        jTextArea4.setColumns(20);
+        jTextArea4.setRows(5);
+        jScrollPane4.setViewportView(jTextArea4);
+
+        javax.swing.GroupLayout claimPLLayout = new javax.swing.GroupLayout(claimPL);
+        claimPL.setLayout(claimPLLayout);
+        claimPLLayout.setHorizontalGroup(
+            claimPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, claimPLLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(claimLBL)
+                .addGap(53, 53, 53))
+            .addGroup(claimPLLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(31, Short.MAX_VALUE))
+        );
+        claimPLLayout.setVerticalGroup(
+            claimPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(claimPLLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(claimLBL)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(25, Short.MAX_VALUE))
+        );
+
+        claimTA.setBackground(new java.awt.Color(231, 230, 230));
+
+        notClaimLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
+        notClaimLBL.setText("Total no.of Not Claimed:");
+
+        notClaimTA.setColumns(20);
+        notClaimTA.setRows(5);
+        jScrollPane3.setViewportView(notClaimTA);
+
+        javax.swing.GroupLayout claimTALayout = new javax.swing.GroupLayout(claimTA);
+        claimTA.setLayout(claimTALayout);
+        claimTALayout.setHorizontalGroup(
+            claimTALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(claimTALayout.createSequentialGroup()
+                .addGap(53, 53, 53)
+                .addComponent(notClaimLBL)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, claimTALayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26))
+        );
+        claimTALayout.setVerticalGroup(
+            claimTALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(claimTALayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(notClaimLBL)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        backBTN.setBackground(new java.awt.Color(100, 100, 100));
+        backBTN.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        backBTN.setForeground(new java.awt.Color(255, 255, 255));
+        backBTN.setText("Back");
+        backBTN.addActionListener(this::backBTNActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 650, Short.MAX_VALUE)
+            .addComponent(headerPL, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(81, 81, 81))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(totalPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(claimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(64, 64, 64)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(totalCategoryPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(claimTA, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(0, 42, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 390, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(headerPL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(totalCategoryPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(totalPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(claimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(claimTA, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_backBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +286,25 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton backBTN;
+    private javax.swing.JLabel claimLBL;
+    private javax.swing.JPanel claimPL;
+    private javax.swing.JPanel claimTA;
+    private javax.swing.JPanel headerPL;
+    private javax.swing.JLabel heading1LBL;
+    private javax.swing.JLabel headingLBL;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JTextArea jTextArea4;
+    private javax.swing.JLabel notClaimLBL;
+    private javax.swing.JTextArea notClaimTA;
+    private javax.swing.JLabel totalCategoryLBL;
+    private javax.swing.JPanel totalCategoryPL;
+    private javax.swing.JTextArea totalCategoryTA;
+    private javax.swing.JLabel totalLBL;
+    private javax.swing.JPanel totalPL;
+    private javax.swing.JTextArea totalTA;
     // End of variables declaration//GEN-END:variables
 }
