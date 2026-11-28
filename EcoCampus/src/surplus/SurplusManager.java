@@ -51,4 +51,45 @@ public class SurplusManager implements SurplusOperations {
     public ArrayList<SurplusItem> getAllListings() {
         return listings;
     }
+    
+    @Override
+    public ArrayList<SurplusItem> getAvailableListings() {
+        ArrayList<SurplusItem> available = new ArrayList<>();
+        for (SurplusItem item : listings) {
+            if (item.getStatus() != null && item.getStatus().equalsIgnoreCase("Available")) {
+                available.add(item);
+            }
+        }
+        return available;
+    }
+
+    @Override
+    public ArrayList<SurplusItem> searchByCategory(String category) {
+        if (category == null || category.trim().isEmpty() || category.equalsIgnoreCase("All")) {
+            return getAllListings();
+        }
+
+        ArrayList<SurplusItem> results = new ArrayList<>();
+        for (SurplusItem item : listings) {
+            if (item.getCategory() != null && item.getCategory().equalsIgnoreCase(category.trim())) {
+                results.add(item);
+            }
+        }
+        return results;
+    }
+
+    @Override
+    public boolean claimListing(int id) {
+        for (SurplusItem item : listings) {
+            if (item.getId() == id) {
+                if (item.getStatus().equalsIgnoreCase("Available")) {
+                    item.setStatus("Claimed");
+                    saveToFile();
+                    return true;
+                }
+                return false; // Already claimed or expired
+            }
+        }
+        return false;
+    }
 }
