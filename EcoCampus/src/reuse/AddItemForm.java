@@ -4,7 +4,7 @@
  */
 package reuse;
 
-import recycling.RecyclingMenu;
+import recycling_Shan_Narayananan_Sivakumar.RecyclingMenu;
 
 /**
  *
