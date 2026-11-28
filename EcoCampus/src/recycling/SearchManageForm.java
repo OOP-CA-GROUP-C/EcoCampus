@@ -4,7 +4,6 @@
  */
 package recycling;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -12,7 +11,7 @@ import javax.swing.JOptionPane;
  *
  * @author Shan Narayanan
  */
-public class SearchManageForm extends javax.swing.JFrame implements Serializable{
+public class SearchManageForm extends javax.swing.JFrame{
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchManageForm.class.getName());
     private RecyclingManager manager;
@@ -36,8 +35,6 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         headerPL = new javax.swing.JPanel();
         headingLBL = new javax.swing.JLabel();
         headingLBL1 = new javax.swing.JLabel();
@@ -52,19 +49,6 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
         totalLBL = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         displayTA = new javax.swing.JTextArea();
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -262,7 +246,6 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
             loadRecords(manager.getRecords());
         }else{
             JOptionPane.showMessageDialog(null, "You haven't entered any value!");
-            return;
         }
 
     }//GEN-LAST:event_materialDeleteBTNActionPerformed
@@ -319,9 +302,7 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
     private javax.swing.JButton materialDeleteBTN;
     private javax.swing.JButton materialSearchBTN;
     private javax.swing.JLabel searchMaterialBL;

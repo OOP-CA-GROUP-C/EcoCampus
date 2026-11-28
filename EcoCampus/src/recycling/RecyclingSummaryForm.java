@@ -4,14 +4,13 @@
  */
 package recycling;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializable{
+public class RecyclingSummaryForm extends javax.swing.JFrame{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RecyclingSummaryForm.class.getName());
     private RecyclingManager manager;
@@ -326,8 +325,8 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         summaryTable.setValueAt(totalWeight, 3, 2);
         summaryTable.setValueAt(totalPoints, 3, 3);
         
-        String totalWeightTxt = String.valueOf(totalWeight);
-        String totalPointsTxt = String.valueOf(totalPoints);
+        String totalWeightTxt = String.valueOf(String.format("%.2f",totalWeight));
+        String totalPointsTxt = String.valueOf(String.format("%.2f",totalPoints));
         String totalCountTxt = String.valueOf(totalCount);
         
         totalWeightLBL.setText(totalWeightTxt);

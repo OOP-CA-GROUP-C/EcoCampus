@@ -5,13 +5,12 @@
 package recycling;
 
 import javax.swing.JOptionPane;
-import java.io.Serializable;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class AddRecyclingForm extends javax.swing.JFrame implements Serializable {
+public class AddRecyclingForm extends javax.swing.JFrame{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddRecyclingForm.class.getName());
     private RecyclingManager manager;
@@ -297,7 +296,7 @@ public class AddRecyclingForm extends javax.swing.JFrame implements Serializable
     }
     
     private void loadIndex(){
-        displayTA.setText("Index (Points per Kg) \nPlastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan(crushed):7.0 \nCan(not crushed):5.0");
+        displayTA.setText("Index (Points per Kg) \nPlastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan(crushed):5.0 \nCan(not crushed):7.0");
     }
     
     private void materialCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialCBActionPerformed
@@ -332,6 +331,7 @@ public class AddRecyclingForm extends javax.swing.JFrame implements Serializable
         weightTF.setText("");
         pointsTF.setText("");
         materialCB.setSelectedIndex(0);
+        trueFalseBTNG.clearSelection();
         loadIndex();
     }//GEN-LAST:event_clearBTNActionPerformed
 
@@ -408,7 +408,7 @@ public class AddRecyclingForm extends javax.swing.JFrame implements Serializable
                     }else if(falseBTN.isSelected()) {
                         crushed = false;
                     }else{
-                        displayTA.setText("Please select Yes or No for Cap on? \nClick Clear and try again!!");
+                        displayTA.setText("Please select Yes or No for Crushed? \nClick Clear and try again!!");
                         return;
                     }
                     CanRecord c = new CanRecord();
@@ -437,12 +437,12 @@ public class AddRecyclingForm extends javax.swing.JFrame implements Serializable
                     manager.writeToFile();
                     displayTA.setText("Record added! Points:" + cb.computePoints());
                 }else{
-                    displayTA.setText("You have selected material type please select the material type \nClick on Clear and try again!!");
+                    displayTA.setText("You haven't selected material type please select the material type \nClick on Clear and try again!!");
                 }
             }else if(weight < 0){
                  displayTA.setText("You have entered a negative number for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
             }else{
-                displayTA.setText("You have'nt entered 0 for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
+                displayTA.setText("You have entered 0 for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
            }
        }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, "You have entered a invalid weight");
