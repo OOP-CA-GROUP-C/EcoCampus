@@ -17,6 +17,39 @@ public class AddSurplusForm extends javax.swing.JFrame {
      */
     public AddSurplusForm() {
         initComponents();
+        updateCategoryFields();
+    }
+    
+    private void updateCategoryFields() {
+        String selected = (String) CategoryCB.getSelectedItem();
+
+        boolean isMeal = "Prepared Meal".equals(selected);
+        boolean isBakery = "Bakery Pack".equals(selected);
+        boolean isGrocery = "Grocery Pack".equals(selected);
+
+        // Prepared Meal: Dietary Type & Portions
+        dietaryTF.setEnabled(isMeal);
+        portionsTF.setEnabled(isMeal);
+        if (!isMeal) {
+            dietaryTF.setText("");
+            portionsTF.setText("");
+        }
+
+        // Bakery Pack: Item Count & Allergen Info
+        itemCountTF.setEnabled(isBakery);
+        AllergnTF.setEnabled(isBakery);
+        if (!isBakery) {
+            itemCountTF.setText("");
+            AllergnTF.setText("");
+        }
+
+        // Grocery Pack: Best Before Date & Storage Type
+        bestBeforeTF.setEnabled(isGrocery);
+        storageTF.setEnabled(isGrocery);
+        if (!isGrocery) {
+            bestBeforeTF.setText("");
+            storageTF.setText("");
+        }
     }
 
     /**
@@ -52,13 +85,13 @@ public class AddSurplusForm extends javax.swing.JFrame {
         dietaryTF = new javax.swing.JTextField();
         AllergnLBL = new javax.swing.JLabel();
         bestBeforeLBL = new javax.swing.JLabel();
-        dietaryTF1 = new javax.swing.JTextField();
+        itemCountTF = new javax.swing.JTextField();
         dietaryLBL2 = new javax.swing.JLabel();
         AllergnTF = new javax.swing.JTextField();
         portionsLBL1 = new javax.swing.JLabel();
         storageLBL = new javax.swing.JLabel();
         bestBeforeTF = new javax.swing.JTextField();
-        dietaryTF4 = new javax.swing.JTextField();
+        portionsTF = new javax.swing.JTextField();
         storageTF = new javax.swing.JTextField();
 
         jTextArea1.setColumns(20);
@@ -120,10 +153,12 @@ public class AddSurplusForm extends javax.swing.JFrame {
         saveListingBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         saveListingBTN.setForeground(new java.awt.Color(255, 255, 255));
         saveListingBTN.setText("Save Listing");
+        saveListingBTN.addActionListener(this::saveListingBTNActionPerformed);
 
         clearFormBTN.setBackground(new java.awt.Color(204, 204, 204));
         clearFormBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         clearFormBTN.setText("Clear Form");
+        clearFormBTN.addActionListener(this::clearFormBTNActionPerformed);
 
         backMainBTN.setBackground(new java.awt.Color(100, 100, 100));
         backMainBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
@@ -190,13 +225,13 @@ public class AddSurplusForm extends javax.swing.JFrame {
         jLayeredPane1.setLayer(dietaryTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(AllergnLBL, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(bestBeforeLBL, javax.swing.JLayeredPane.DEFAULT_LAYER);
-        jLayeredPane1.setLayer(dietaryTF1, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        jLayeredPane1.setLayer(itemCountTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(dietaryLBL2, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(AllergnTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(portionsLBL1, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(storageLBL, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(bestBeforeTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
-        jLayeredPane1.setLayer(dietaryTF4, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        jLayeredPane1.setLayer(portionsTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(storageTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
         javax.swing.GroupLayout jLayeredPane1Layout = new javax.swing.GroupLayout(jLayeredPane1);
@@ -214,7 +249,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addComponent(dietaryLBL2, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
-                        .addComponent(dietaryTF1))
+                        .addComponent(itemCountTF))
                     .addComponent(AllergnTF)
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -228,7 +263,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addComponent(portionsLBL1, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
-                        .addComponent(dietaryTF4))
+                        .addComponent(portionsTF))
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addComponent(storageLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -247,10 +282,10 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(portionsLBL1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dietaryTF4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(portionsTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(dietaryTF1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(itemCountTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(dietaryLBL2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -355,6 +390,14 @@ public class AddSurplusForm extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_backMainBTNActionPerformed
 
+    private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_saveListingBTNActionPerformed
+
+    private void clearFormBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_clearFormBTNActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -394,9 +437,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
     private javax.swing.JLabel dietaryLBL;
     private javax.swing.JLabel dietaryLBL2;
     private javax.swing.JTextField dietaryTF;
-    private javax.swing.JTextField dietaryTF1;
     private javax.swing.JTextField dietaryTF2;
-    private javax.swing.JTextField dietaryTF4;
     private javax.swing.JLabel discountedPriceLBL;
     private javax.swing.JLabel foodTitleLBL1;
     private javax.swing.JTextField foodTitleTF1;
@@ -404,12 +445,14 @@ public class AddSurplusForm extends javax.swing.JFrame {
     private javax.swing.JPanel headerPL1;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
+    private javax.swing.JTextField itemCountTF;
     private javax.swing.JLayeredPane jLayeredPane1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel pickupDeadlineLBL;
     private javax.swing.JTextField pickupDeadlineTF;
     private javax.swing.JLabel portionsLBL1;
+    private javax.swing.JTextField portionsTF;
     private javax.swing.JButton saveListingBTN;
     private javax.swing.JLabel storageLBL;
     private javax.swing.JTextField storageTF;
