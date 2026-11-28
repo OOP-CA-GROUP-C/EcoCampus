@@ -23,15 +23,17 @@ public class JacketItem extends ClothingItem implements Reuse{
     
     //overloaded constructor:
 
-    public JacketItem(String size, int id, String title, String condition, String contact, boolean available) {
-        super(size, id, title, condition, contact, available);
+    public JacketItem(String size, int id, String title, String condition, String contact, boolean available, String status) {
+        super(size, id, title, condition, contact, available, status);
     }
 
-    public JacketItem(boolean hooded, boolean waterproof, String size, int id, String title, String condition, String contact, boolean available) {
-        super(size, id, title, condition, contact, available);
+    public JacketItem(boolean hooded, boolean waterproof, String size, int id, String title, String condition, String contact, boolean available, String status) {
+        super(size, id, title, condition, contact, available, status);
         this.hooded = hooded;
         this.waterproof = waterproof;
     }
+
+    
     
     //setter 
 
@@ -62,7 +64,7 @@ public class JacketItem extends ClothingItem implements Reuse{
     
     @Override
     public String getDetails(){
-        return "[ Size: "+getSize()+" | Contact: "+getContact()+" ]";
+        return super.getDetails();
     }
     
     

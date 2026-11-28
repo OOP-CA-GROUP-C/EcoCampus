@@ -24,15 +24,19 @@ public class FootwearItem extends ClothingItem implements Reuse {
     
     //overloaded constructor:
 
-    public FootwearItem(String size, int id, String title, String condition, String contact, boolean available) {
-        super(size, id, title, condition, contact, available);
+    public FootwearItem(String size, int id, String title, String condition, String contact, boolean available, String status) {
+        super(size, id, title, condition, contact, available, status);
     }
+    
+    
 
-    public FootwearItem(double shoeSize, String fType, String size, int id, String title, String condition, String contact, boolean available) {
-        super(size, id, title, condition, contact, available);
+    public FootwearItem(double shoeSize, String fType, String size, int id, String title, String condition, String contact, boolean available, String status) {
+        super(size, id, title, condition, contact, available, status);
         this.shoeSize = shoeSize;
         this.fType = fType;
     }
+
+    
     
     //setter
 
@@ -65,7 +69,7 @@ public class FootwearItem extends ClothingItem implements Reuse {
     
     @Override
     public String getDetails(){
-        return "[ Type: "+fType +" | Contact: "+getContact()+" | Type:"+fType+" ]";
+        return "[Contact: "+getContact()+" |Status: "+getStatus()+"Type: "+fType+" ]";
     }
     
     

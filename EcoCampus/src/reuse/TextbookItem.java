@@ -27,20 +27,16 @@ public class TextbookItem extends BookItem implements Serializable {
     
     //overloaded constructor:
 
-    public TextbookItem(String author, String genre, int id, String title, String condition, String contact, boolean available) {
-        super(author, genre, id, title, condition, contact, available);
+    public TextbookItem(String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
+        super(author, genre, id, title, condition, contact, available, status);
     }
 
-    public TextbookItem(String subject, int edition, String author, String genre, int id, String title, String condition, String contact, boolean available) {
-        super(author, genre, id, title, condition, contact, available);
+    public TextbookItem(String subject, int edition, String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
+        super(author, genre, id, title, condition, contact, available, status);
         this.subject = subject;
         this.edition = edition;
     }
-    
-    
 
-    
-    
     //setter
 
     public void setSubject(String subject) {
@@ -72,7 +68,7 @@ public class TextbookItem extends BookItem implements Serializable {
     
     @Override
     public String getDetails(){
-        return "[ Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" | Subject: "+subject+" | Edition: "+edition+" ]";
+        return super.getDetails()+" | Subject: "+subject+" | Edition: "+edition+" ]";
     }
     
     

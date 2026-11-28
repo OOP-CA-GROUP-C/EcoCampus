@@ -22,14 +22,16 @@ public class ClothingItem extends ReuseItem implements Reuse{
     
     //overloaded constructor:
 
-    public ClothingItem(int id, String title, String condition, String contact, boolean available) {
-        super(id, title, condition, contact, available);
+    public ClothingItem(int id, String title, String condition, String contact, boolean available, String status) {
+        super(id, title, condition, contact, available, status);
     }
 
-    public ClothingItem(String size, int id, String title, String condition, String contact, boolean available) {
-        super(id, title, condition, contact, available);
+    public ClothingItem(String size, int id, String title, String condition, String contact, boolean available, String status) {
+        super(id, title, condition, contact, available, status);
         this.size = size;
     }
+
+   
     
     //setter 
 
@@ -50,7 +52,7 @@ public class ClothingItem extends ReuseItem implements Reuse{
     
     @Override
     public String getDetails(){
-        return "[ Size: "+size+" | Contact: "+getContact()+" ]";
+        return "[ Size: "+size+" | Contact: "+getContact()+" |Status: "+getStatus()+" ]";
     }
     
     

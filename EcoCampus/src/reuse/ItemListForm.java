@@ -42,6 +42,7 @@ public class ItemListForm extends javax.swing.JFrame {
         showAllBTN = new javax.swing.JButton();
         deleteBTN = new javax.swing.JButton();
         backBTN = new javax.swing.JButton();
+        claimBTN = new javax.swing.JButton();
         itemSP = new javax.swing.JScrollPane();
         itemTA = new javax.swing.JTextArea();
 
@@ -109,6 +110,12 @@ public class ItemListForm extends javax.swing.JFrame {
         backBTN.setText("Back");
         backBTN.addActionListener(this::backBTNActionPerformed);
 
+        claimBTN.setBackground(new java.awt.Color(27, 94, 32));
+        claimBTN.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        claimBTN.setForeground(new java.awt.Color(255, 255, 255));
+        claimBTN.setText("Claim Item");
+        claimBTN.addActionListener(this::claimBTNActionPerformed);
+
         javax.swing.GroupLayout sidebarPLLayout = new javax.swing.GroupLayout(sidebarPL);
         sidebarPL.setLayout(sidebarPLLayout);
         sidebarPLLayout.setHorizontalGroup(
@@ -116,7 +123,10 @@ public class ItemListForm extends javax.swing.JFrame {
             .addGroup(sidebarPLLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(sidebarPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(filterLBL)
+                    .addComponent(claimBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(sidebarPLLayout.createSequentialGroup()
+                        .addComponent(filterLBL)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(searchCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(searchBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(showAllBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -133,11 +143,13 @@ public class ItemListForm extends javax.swing.JFrame {
                 .addComponent(searchCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
                 .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
+                .addGap(18, 18, 18)
                 .addComponent(showAllBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(claimBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(deleteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
+                .addGap(18, 18, 18)
                 .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -234,6 +246,37 @@ public class ItemListForm extends javax.swing.JFrame {
         
     }//GEN-LAST:event_deleteBTNActionPerformed
 
+    private void claimBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimBTNActionPerformed
+        String num = JOptionPane.showInputDialog(null,"Please enter the ID of the item which you need to claim:");
+        String name = JOptionPane.showInputDialog(null,"Please enter your name:");
+        
+        if(num == null){
+            return;
+        }
+        
+        if(name == null){
+            return;
+        }
+        
+        if((num.trim()).equals("")){
+            JOptionPane.showMessageDialog(null,"Please enter a ID to claim it");
+            return;
+        }
+        
+        if((name.trim()).equals("")){
+            JOptionPane.showMessageDialog(null,"Please enter your name");
+            return;
+        }
+        
+        try{
+            int claimId = Integer.parseInt(num.trim());
+            JOptionPane.showMessageDialog(null,ReuseManager.claimedBy(claimId, name));
+            
+        }catch(NumberFormatException e){
+            JOptionPane.showConfirmDialog(null,"Please enter a valid number");
+        }
+    }//GEN-LAST:event_claimBTNActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -261,6 +304,7 @@ public class ItemListForm extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBTN;
+    private javax.swing.JButton claimBTN;
     private javax.swing.JButton deleteBTN;
     private javax.swing.JLabel filterLBL;
     private javax.swing.JPanel headerPL;

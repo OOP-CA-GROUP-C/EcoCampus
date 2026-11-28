@@ -89,9 +89,25 @@ public class ReuseManager implements Serializable {
         String display = "";
 
         for(ReuseItem item : items){
-            display = display + "ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + "\n";
+            display = display + "ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + " |Status: "+item.getStatus()+ "\n";
         }
         return display;
+    }
+    
+    //claim item:
+    public static String claimedBy(int claimId,String name){
+        for(ReuseItem item:items){
+            if (item.getId() == claimId){
+                if(item.getStatus().equals("Available")){
+                    item.setAvailable(false);
+                    writeFile();
+                    return "Successsfully the item is claimed by " + name + " Please contact the owner to pick this item " + item.getContact();
+                }else{
+                    return "The item is already claimed sorry!";
+                }
+            }
+        }
+        return "The item could not be found please try again";
     }
     
     

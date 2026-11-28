@@ -25,15 +25,18 @@ public class NovelItem extends BookItem implements Reuse{
     
     //overloaded constructor:
 
-    public NovelItem(String author, String genre, int id, String title, String condition, String contact, boolean available) {
-        super(author, genre, id, title, condition, contact, available);
+    public NovelItem(String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
+        super(author, genre, id, title, condition, contact, available, status);
     }
 
-    public NovelItem(String genre,boolean hardback, String author, int id, String title, String condition, String contact, boolean available) {
-        super(author, genre, id, title, condition, contact, available);
+    public NovelItem(boolean hardback, String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
+        super(author, genre, id, title, condition, contact, available, status);
         this.hardback = hardback;
-        
     }
+
+    
+
+    
     
     
 
@@ -59,7 +62,7 @@ public class NovelItem extends BookItem implements Reuse{
     
     @Override
     public String getDetails(){
-        return "[ Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" ]";
+        return super.getDetails();
     }
     
 }

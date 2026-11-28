@@ -17,6 +17,7 @@ public abstract class ReuseItem implements Reuse, Serializable{
     protected String condition;
     protected String contact;
     protected boolean available;
+    protected String status;
     
     //constructors:
     
@@ -27,12 +28,13 @@ public abstract class ReuseItem implements Reuse, Serializable{
     
     //overloaded constructor:
 
-    public ReuseItem(int id, String title, String condition, String contact, boolean available) {
+    public ReuseItem(int id, String title, String condition, String contact, boolean available, String status) {
         this.id = id;
         this.title = title;
         this.condition = condition;
         this.contact = contact;
         this.available = available;
+        this.status = status;
     }
 
     
@@ -58,6 +60,13 @@ public abstract class ReuseItem implements Reuse, Serializable{
     public void setContact(String contact) {
         this.contact = contact;
     }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    
+    
     
     
     //getters
@@ -82,7 +91,16 @@ public abstract class ReuseItem implements Reuse, Serializable{
     public boolean isAvailable() {
         return available;
     }
-    
+
+      
+    public String getStatus(){
+        
+        if(available){
+            return "Available";
+        }else{
+            return "Not Available";
+        }      
+    }
     
     @Override
     public abstract String getCategory();
