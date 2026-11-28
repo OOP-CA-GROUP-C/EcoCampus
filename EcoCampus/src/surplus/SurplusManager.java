@@ -36,4 +36,19 @@ public class SurplusManager implements SurplusOperations {
         }
         return instance;
     }
+    
+    @Override
+    public void addListing(SurplusItem item) {
+        if (item != null) {
+            item.setId(nextId);
+            nextId++;
+            listings.add(item);
+            saveToFile();
+        }
+    }
+
+    @Override
+    public ArrayList<SurplusItem> getAllListings() {
+        return listings;
+    }
 }
