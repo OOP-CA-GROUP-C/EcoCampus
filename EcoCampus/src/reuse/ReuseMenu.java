@@ -151,7 +151,7 @@ public class ReuseMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_exitMainMenuBTNActionPerformed
 
     private void reuseSummaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reuseSummaryActionPerformed
-        new ReuseSummaryForm();
+        new ReuseSummaryForm().setVisible(true);
         this.dispose();
         
     }//GEN-LAST:event_reuseSummaryActionPerformed
