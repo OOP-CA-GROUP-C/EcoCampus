@@ -115,4 +115,37 @@ public class SurplusManager implements SurplusOperations {
         return removedCount;
     }
     
+    @Override
+    public boolean deleteListingById(int id) {
+        Iterator<SurplusItem> it = listings.iterator();
+        while (it.hasNext()) {
+            SurplusItem current = it.next();
+            if (current.getId() == id) {
+                it.remove();
+                saveToFile();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void saveToFile() {
+        fileHandler.saveItems(listings);
+    }
+
+    @Override
+    public void loadFromFile() {
+        listings = fileHandler.loadItems();
+
+        // Ensure nextId is always higher than any loaded ID to prevent duplicates
+        int maxId = 0;
+        for (SurplusItem item : listings) {
+            if (item.getId() > maxId) {
+                maxId = item.getId();
+            }
+        }
+        nextId = maxId + 1;
+    }
+    
 }
