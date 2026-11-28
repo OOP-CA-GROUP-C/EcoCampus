@@ -117,6 +117,8 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
         showAllBTN.setText("Show All");
         showAllBTN.addActionListener(this::showAllBTNActionPerformed);
 
+        searchMaterialTF.addActionListener(this::searchMaterialTFActionPerformed);
+
         javax.swing.GroupLayout searchbyPLLayout = new javax.swing.GroupLayout(searchbyPL);
         searchbyPL.setLayout(searchbyPLLayout);
         searchbyPLLayout.setHorizontalGroup(
@@ -280,6 +282,10 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
             loadRecords(manager.searchByMaterial(search));
         }
     }//GEN-LAST:event_materialSearchBTNActionPerformed
+
+    private void searchMaterialTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchMaterialTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchMaterialTFActionPerformed
 
     /**
      * @param args the command line arguments

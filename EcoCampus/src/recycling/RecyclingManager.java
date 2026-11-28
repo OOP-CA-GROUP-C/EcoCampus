@@ -61,17 +61,6 @@ public class RecyclingManager implements Serializable{
         return temp;
     }
     
-    //searching by id
-    public ArrayList<RecyclingRecord> searchById(int id){
-        ArrayList<RecyclingRecord> temp = new ArrayList<>();
-        for(RecyclingRecord r : records){
-            if(r.getId() == id){
-                temp.add(r);
-            }
-        }
-        return temp;
-    }
-    
     //gettting total points
     public double getTotalPoints(){
         double total = 0;
