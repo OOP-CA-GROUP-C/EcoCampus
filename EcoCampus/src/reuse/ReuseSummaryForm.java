@@ -19,9 +19,9 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         initComponents();
         ReuseManager.readFile();
         totalTA.setText(ReuseManager.getTotalItems());
-        totalCategoryTA.setText(ReuseManager.getTotalItems());
-        claimTA.setText(ReuseManager.getTotalItems());
-        notClaimTA.setText(ReuseManager.getTotalItems());
+        totalCategoryTA.setText(ReuseManager.getTotalCategoryItems());
+        claimTA.setText(ReuseManager.getTotalClaimedItems());
+        notClaimTA.setText(ReuseManager.getTotalNotClaimedItems());
     }
 
     /**
