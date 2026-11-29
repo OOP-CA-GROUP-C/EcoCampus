@@ -68,7 +68,7 @@ public class TextbookItem extends BookItem implements Reuse,Serializable {
     
     @Override
     public String getDetails(){
-        return "[ Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" |Status: "+getStatus()+" | Subject: "+subject+" | Edition: "+edition+" ]";
+        return "[ Author: " + getAuthor() + " | Contact: " + getContact()+" |Status: "+getStatus()+" | Subject: "+subject+" | Edition: "+edition+" ]";
     }
     
     

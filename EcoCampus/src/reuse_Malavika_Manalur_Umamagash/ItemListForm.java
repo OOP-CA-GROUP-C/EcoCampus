@@ -269,6 +269,7 @@ public class ItemListForm extends javax.swing.JFrame {
         try{
             int claimId = Integer.parseInt(num.trim());
             JOptionPane.showMessageDialog(null,ReuseManager.claimedBy(claimId, name));
+            itemTA.setText(ReuseManager.displayItems());
             
         }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null,"Please enter a valid ID");
