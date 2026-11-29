@@ -4,6 +4,10 @@
  */
 package surplus;
 
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Utkarsh Mishra
@@ -249,18 +253,46 @@ public class SurplusMarketForm extends javax.swing.JFrame {
 
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
         // TODO add your handling code here:
+        String selectedCategory = (String) filterCB.getSelectedItem();
+        ArrayList<SurplusItem> results = SurplusManager.getInstance().searchByCategory(selectedCategory);
+        populateTable(results);
     }//GEN-LAST:event_searchBTNActionPerformed
 
     private void availableBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_availableBTNActionPerformed
         // TODO add your handling code here:
+        populateTable(SurplusManager.getInstance().getAvailableListings());
     }//GEN-LAST:event_availableBTNActionPerformed
 
     private void claimSelectedBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimSelectedBTNActionPerformed
         // TODO add your handling code here:
+        int selectedRow = marketPlaceTB.getSelectedRow();
+
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a listing first.");
+            return;
+        }
+
+        int id = (int) marketPlaceTB.getValueAt(selectedRow, 0);
+        boolean claimed = SurplusManager.getInstance().claimListing(id);
+
+        if (claimed) {
+            JOptionPane.showMessageDialog(this, "Listing claimed successfully!");
+            populateTable(SurplusManager.getInstance().getAllListings());
+        } else {
+            JOptionPane.showMessageDialog(this, "This listing is already claimed or expired.");
+        }
     }//GEN-LAST:event_claimSelectedBTNActionPerformed
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
+        int removed = SurplusManager.getInstance().deleteExpiredListings();
+
+        if (removed > 0) {
+            JOptionPane.showMessageDialog(this, "Deleted " + removed + " expired listing(s).");
+            populateTable(SurplusManager.getInstance().getAllListings());
+        } else {
+            JOptionPane.showMessageDialog(this, "No expired listings found.");
+        }
     }//GEN-LAST:event_deleteBTNActionPerformed
 
     /**

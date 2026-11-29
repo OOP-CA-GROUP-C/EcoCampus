@@ -1,1 +1,2 @@
-BakeryPack;1;hello;8.0;12:00;Available;true;2;none
+BakeryPack;1;hello;8.0;12:00;Claimed;true;2;none
+GroceryPack;2;chips;2.0;17:00;Claimed;24/12;none
