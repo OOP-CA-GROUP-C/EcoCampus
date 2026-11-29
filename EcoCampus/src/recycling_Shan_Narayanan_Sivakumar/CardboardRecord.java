@@ -16,6 +16,13 @@ public class CardboardRecord extends PaperRecord implements Serializable{
     private String material;
 
     //overloaded constructor
+    public CardboardRecord(boolean flattened, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.flattened = flattened;
+        this.material = material;
+    }
+
+    //overloaded constructor
     public CardboardRecord(boolean flattened, int id, String date, double weightKg) {
         super(id, date, weightKg);
         this.flattened = flattened;

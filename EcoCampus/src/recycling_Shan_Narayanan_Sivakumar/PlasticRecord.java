@@ -15,6 +15,13 @@ public class PlasticRecord extends RecyclingRecord implements Serializable, Recy
     private double pointsPerKg, points;
     private String material;
 
+    public PlasticRecord(double pointsPerKg, double points, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.pointsPerKg = pointsPerKg;
+        this.points = points;
+        this.material = material;
+    }
+
     //overloaded constructor
     public PlasticRecord(int id, String date, double weightKg) {
         super(id, date, weightKg);

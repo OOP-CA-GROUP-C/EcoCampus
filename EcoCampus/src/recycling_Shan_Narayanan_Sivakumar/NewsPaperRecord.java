@@ -16,6 +16,13 @@ public class NewsPaperRecord extends PaperRecord implements Serializable{
     private String material;
 
     //overloaded constructor
+    public NewsPaperRecord(boolean bundled, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.bundled = bundled;
+        this.material = material;
+    }
+
+    //overloaded constructor
     public NewsPaperRecord(boolean bundled, int id, String date, double weightKg) {
         super(id, date, weightKg);
         this.bundled = bundled;

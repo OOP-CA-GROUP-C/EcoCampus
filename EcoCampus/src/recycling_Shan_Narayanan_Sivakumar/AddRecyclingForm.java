@@ -393,8 +393,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     }else if (falseBTN.isSelected()) {
                         bundled = false;
                     }else{
-                        JOptionPane.showMessageDialog(null,"Please select Yes or No for Bundled? \nTry Again!!");
-                        clear();
+                        JOptionPane.showMessageDialog(null,"Please select Yes or No for Bundled? \n                  Try Again!!");
                         return;
                     }
                     NewsPaperRecord np = new NewsPaperRecord();
@@ -413,7 +412,6 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                         capOn = false;
                     }else{
                         JOptionPane.showMessageDialog(null,"Please select Yes or No for Cap on? \n                  Try Again!");
-                        clear();
                         return;
                     }
                     BottleRecord b = new BottleRecord();
@@ -432,7 +430,6 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                         crushed = false;
                     }else{
                         JOptionPane.showMessageDialog(null,"Please select Yes or No for Crushed? \n                  Try Again!!");
-                        clear();
                         return;
                     }
                     CanRecord c = new CanRecord();
@@ -452,7 +449,6 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                         flattened = false;
                     }else{
                         JOptionPane.showMessageDialog(null,"Please select Yes or No for Flattened? \n                  Try Again!!");
-                        clear();
                         return;
                     }
                     CardboardRecord cb = new CardboardRecord();

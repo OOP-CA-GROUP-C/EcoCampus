@@ -16,6 +16,14 @@ public class PaperRecord extends RecyclingRecord implements Serializable, Recycl
     private String material;
 
     //overloaded constructor
+    public PaperRecord(double pointsPerKg, double points, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.pointsPerKg = pointsPerKg;
+        this.points = points;
+        this.material = material;
+    }
+
+    //overloaded constructor
     public PaperRecord(int id, String date, double weightKg) {
         super(id, date, weightKg);
         pointsPerKg = 7.0;
