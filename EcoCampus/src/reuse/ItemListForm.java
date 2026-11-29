@@ -200,7 +200,7 @@ public class ItemListForm extends javax.swing.JFrame {
         String display = "";
         
         for(ReuseItem item: results){
-            display = display+"ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
+            display = "ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
         }
         
         //setting to display the text
