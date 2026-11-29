@@ -19,6 +19,7 @@ public class SearchManageForm extends javax.swing.JFrame{
     /**
      * Creates new form SearchManageForm
      */
+    //constructor
     public SearchManageForm() {
         initComponents();
         manager = new RecyclingManager();
@@ -217,6 +218,7 @@ public class SearchManageForm extends javax.swing.JFrame{
         this.dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
+    //loading records
     private void loadRecords(ArrayList<RecyclingRecord> records) {
         String msge = "";
 

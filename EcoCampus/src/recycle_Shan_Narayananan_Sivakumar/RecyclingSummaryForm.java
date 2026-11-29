@@ -18,6 +18,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame{
     /**
      * Creates new form RecyclingSummaryForm
      */
+    //constructor
     public RecyclingSummaryForm() {
         initComponents();
         manager = new RecyclingManager();
@@ -184,7 +185,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame{
                         .addGap(20, 20, 20)
                         .addComponent(entriesLBL))
                     .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addGap(45, 45, 45)
+                        .addGap(44, 44, 44)
                         .addComponent(totalEntriesLBL)))
                 .addContainerGap(24, Short.MAX_VALUE))
         );
@@ -248,9 +249,9 @@ public class RecyclingSummaryForm extends javax.swing.JFrame{
                     .addComponent(summaryTB)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(62, 62, 62)
+                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(47, 47, 47))
             .addComponent(footerPL1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -273,6 +274,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame{
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
+    //loading summary
     private void loadSummary(){
         double plasticWeight = 0;
         double plasticPoints = 0;
