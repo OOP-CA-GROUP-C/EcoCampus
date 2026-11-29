@@ -489,7 +489,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
 
             ReuseManager.addItem(book);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Book Added successfully ");
+            JOptionPane.showMessageDialog(null, "Book added successfully ");
 
         } else if (type.equals("Textbook")) {
 
@@ -523,7 +523,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
 
             ReuseManager.addItem(tb);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Textbook Added successfully ");
+            JOptionPane.showMessageDialog(null, "Textbook added successfully ");
 
         } else if (type.equals("Novel")) {
 
@@ -543,7 +543,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
 
             ReuseManager.addItem(novel);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Novel Added successfully ");
+            JOptionPane.showMessageDialog(null, "Novel added successfully ");
         }
 
         //clears the form and resets all the value
