@@ -10,6 +10,8 @@ import javax.swing.JOptionPane;
  *
  * @author Malavika Manalur Umamagash
  */
+
+//This forms adds book items like textbook, book and novel
 public class AddBookForm extends javax.swing.JFrame {
 
     //declaring variable
@@ -20,7 +22,7 @@ public class AddBookForm extends javax.swing.JFrame {
      */
     public AddBookForm() {
         initComponents();
-
+        //calling the visibile function
         visibile();
     }
 
@@ -302,9 +304,12 @@ public class AddBookForm extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    //so this visible function sets visibility according to the category which users selects
     private void visibile() {
+        //setting the bookType from the combo box to bookType variable
+        //since the bookTypeCB is a dropdown i am using getSelectedItem and converting the selection into a string so that it can used in the if statements
         String bookType = bookTypeCB.getSelectedItem().toString();
-
+        //setting visibilty according to the category
         if (bookType.equals("Book")) {
 
             titleLBL.setVisible(true);
@@ -374,7 +379,7 @@ public class AddBookForm extends javax.swing.JFrame {
         }
     }
 
-    //clear btn function
+    //so this is clearForm function set everything to null 
     private void clearForm() {
         titleTF.setText("");
         contactTF.setText("");
@@ -382,13 +387,11 @@ public class AddBookForm extends javax.swing.JFrame {
         genreTF.setText("");
         subjectTF.setText("");
         editionTF.setText("");
-
         isHardbackCHB.setSelected(false);
-
         bookTypeCB.setSelectedIndex(0);
         conditionCB.setSelectedIndex(0);
 
-        // Call updateFieldVisibility so hidden fields disappear again after clearing
+        //calling the visible function so this just shows the default one and hides remaining after clearing 
         visibile();
     }
 
@@ -406,11 +409,10 @@ public class AddBookForm extends javax.swing.JFrame {
     private void clearFormBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormBTNActionPerformed
         clearForm();
     }//GEN-LAST:event_clearFormBTNActionPerformed
-
+      
     private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
-
+        
         String type;
-        //since the bookTypeCB is a dropdown i am using getSelectedItem and converting the selection into a string so that it can used in the if statements
         type = bookTypeCB.getSelectedItem().toString();
 
         //declaring variables
@@ -440,7 +442,7 @@ public class AddBookForm extends javax.swing.JFrame {
         }
 
         if (contact.trim().equals("")) {
-            JOptionPane.showMessageDialog(null, "Please enter a mail id to add this item");
+            JOptionPane.showMessageDialog(null, "Please enter a Mail id to add this item");
             return;
         }
 
@@ -460,6 +462,7 @@ public class AddBookForm extends javax.swing.JFrame {
             
         }
         
+        //here i am checking whether the mail id is valid or not 
         if(!ReuseManager.isContactValid(contact)){
             JOptionPane.showMessageDialog(null,"Please enter a valid Email Id for contact");
             return;
@@ -493,8 +496,6 @@ public class AddBookForm extends javax.swing.JFrame {
 
             //validation for edition to check whether its a number
             int edition;
-            
-            
 
             try {
                 edition = Integer.parseInt(num);
