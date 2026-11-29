@@ -25,9 +25,9 @@ public class AddSurplusForm extends javax.swing.JFrame {
     private void updateCategoryFields() {
         String selected = (String) CategoryCB.getSelectedItem();
 
-        boolean isMeal = "Prepared Meal".equals(selected);
-        boolean isBakery = "Bakery Pack".equals(selected);
-        boolean isGrocery = "Grocery Pack".equals(selected);
+        boolean isMeal = selected.equals("Prepared Meal");
+        boolean isBakery = selected.equals("Bakery Pack");
+        boolean isGrocery = selected.equals("Grocery Pack");
 
         // Prepared Meal: Dietary Type & Portions
         dietaryTF.setEnabled(isMeal);
@@ -429,7 +429,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
             SurplusItem newItem = null;
 
-            if ("Prepared Meal".equals(category)) {
+            if (category.equals("Prepared Meal")){
                 String dietary = dietaryTF.getText().trim();
                 String portionsText = portionsTF.getText().trim();
 
@@ -444,7 +444,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 }
                 newItem = new PreparedMeal(title, price, deadline, dietary, portions);
 
-            } else if ("Bakery Pack".equals(category)) {
+            } else if (category.equals("Bakery Pack")) {
                 String countText = itemCountTF.getText().trim();
                 String allergens = AllergnTF.getText().trim();
 
@@ -462,7 +462,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 }
                 newItem = new BakeryPack(title, price, deadline, itemCount, allergens);
 
-            } else if ("Grocery Pack".equals(category)) {
+            } else if (category.equals("Grocery Pack")) {
                 String bestBefore = bestBeforeTF.getText().trim();
                 String storage = storageTF.getText().trim();
 

@@ -100,9 +100,8 @@ public class SurplusManager implements SurplusOperations {
 
         while (it.hasNext()) {
             SurplusItem current = it.next();
-            boolean markedExpired = "Expired".equalsIgnoreCase(current.getStatus());
-            boolean pastDeadline = "Available".equalsIgnoreCase(current.getStatus())&& isDeadlinePassed(current.getPickupDeadline());
-
+            boolean markedExpired = current.getStatus().equalsIgnoreCase("Expired");
+            boolean pastDeadline = current.getStatus().equalsIgnoreCase("Available") && isDeadlinePassed(current.getPickupDeadline());
             if (markedExpired || pastDeadline) {
                 it.remove();
                 removedCount++;
@@ -164,9 +163,9 @@ public class SurplusManager implements SurplusOperations {
         double totalWastePrevented = 0.0;
 
         for (SurplusItem item : listings) {
-            if ("Available".equalsIgnoreCase(item.getStatus())) {
+            if (item.getStatus().equalsIgnoreCase("Available")) {
                 activeCount++;
-            } else if ("Claimed".equalsIgnoreCase(item.getStatus())) {
+            } else if (item.getStatus().equalsIgnoreCase("Claimed")) {
                 claimedCount++;
                 totalMoneySaved += item.calculateMoneySaved();
                 totalWastePrevented += item.calculateWastePreventedKg();
