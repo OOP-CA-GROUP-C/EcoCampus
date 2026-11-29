@@ -16,7 +16,7 @@ public abstract class ReuseItem implements Reuse, Serializable{
     protected String title;
     protected String condition;
     protected String contact;
-    protected boolean available;
+    protected boolean available = true;
     protected String status;
     
     //constructors:
