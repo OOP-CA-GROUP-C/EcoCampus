@@ -111,6 +111,49 @@ public class ReuseManager implements Serializable {
     }
     
     
+    //statistic summary form
+    private static int getTotalItems(){
+        return items.size();
+    }
+    
+    private static int getTotalClaimedItems(){
+        int count = 0;
+        for(ReuseItem item:items){
+            if(!item.getStatus().equals("Available")){
+                count++;
+            }
+        }
+        return count;
+    }
+    
+    private static int getTotalNotClaimedItems(){
+        int notClaimed;
+        notClaimed = items.size() - getTotalClaimedItems();
+        return notClaimed;
+    }
+    
+    private static String getTotalCategoryItems() {
+        String categories[] = {"Books", "Textbooks", "Novel", "Clothes", "Jackets", "Footwears"};
+        String result = "";
+
+        for (String category : categories) {
+            int count = 0;
+
+            for (ReuseItem item : items) {
+                if (item.getCategory().equals(category)) {
+                    count++;
+                }
+            }
+            result = " " + category + ":  " + count + " \n";
+        }
+        return result;    
+    }
+        
+
+    
+
+
+    
     
     //file handling
     public static void writeFile() {
