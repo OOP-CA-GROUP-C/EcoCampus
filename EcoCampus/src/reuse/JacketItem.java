@@ -33,8 +33,6 @@ public class JacketItem extends ClothingItem implements Reuse{
         this.waterproof = waterproof;
     }
 
-    
-    
     //setter 
 
     public void setHooded(boolean hooded) {
