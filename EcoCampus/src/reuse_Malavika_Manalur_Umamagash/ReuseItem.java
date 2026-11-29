@@ -37,8 +37,6 @@ public abstract class ReuseItem implements Reuse, Serializable{
         this.status = status;
     }
 
-    
-    
     //setters
 
     public void setId(int id) {
@@ -98,15 +96,12 @@ public abstract class ReuseItem implements Reuse, Serializable{
         }      
     }
     
+    //for instance
     @Override
     public abstract String getCategory();
     
     @Override
-    public abstract String getDetails();
-
-        
-        
-        
+    public abstract String getDetails();    
     
     
 }

@@ -62,7 +62,7 @@ public class NovelItem extends BookItem implements Reuse, Serializable{
         }else{
             cover = "Paperback";
         }
-        return "[Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" |Status: "+getStatus()+" |Cover: "+cover+" ]";
+        return "[Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" |Status: "+getStatus()+" |Cover: "+cover+" ]";//here i didnt use super.getDetails as the getDetails method in the BookItem class has [] so it would be messy while adding a new variable
     }
     
 }
