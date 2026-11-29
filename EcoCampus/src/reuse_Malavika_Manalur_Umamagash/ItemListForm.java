@@ -155,6 +155,7 @@ public class ItemListForm extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        itemTA.setEditable(false);
         itemTA.setColumns(20);
         itemTA.setRows(5);
         itemSP.setViewportView(itemTA);
