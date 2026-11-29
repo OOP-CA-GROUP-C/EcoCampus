@@ -18,6 +18,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
     public ReuseSummaryForm() {
         initComponents();
         ReuseManager.readFile();
+        //setting every answers to text area 
         totalTA.setText(ReuseManager.getTotalItems());
         totalCategoryTA.setText(ReuseManager.getTotalCategoryItems());
         claimTA.setText(ReuseManager.getTotalClaimedItems());

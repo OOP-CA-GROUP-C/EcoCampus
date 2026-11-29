@@ -88,7 +88,7 @@ public abstract class ReuseItem implements Reuse, Serializable{
         return available;
     }
 
-      
+    //so getStatus method returns the status of availability and returns the string based on the available variable  
     public String getStatus(){
         
         if(available){
