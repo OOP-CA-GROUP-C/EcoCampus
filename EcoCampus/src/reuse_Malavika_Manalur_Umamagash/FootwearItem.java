@@ -4,11 +4,13 @@
  */
 package reuse_Malavika_Manalur_Umamagash;
 
+import java.io.Serializable;
+
 /**
  *
  * @author malavikaumamagash
  */
-public class FootwearItem extends ClothingItem implements Reuse {
+public class FootwearItem extends ClothingItem implements Reuse,Serializable {
     
     //variable
     
