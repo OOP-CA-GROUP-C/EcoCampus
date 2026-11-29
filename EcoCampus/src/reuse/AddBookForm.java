@@ -493,9 +493,15 @@ public class AddBookForm extends javax.swing.JFrame {
 
             //validation for edition to check whether its a number
             int edition;
+            
+            
 
             try {
                 edition = Integer.parseInt(num);
+                if(edition <= 0){
+                JOptionPane.showMessageDialog(null,"Edition must be more than 0");
+                return;
+                }
             } catch (NumberFormatException e) {
                 JOptionPane.showMessageDialog(null, "Please enter a valid number for the edition.");
                 return;

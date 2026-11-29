@@ -273,7 +273,7 @@ public class ItemListForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null,ReuseManager.claimedBy(claimId, name));
             
         }catch(NumberFormatException e){
-            JOptionPane.showConfirmDialog(null,"Please enter a valid number");
+            JOptionPane.showConfirmDialog(null,e);
         }
     }//GEN-LAST:event_claimBTNActionPerformed
 
