@@ -81,7 +81,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
         conditionLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         conditionLBL.setText("Condition:");
 
-        sizeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None selected", "XS", "S", "M", "L", "XL", "XXL", " " }));
+        sizeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None selected", "XS", "S", "M", "L", "XL", "XXL" }));
         sizeCB.addActionListener(this::sizeCBActionPerformed);
 
         hoodedCHB.setText("Hooded");
