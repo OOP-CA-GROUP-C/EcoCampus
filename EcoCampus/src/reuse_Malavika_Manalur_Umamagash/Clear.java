@@ -10,7 +10,7 @@ package reuse_Malavika_Manalur_Umamagash;
  */
 public interface Clear {
     
-    //so this a interface where the method clearForm is not need to be forced in all the classes so i used a interface
+    //so this a interface where the method clearForm is not need to be forced in all the classes so i used a interface every form that implements clear must provide its own clearForm
     public void clearForm();
     
 }

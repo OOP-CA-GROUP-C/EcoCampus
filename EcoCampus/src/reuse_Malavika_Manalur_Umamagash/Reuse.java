@@ -10,7 +10,7 @@ package reuse_Malavika_Manalur_Umamagash;
  */
 public interface Reuse {
     
-    
+    //every form that implements reuse must provide its own methods
     
     //to get all the details about the entered item 
     public String getDetails();
