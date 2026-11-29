@@ -23,6 +23,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         manager.readFromFile();
         question(false);
         loadIndex();
+        clear();
     }
 
     /**
@@ -48,6 +49,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         autoCalcLBL = new javax.swing.JLabel();
         DisplayPane = new javax.swing.JScrollPane();
         displayTA = new javax.swing.JTextArea();
+        jLabel1 = new javax.swing.JLabel();
         controlPL = new javax.swing.JPanel();
         saveRecordBTN = new javax.swing.JButton();
         clearBTN = new javax.swing.JButton();
@@ -116,10 +118,15 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         autoCalcLBL.setForeground(new java.awt.Color(153, 153, 153));
         autoCalcLBL.setText("Auto-Calculated");
 
+        displayTA.setBackground(new java.awt.Color(235, 245, 235));
         displayTA.setColumns(20);
-        displayTA.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        displayTA.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         displayTA.setRows(5);
+        displayTA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 153, 51)));
         DisplayPane.setViewportView(displayTA);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setText("Index (Points per/Kg)");
 
         javax.swing.GroupLayout BodyLayout = new javax.swing.GroupLayout(Body);
         Body.setLayout(BodyLayout);
@@ -146,7 +153,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(pointsTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(autoCalcLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(autoCalcLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         BodyLayout.setVerticalGroup(
@@ -165,8 +173,10 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     .addComponent(textPointsLBL)
                     .addComponent(pointsTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(autoCalcLBL))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
-                .addComponent(DisplayPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(DisplayPane, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -296,7 +306,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
     }
     
     private void loadIndex(){
-        displayTA.setText("Index (Points per Kg) \nPlastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan:5.0 (+2 bonus if crushed)");
+        displayTA.setText("Plastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan:5.0 (+2 bonus if crushed)");
     }
     
     private void materialCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialCBActionPerformed
@@ -325,14 +335,17 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         new RecyclingMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backBTNActionPerformed
-
-    private void clearBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBTNActionPerformed
-        // TODO add your handling code here:
+    
+    private void clear(){
         weightTF.setText("");
         pointsTF.setText("");
         materialCB.setSelectedIndex(0);
         trueFalseBTNG.clearSelection();
-        loadIndex();
+    }
+    
+    private void clearBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBTNActionPerformed
+        // TODO add your handling code here:
+        clear();
     }//GEN-LAST:event_clearBTNActionPerformed
 
     private void pointsTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pointsTFActionPerformed
@@ -344,7 +357,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         String material = materialCB.getSelectedItem().toString();
         
         if(weightTF.getText().isEmpty()){
-            displayTA.append("You haven't entered any value for weight \nPlease enter a valid number for weight \nClick on Clear and try again!!");
+            JOptionPane.showMessageDialog(null,"You haven't entered any value for weight \nPlease enter a valid number for weight \n                    Try Again!");
             return;
         }
         
@@ -359,14 +372,16 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     manager.addRecord(p);
                     pointsTF.setText("" + p.computePoints());
                     manager.writeToFile();
-                    displayTA.setText("Record added! Points:" + p.computePoints());
+                    JOptionPane.showMessageDialog(null,"Record added! Points:" + p.computePoints());
+                    clear();
                 }else if(material.equals("Paper")){
                     PaperRecord pa = new PaperRecord();
                     pa.setWeightKg(weight);
                     manager.addRecord(pa);
                     pointsTF.setText("" + pa.computePoints());
                     manager.writeToFile();
-                    displayTA.setText("Record added! Points:" + pa.computePoints());
+                    JOptionPane.showMessageDialog(null,"Record added! Points:" + pa.computePoints());
+                    clear();
                 }else if(material.equals("NewsPaper")){
                     boolean bundled;
                     if(trueBTN.isSelected()) {
@@ -374,7 +389,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     }else if (falseBTN.isSelected()) {
                         bundled = false;
                     }else{
-                        displayTA.setText("Please select Yes or No for Bundled? \nClick Clear and try again!!");
+                        JOptionPane.showMessageDialog(null,"Please select Yes or No for Bundled? \nTry Again!!");
+                        clear();
                         return;
                     }
                     NewsPaperRecord np = new NewsPaperRecord();
@@ -383,7 +399,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     manager.addRecord(np);
                     pointsTF.setText("" + np.computePoints());
                     manager.writeToFile();        
-                    displayTA.setText("Record added! Points:" + np.computePoints());
+                    JOptionPane.showMessageDialog(null,"Record added! Points:" + np.computePoints());
+                    clear();
                 }else if(material.equals("Bottle")){
                     boolean capOn;
                     if(trueBTN.isSelected()) {
@@ -391,7 +408,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     }else if(falseBTN.isSelected()) {
                         capOn = false;
                     }else{
-                        displayTA.setText("Please select Yes or No for Cap on? \nClick Clear and try again!!");
+                        JOptionPane.showMessageDialog(null,"Please select Yes or No for Cap on? \n                  Try Again!");
+                        clear();
                         return;
                     }
                     BottleRecord b = new BottleRecord();
@@ -400,7 +418,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     manager.addRecord(b);
                     pointsTF.setText("" + b.computePoints());
                     manager.writeToFile();
-                    displayTA.setText("Record added! Points:" + b.computePoints());
+                    JOptionPane.showMessageDialog(null,"Record added! Points:" + b.computePoints());
+                    clear();
                 }else if(material.equals("Can")){
                     boolean crushed;
                     if(trueBTN.isSelected()) {
@@ -408,7 +427,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     }else if(falseBTN.isSelected()) {
                         crushed = false;
                     }else{
-                        displayTA.setText("Please select Yes or No for Crushed? \nClick Clear and try again!!");
+                        JOptionPane.showMessageDialog(null,"Please select Yes or No for Crushed? \n                  Try Again!!");
+                        clear();
                         return;
                     }
                     CanRecord c = new CanRecord();
@@ -418,7 +438,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     pointsTF.setText("" + c.computePoints());
                     manager.writeToFile();
                     DisplayPane.setVisible(true);  
-                    displayTA.setText("Record added! Points" + c.computePoints());
+                    JOptionPane.showMessageDialog(null,"Record added! Points" + c.computePoints());
+                    clear();
                 }else if(material.equals("Cardboard")){
                     boolean flattened;
                     if(trueBTN.isSelected()) {
@@ -426,7 +447,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     }else if(falseBTN.isSelected()) {
                         flattened = false;
                     }else{
-                        displayTA.setText("Please select Yes or No for Flattened? \nClick Clear and try again!!");
+                        JOptionPane.showMessageDialog(null,"Please select Yes or No for Flattened? \n                  Try Again!!");
+                        clear();
                         return;
                     }
                     CardboardRecord cb = new CardboardRecord();
@@ -435,18 +457,22 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     manager.addRecord(cb);
                     pointsTF.setText("" + cb.computePoints());
                     manager.writeToFile();
-                    displayTA.setText("Record added! Points:" + cb.computePoints());
+                    JOptionPane.showMessageDialog(null,"Record added! Points:" + cb.computePoints());
+                    clear();
                 }else{
-                    displayTA.setText("You haven't selected material type please select the material type \nClick on Clear and try again!!");
+                    JOptionPane.showMessageDialog(null,"You haven't selected material type please select the material type \n                                   Try Again!");
+                    clear();
                 }
             }else if(weight < 0){
-                 displayTA.setText("You have entered a negative number for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
+                 JOptionPane.showMessageDialog(null,"You have entered a negative number for weight \nPlease enter a valid number for weight. \n                     Try Again!");
+                 clear();
             }else{
-                displayTA.setText("You have entered 0 for weight \nPlease enter a valid number for weight. \nClick on Clear and try again!!");
+                JOptionPane.showMessageDialog(null,"You have entered 0 for weight \nPlease enter a valid number for weight. \n                      Try Again!");
+                clear();
            }
        }catch(NumberFormatException e){
-            JOptionPane.showMessageDialog(null, "You have entered a invalid weight");
-            displayTA.setText("Record was not added! \nInvalid Weight \nClick Clear and Try Again!");
+            JOptionPane.showMessageDialog(null, "You have entered a invalid weight\n                 Try Again!");
+            clear();
         }
         
     }//GEN-LAST:event_saveRecordBTNActionPerformed
@@ -496,6 +522,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JComboBox<String> materialCB;
     private javax.swing.JTextField pointsTF;
     private javax.swing.JLabel questionLBL;
