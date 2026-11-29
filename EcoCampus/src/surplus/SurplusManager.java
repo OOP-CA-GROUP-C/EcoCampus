@@ -30,6 +30,7 @@ public class SurplusManager implements SurplusOperations {
         loadFromFile();
     }
     
+    //checking if an instance already exists , if not it creates one
     public static SurplusManager getInstance() {
         if (instance == null) {
             instance = new SurplusManager();
@@ -37,6 +38,10 @@ public class SurplusManager implements SurplusOperations {
         return instance;
     }
     
+    
+    //override methods
+    
+    //to add a listing and set the id
     @Override
     public void addListing(SurplusItem item) {
         if (item != null) {
@@ -52,6 +57,7 @@ public class SurplusManager implements SurplusOperations {
         return listings;
     }
     
+    //to see just the listings marked as available
     @Override
     public ArrayList<SurplusItem> getAvailableListings() {
         ArrayList<SurplusItem> available = new ArrayList<>();
@@ -62,7 +68,8 @@ public class SurplusManager implements SurplusOperations {
         }
         return available;
     }
-
+    
+    //to search by category
     @Override
     public ArrayList<SurplusItem> searchByCategory(String category) {
         if (category == null || category.trim().isEmpty() || category.equalsIgnoreCase("All")) {
@@ -77,7 +84,8 @@ public class SurplusManager implements SurplusOperations {
         }
         return results;
     }
-
+    
+    //to claim listing and also check if it is already 
     @Override
     public boolean claimListing(int id) {
         for (SurplusItem item : listings) {
@@ -87,7 +95,7 @@ public class SurplusManager implements SurplusOperations {
                     saveToFile();
                     return true;
                 }
-                return false; // Already claimed or expired
+                return false;
             }
         }
         return false;
@@ -103,7 +111,7 @@ public class SurplusManager implements SurplusOperations {
             boolean markedExpired = current.getStatus().equalsIgnoreCase("Expired");
             boolean pastDeadline = current.getStatus().equalsIgnoreCase("Available") && isDeadlinePassed(current.getPickupDeadline());
             if (markedExpired || pastDeadline) {
-                it.remove();
+                it.remove(); //removes the listings
                 removedCount++;
             }
         }
@@ -137,7 +145,7 @@ public class SurplusManager implements SurplusOperations {
     public void loadFromFile() {
         listings = fileHandler.loadItems();
 
-        // Ensure nextId is always higher than any loaded ID to prevent duplicates
+        // Ensure nextId is always higher than any previous loaded ID to prevent duplicates
         int maxId = 0;
         for (SurplusItem item : listings) {
             if (item.getId() > maxId) {
@@ -156,6 +164,7 @@ public class SurplusManager implements SurplusOperations {
         return null;
     }
     
+    //used to get values for the dashboard
     public SurplusStats getDashboardStats() {
         int activeCount = 0;
         int claimedCount = 0;
@@ -180,7 +189,7 @@ public class SurplusManager implements SurplusOperations {
             return false;
         }
         try {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("H:mm");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("H:mm"); //used to format the time to check for expired
             LocalTime deadlineTime = LocalTime.parse(deadline.trim(), formatter);
             return deadlineTime.isBefore(LocalTime.now());
         } catch (DateTimeParseException e) {
