@@ -20,8 +20,7 @@ import javax.swing.JOptionPane;
  */
 public class RecyclingManager implements Serializable{
     //declaring variables
-    private ArrayList<RecyclingRecord> records;
-    private double totalWeight; 
+    private ArrayList<RecyclingRecord> records; 
 
     //defalut constructor
     public RecyclingManager() {
@@ -59,15 +58,6 @@ public class RecyclingManager implements Serializable{
             }
         }
         return temp;
-    }
-    
-    //gettting total points
-    public double getTotalPoints(){
-        double total = 0;
-        for(RecyclingRecord r : records){
-            total += r.computePoints();
-        }
-        return total;
     }
     
     //getting total number of entries
@@ -131,8 +121,18 @@ public class RecyclingManager implements Serializable{
         
     }
     
+    //gettting total points
+    public double getTotalPoints(){
+        double totalPoints = 0;
+        for(RecyclingRecord r : records){
+            totalPoints += r.computePoints();
+        }
+        return totalPoints;
+    }
+    
     //getting total weight
-    public double getTotalWeight(){ 
+    public double getTotalWeight(){
+        double totalWeight = 0;
         for(RecyclingRecord r : records){
             totalWeight += r.getWeightKg();
         }

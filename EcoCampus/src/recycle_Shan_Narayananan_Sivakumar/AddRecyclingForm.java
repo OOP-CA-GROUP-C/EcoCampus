@@ -17,6 +17,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
     /**
      * Creates new form AddRecyclingForm
      */
+    //constructor
     public AddRecyclingForm() {
         initComponents();
         manager = new RecyclingManager();
@@ -49,7 +50,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         autoCalcLBL = new javax.swing.JLabel();
         DisplayPane = new javax.swing.JScrollPane();
         displayTA = new javax.swing.JTextArea();
-        jLabel1 = new javax.swing.JLabel();
+        IndexLBL = new javax.swing.JLabel();
         controlPL = new javax.swing.JPanel();
         saveRecordBTN = new javax.swing.JButton();
         clearBTN = new javax.swing.JButton();
@@ -125,8 +126,8 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         displayTA.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 153, 51)));
         DisplayPane.setViewportView(displayTA);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel1.setText("Index (Points per/Kg)");
+        IndexLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        IndexLBL.setText("Index (Points per/Kg)");
 
         javax.swing.GroupLayout BodyLayout = new javax.swing.GroupLayout(Body);
         Body.setLayout(BodyLayout);
@@ -154,7 +155,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                                 .addComponent(pointsTF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(autoCalcLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(IndexLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         BodyLayout.setVerticalGroup(
@@ -174,7 +175,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     .addComponent(pointsTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(autoCalcLBL))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
+                .addComponent(IndexLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(DisplayPane, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -295,6 +296,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
+    //question panel for hiding and showing
     private void question(boolean t){
         questionPanel.setVisible(t);
             questionLBL.setVisible(t);
@@ -305,6 +307,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
             falseBTN.setEnabled(t);
     }
     
+    //loading index
     private void loadIndex(){
         displayTA.setText("Plastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan:5.0 (+2 bonus if crushed)");
     }
@@ -336,6 +339,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         this.dispose();
     }//GEN-LAST:event_backBTNActionPerformed
     
+    //clearing
     private void clear(){
         weightTF.setText("");
         pointsTF.setText("");
@@ -513,6 +517,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Body;
     private javax.swing.JScrollPane DisplayPane;
+    private javax.swing.JLabel IndexLBL;
     private javax.swing.JLabel autoCalcLBL;
     private javax.swing.JButton backBTN;
     private javax.swing.JButton clearBTN;
@@ -522,7 +527,6 @@ public class AddRecyclingForm extends javax.swing.JFrame{
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JComboBox<String> materialCB;
     private javax.swing.JTextField pointsTF;
     private javax.swing.JLabel questionLBL;
