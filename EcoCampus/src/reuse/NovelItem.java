@@ -13,9 +13,7 @@ public class NovelItem extends BookItem implements Reuse{
     //variable
     
     private boolean hardback;
-    
-    
-    
+
     //constructor:
     
     //default constructor:
@@ -33,12 +31,6 @@ public class NovelItem extends BookItem implements Reuse{
         super(author, genre, id, title, condition, contact, available, status);
         this.hardback = hardback;
     }
-
-    
-
-    
-    
-    
 
     //setter
 
