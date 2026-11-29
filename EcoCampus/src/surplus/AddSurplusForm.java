@@ -451,9 +451,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 String allergens = AllergnTF.getText().trim().replace(";", ",");
 
                 if (countText.isEmpty()) {
-                    JOptionPane.showMessageDialog(this,
-                            "Please enter the Item Count for the Bakery Pack.",
-                            "Missing Information", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(this,"Please enter the Item Count for the Bakery Pack.");
                     return;
                 }
                 if (allergens.isEmpty()) {
@@ -461,9 +459,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 }
                 int itemCount = Integer.parseInt(countText);
                 if (itemCount <= 0) {
-                    JOptionPane.showMessageDialog(this,
-                            "Item count must be at least 1.",
-                            "Invalid Input", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(this,"Item count must be at least 1.");
                     return;
                 }
                 newItem = new BakeryPack(title, price, deadline, itemCount, allergens);
@@ -473,9 +469,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 String storage = storageTF.getText().trim().replace(";", ",");
 
                 if (bestBefore.isEmpty() || storage.isEmpty()) {
-                    JOptionPane.showMessageDialog(this,
-                            "Please enter both Best Before Date and Storage Type.",
-                            "Missing Information", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(this,"Please enter both Best Before Date and Storage Type.");
                     return;
                 }
                 newItem = new GroceryPack(title, price, deadline, bestBefore, storage);
@@ -483,16 +477,12 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
             if (newItem != null) {
                 SurplusManager.getInstance().addListing(newItem);
-                JOptionPane.showMessageDialog(this,
-                        "Listing saved successfully!\n" + newItem.getDetails(),
-                        "Success", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this,"Listing saved successfully!\n" + newItem.getDetails());
                 clearForm();
             }
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter valid numbers for Price, Portions, or Item Count.",
-                    "Invalid Number", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,"Please enter valid numbers for Price, Portions, or Item Count.");
         }
     }//GEN-LAST:event_saveListingBTNActionPerformed
 
