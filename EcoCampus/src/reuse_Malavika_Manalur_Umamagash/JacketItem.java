@@ -76,7 +76,7 @@ public class JacketItem extends ClothingItem implements Reuse,Serializable{
         if(waterproof){
             water = "Yes";
         }else{
-            water = "Yes";
+            water = "No";
         }
         return "[Size: "+getSize()+" | Contact: "+getContact()+" |Status: "+getStatus()+" | Waterproof: "+water+" | Hood: "+hood+" ]";//here i didnt use super.getDetails as the getDetails method in the ClothingItem class has [] so it would be messy while adding a new variable 
     }

@@ -367,6 +367,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
         // TODO add your handling code here:
     }//GEN-LAST:event_conditionCBActionPerformed
     //clear form function sets everything to default empty values 
+    //from interface Clear
     @Override
     public void clearForm() {
         titleTF.setText("");

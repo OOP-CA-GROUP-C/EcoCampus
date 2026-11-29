@@ -381,6 +381,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
     }
 
     //so this is clearForm function set everything to null 
+    //from interface Clear
     @Override
     public void clearForm() {
         titleTF.setText("");
