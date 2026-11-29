@@ -10,7 +10,7 @@ package reuse_Malavika_Manalur_Umamagash;
  */
 public interface Reuse {
     
-    //i am using interface here so i dont need to force these methods in the other class i can implement in the class where these methods are needed.
+    
     
     //to get all the details about the entered item 
     public String getDetails();
