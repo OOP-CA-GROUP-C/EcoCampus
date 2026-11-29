@@ -112,12 +112,12 @@ public class ReuseManager implements Serializable {
     
     
     //statistic summary form
-    private static String getTotalItems(){
+    public static String getTotalItems(){
         return "Total Items: "+items.size();
         
     }
     
-    private static String getTotalClaimedItems(){
+    public static String getTotalClaimedItems(){
         int count = 0;
         for(ReuseItem item:items){
             if(!item.getStatus().equals("Available")){
@@ -127,13 +127,13 @@ public class ReuseManager implements Serializable {
         return "Claimed Items: "+count;
     }
     
-    private static String getTotalNotClaimedItems(){
+    public static String getTotalNotClaimedItems(){
         int notClaimed;
         notClaimed = items.size() - Integer.parseInt(getTotalClaimedItems());
         return "Not Claimed Items: "+notClaimed;
     }
     
-    private static String getTotalCategoryItems() {
+    public static String getTotalCategoryItems() {
         String categories[] = {"Books", "Textbooks", "Novel", "Clothes", "Jackets", "Footwears"};
         String result = "";
 
