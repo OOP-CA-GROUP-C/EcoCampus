@@ -28,7 +28,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) marketPlaceTB.getModel();
         model.setRowCount(0); // Clears the default empty rows
 
-        for (SurplusItem item : items) {
+        for (SurplusItem item : items) { //adding columns
             model.addRow(new Object[]{
                 item.getId(),
                 item.getTitle(),
@@ -268,7 +268,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         // TODO add your handling code here:
         int selectedRow = marketPlaceTB.getSelectedRow();
 
-        if (selectedRow == -1) {
+        if (selectedRow == -1) {//checks if a row is even selected
             JOptionPane.showMessageDialog(this, "Please select a listing first.");
             return;
         }
@@ -297,7 +297,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
                 populateTable(SurplusManager.getInstance().getAllListings());
             }
         } else {
-            // If no row is selected, remove all expired listings
+            // If no row is selected then remove all expired listings
             int removed = SurplusManager.getInstance().deleteExpiredListings();
             if (removed > 0) {
                 JOptionPane.showMessageDialog(this, "Deleted " + removed + " expired listing(s).");
