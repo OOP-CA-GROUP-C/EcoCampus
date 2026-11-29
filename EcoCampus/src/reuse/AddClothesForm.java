@@ -18,9 +18,7 @@ public class AddClothesForm extends javax.swing.JFrame {
      * Creates new form AddClothesForm
      */
     public AddClothesForm() {
-        initComponents();
-        
-        
+        initComponents(); 
         visibile();
     }
 
@@ -293,7 +291,6 @@ public class AddClothesForm extends javax.swing.JFrame {
 
         if (selected.equals("Clothes")){
             // Basic clothes: only needs Title, Condition, and Size
-            
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -311,9 +308,7 @@ public class AddClothesForm extends javax.swing.JFrame {
             fTypeTF.setVisible(false);
 
         }else if (selected.equals("Jacket")){
-            // Jacket: adds Hooded and Waterproof checkboxes
-            
-            
+            // Jacket: adds Hooded and Waterproof checkboxes  
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -333,9 +328,7 @@ public class AddClothesForm extends javax.swing.JFrame {
             fTypeTF.setVisible(false);
 
         }else if (selected.equals("Footwear")){
-            // Footwear: hides clothing Size/checkboxes, shows Shoe Size and Type (Sandal, Shoe, Heels)
-            
-            
+            // Footwear: hides clothing Size/checkboxes, shows Shoe Size and Type (Sandal, Shoe, Heels)   
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -479,9 +472,6 @@ public class AddClothesForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null,"Please select a Size to add this item");
             return;            
             }
-            
-            
-            
             JacketItem jacket = new JacketItem();
             
             jacket.setTitle(title);
@@ -517,7 +507,7 @@ public class AddClothesForm extends javax.swing.JFrame {
                     return;
                 }
             } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(null, e);
+                JOptionPane.showMessageDialog(null,"Please enter a valid number for shoe size");
                 return; 
             }
             
@@ -530,9 +520,6 @@ public class AddClothesForm extends javax.swing.JFrame {
             fw.setShoeSize(shoeSize);
             fw.setFType(fType);
             
-            
-
-
             ReuseManager.addItem(fw);
         }
 
@@ -542,7 +529,7 @@ public class AddClothesForm extends javax.swing.JFrame {
     }//GEN-LAST:event_saveListingBTNActionPerformed
 
     private void clothesTypeCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clothesTypeCBActionPerformed
-        // TODO add your handling code here:
+
         visibile();
     }//GEN-LAST:event_clothesTypeCBActionPerformed
 
