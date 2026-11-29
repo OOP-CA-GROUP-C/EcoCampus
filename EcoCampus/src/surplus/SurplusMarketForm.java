@@ -25,7 +25,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
     }
     
     private void populateTable(ArrayList<SurplusItem> items) {
-        DefaultTableModel model = (DefaultTableModel) marketPlaceTB.getModel();
+        DefaultTableModel model = (DefaultTableModel) marketPlaceTable.getModel();
         model.setRowCount(0); // Clears the default empty rows
 
         for (SurplusItem item : items) { //adding columns
@@ -61,7 +61,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         deleteBTN = new javax.swing.JButton();
         backMainBTN = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        marketPlaceTB = new javax.swing.JTable();
+        marketPlaceTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(640, 430));
@@ -159,7 +159,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
-        marketPlaceTB.setModel(new javax.swing.table.DefaultTableModel(
+        marketPlaceTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -204,7 +204,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(marketPlaceTB);
+        jScrollPane1.setViewportView(marketPlaceTable);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -266,14 +266,14 @@ public class SurplusMarketForm extends javax.swing.JFrame {
 
     private void claimSelectedBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimSelectedBTNActionPerformed
         // TODO add your handling code here:
-        int selectedRow = marketPlaceTB.getSelectedRow();
+        int selectedRow = marketPlaceTable.getSelectedRow();
 
         if (selectedRow == -1) {//checks if a row is even selected
             JOptionPane.showMessageDialog(this, "Please select a listing first.");
             return;
         }
 
-        int id = (int) marketPlaceTB.getValueAt(selectedRow, 0);
+        int id = (int) marketPlaceTable.getValueAt(selectedRow, 0);
         boolean claimed = SurplusManager.getInstance().claimListing(id);
 
         if (claimed) {
@@ -286,11 +286,11 @@ public class SurplusMarketForm extends javax.swing.JFrame {
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
-        int selectedRow = marketPlaceTB.getSelectedRow();
+        int selectedRow = marketPlaceTable.getSelectedRow();
 
         if (selectedRow != -1) {
             // Delete the specific listing selected in the table
-            int id = (int) marketPlaceTB.getValueAt(selectedRow, 0);
+            int id = (int) marketPlaceTable.getValueAt(selectedRow, 0);
             boolean deleted = SurplusManager.getInstance().deleteListingById(id);
             if (deleted) {
                 JOptionPane.showMessageDialog(this, "Selected listing deleted.");
@@ -349,7 +349,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable marketPlaceTB;
+    private javax.swing.JTable marketPlaceTable;
     private javax.swing.JButton searchBTN;
     // End of variables declaration//GEN-END:variables
 }

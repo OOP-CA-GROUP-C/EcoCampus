@@ -63,10 +63,7 @@ public class GroceryPack extends SurplusItem {
 
     @Override
     public double calculateWastePreventedKg() {
-        if (storageType != null && (storageType.equalsIgnoreCase("Chilled")|| storageType.equalsIgnoreCase("Frozen"))) {
-            return 1.5;
-        }
-        return 1.0;
+        return 1.5;
     }
 
     @Override
