@@ -17,6 +17,23 @@ public class SurplusMarketForm extends javax.swing.JFrame {
      */
     public SurplusMarketForm() {
         initComponents();
+        populateTable(SurplusManager.getInstance().getAllListings());
+    }
+    
+    private void populateTable(ArrayList<SurplusItem> items) {
+        DefaultTableModel model = (DefaultTableModel) marketPlaceTB.getModel();
+        model.setRowCount(0); // Clears the default empty rows
+
+        for (SurplusItem item : items) {
+            model.addRow(new Object[]{
+                item.getId(),
+                item.getTitle(),
+                item.getCategory(),
+                String.format("€%.2f", item.getDiscountedPrice()),
+                item.getPickupDeadline(),
+                item.getStatus()
+            });
+        }
     }
 
     /**
@@ -79,17 +96,19 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         FilterLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         FilterLBL.setText("Filter by Category:");
 
-        filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Prepared Meal", "Bakery Pack", "Grocery Pack", " " }));
+        filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Prepared Meal", "Bakery Pack", "Grocery Pack", " " }));
 
         searchBTN.setBackground(new java.awt.Color(51, 153, 0));
         searchBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         searchBTN.setForeground(new java.awt.Color(255, 255, 255));
         searchBTN.setText("Search");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
 
         availableBTN.setBackground(new java.awt.Color(102, 153, 0));
         availableBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         availableBTN.setForeground(new java.awt.Color(255, 255, 255));
         availableBTN.setText("Show Available");
+        availableBTN.addActionListener(this::availableBTNActionPerformed);
 
         headerPL1.setBackground(new java.awt.Color(52, 73, 94));
 
@@ -97,11 +116,13 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         claimSelectedBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         claimSelectedBTN.setForeground(new java.awt.Color(255, 255, 255));
         claimSelectedBTN.setText("Claim Selected ");
+        claimSelectedBTN.addActionListener(this::claimSelectedBTNActionPerformed);
 
         deleteBTN.setBackground(new java.awt.Color(0, 153, 153));
         deleteBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         deleteBTN.setForeground(new java.awt.Color(255, 255, 255));
         deleteBTN.setText("Delete Expired ");
+        deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
         backMainBTN.setBackground(new java.awt.Color(100, 100, 100));
         backMainBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
@@ -225,6 +246,22 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         new SurplusMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backMainBTNActionPerformed
+
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void availableBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_availableBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_availableBTNActionPerformed
+
+    private void claimSelectedBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimSelectedBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_claimSelectedBTNActionPerformed
+
+    private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_deleteBTNActionPerformed
 
     /**
      * @param args the command line arguments
