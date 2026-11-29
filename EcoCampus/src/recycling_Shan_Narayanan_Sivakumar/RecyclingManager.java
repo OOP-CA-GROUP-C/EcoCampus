@@ -88,7 +88,7 @@ public class RecyclingManager implements Serializable{
        ObjectOutputStream oStream;
        
        try{
-           outFile = new File("output.dat");
+           outFile = new File("recycling.dat");
            fStream = new FileOutputStream(outFile);
            oStream = new ObjectOutputStream(fStream);
            
@@ -107,7 +107,7 @@ public class RecyclingManager implements Serializable{
         ObjectInputStream oStream;
         
         try{   
-            inFile = new File("output.dat");
+            inFile = new File("recycling.dat");
             fStream = new FileInputStream(inFile);
             oStream = new ObjectInputStream(fStream);
             records = (ArrayList<RecyclingRecord>) oStream.readObject();
