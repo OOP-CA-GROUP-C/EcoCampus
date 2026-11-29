@@ -30,7 +30,7 @@ public class FootwearItem extends ClothingItem implements Reuse,Serializable {
         super(size, id, title, condition, contact, available, status);
     }
     
-    
+    //full constructor:
 
     public FootwearItem(double shoeSize, String fType, String size, int id, String title, String condition, String contact, boolean available, String status) {
         super(size, id, title, condition, contact, available, status);

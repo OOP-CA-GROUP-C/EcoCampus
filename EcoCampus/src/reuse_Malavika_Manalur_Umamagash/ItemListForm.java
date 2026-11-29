@@ -9,7 +9,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Malavika Manalur Umamagash
+ * @author malavikaumamagash
  */
 public class ItemListForm extends javax.swing.JFrame {
     

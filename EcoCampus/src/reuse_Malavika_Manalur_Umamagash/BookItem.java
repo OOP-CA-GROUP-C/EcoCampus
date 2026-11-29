@@ -29,6 +29,8 @@ public class BookItem extends ReuseItem implements Reuse,Serializable{
     public BookItem(int id, String title, String condition, String contact, boolean available, String status) {
         super(id, title, condition, contact, available, status);
     }
+    
+    //full constructor:
 
     public BookItem(String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
         super(id, title, condition, contact, available, status);

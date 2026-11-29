@@ -8,7 +8,7 @@ import main.MainMenu;
 
 /**
  *
- * @author Malavika Manalur Umamagash
+ * @author malavikaumamagash
  */
 public class ReuseMenu extends javax.swing.JFrame {
     

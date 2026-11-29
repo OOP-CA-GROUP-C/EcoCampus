@@ -8,7 +8,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Malavika Manalur Umamagash
+ * @author malavikaumamagash
  */
 
 //This forms adds book items like textbook, book and novel

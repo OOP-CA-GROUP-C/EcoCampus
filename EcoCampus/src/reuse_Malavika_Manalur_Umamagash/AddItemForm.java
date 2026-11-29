@@ -8,7 +8,7 @@ package reuse_Malavika_Manalur_Umamagash;
 
 /**
  *
- * @author Malavika Manalur Umamagash
+ * @author malavikaumamagash
  */
 public class AddItemForm extends javax.swing.JFrame {
     

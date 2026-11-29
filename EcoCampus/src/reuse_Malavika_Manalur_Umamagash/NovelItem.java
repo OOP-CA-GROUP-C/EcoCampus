@@ -28,7 +28,8 @@ public class NovelItem extends BookItem implements Reuse, Serializable{
     public NovelItem(String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
         super(author, genre, id, title, condition, contact, available, status);
     }
-
+    
+    //full constructor:
     public NovelItem(boolean hardback, String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
         super(author, genre, id, title, condition, contact, available, status);
         this.hardback = hardback;

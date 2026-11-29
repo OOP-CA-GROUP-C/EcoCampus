@@ -30,7 +30,8 @@ public class TextbookItem extends BookItem implements Reuse,Serializable {
     public TextbookItem(String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
         super(author, genre, id, title, condition, contact, available, status);
     }
-
+    
+    //full constructor:
     public TextbookItem(String subject, int edition, String author, String genre, int id, String title, String condition, String contact, boolean available, String status) {
         super(author, genre, id, title, condition, contact, available, status);
         this.subject = subject;

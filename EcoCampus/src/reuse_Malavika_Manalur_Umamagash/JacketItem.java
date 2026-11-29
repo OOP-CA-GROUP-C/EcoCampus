@@ -28,7 +28,8 @@ public class JacketItem extends ClothingItem implements Reuse,Serializable{
     public JacketItem(String size, int id, String title, String condition, String contact, boolean available, String status) {
         super(size, id, title, condition, contact, available, status);
     }
-
+    
+    //full constructor:
     public JacketItem(boolean hooded, boolean waterproof, String size, int id, String title, String condition, String contact, boolean available, String status) {
         super(size, id, title, condition, contact, available, status);
         this.hooded = hooded;

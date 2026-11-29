@@ -27,6 +27,8 @@ public class ClothingItem extends ReuseItem implements Reuse,Serializable{
     public ClothingItem(int id, String title, String condition, String contact, boolean available, String status) {
         super(id, title, condition, contact, available, status);
     }
+    
+    //full constructor:
 
     public ClothingItem(String size, int id, String title, String condition, String contact, boolean available, String status) {
         super(id, title, condition, contact, available, status);
