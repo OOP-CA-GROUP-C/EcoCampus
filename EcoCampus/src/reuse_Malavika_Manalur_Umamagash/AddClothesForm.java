@@ -466,7 +466,8 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
           
             
             ReuseManager.addItem(clothes);
-            
+            //success message for the user
+            JOptionPane.showMessageDialog(null, "Clothing Added successfully ");
             
             
         }else if (type.equals("Jacket")){
@@ -486,6 +487,8 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             
             //adding to the arrayList
             ReuseManager.addItem(jacket);
+            //success message for the user
+            JOptionPane.showMessageDialog(null, "Jacket Added successfully ");
             
       
 
@@ -524,9 +527,10 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             fw.setFType(fType);
             
             ReuseManager.addItem(fw);
+            JOptionPane.showMessageDialog(null, "Footwear Added successfully");
         }
 
-        JOptionPane.showMessageDialog(this, "Clothing Added!");
+        
         clearForm();
 
     }//GEN-LAST:event_saveListingBTNActionPerformed
