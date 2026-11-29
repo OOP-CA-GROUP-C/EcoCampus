@@ -33,12 +33,6 @@ public class BookItem extends ReuseItem implements Reuse{
         this.author = author;
         this.genre = genre;
     }
-
-    
-
-    
-    
-    
     
     //setters:
 
@@ -49,9 +43,7 @@ public class BookItem extends ReuseItem implements Reuse{
     public void setGenre(String genre) {
         this.genre = genre;
     }
-    
-    
-    
+
     //getter:
 
     public String getAuthor() {
@@ -71,12 +63,6 @@ public class BookItem extends ReuseItem implements Reuse{
     public String getDetails(){
         return "[ Author: " + author + " | Genre: " + genre +" | Contact: " + getContact()+" |Status: "+getStatus()+" ]";
     }
-
-  
-    
-   
-    
-    
-    
+ 
     
 }
