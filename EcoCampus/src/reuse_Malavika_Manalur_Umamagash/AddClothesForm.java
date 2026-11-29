@@ -18,7 +18,8 @@ public class AddClothesForm extends javax.swing.JFrame {
      * Creates new form AddClothesForm
      */
     public AddClothesForm() {
-        initComponents(); 
+        initComponents();
+        //calling the visibile function
         visibile();
     }
 
@@ -285,8 +286,9 @@ public class AddClothesForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    
+    //so this visible function sets visibility according to the category which users selects
     private void visibile() {
+        //since the clothesTypeCB is a dropdown i am using getSelectedItem and converting the selection into a string so that it can used in the if statements
         String selected = clothesTypeCB.getSelectedItem().toString();
 
         if (selected.equals("Clothes")){
@@ -308,7 +310,7 @@ public class AddClothesForm extends javax.swing.JFrame {
             fTypeTF.setVisible(false);
 
         }else if (selected.equals("Jacket")){
-            // Jacket: adds Hooded and Waterproof checkboxes  
+            //Jacket adds Hooded and Waterproof checkboxes  
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -328,7 +330,7 @@ public class AddClothesForm extends javax.swing.JFrame {
             fTypeTF.setVisible(false);
 
         }else if (selected.equals("Footwear")){
-            // Footwear: hides clothing Size/checkboxes, shows Shoe Size and Type (Sandal, Shoe, Heels)   
+            // Footwear hides clothing size and shows shoe size and type   
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -363,7 +365,7 @@ public class AddClothesForm extends javax.swing.JFrame {
     private void conditionCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_conditionCBActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_conditionCBActionPerformed
-    
+    //clear form function sets everything to default empty values 
     private void clearForm() {
         titleTF.setText("");
         contactTF.setText("");
@@ -375,7 +377,7 @@ public class AddClothesForm extends javax.swing.JFrame {
         sizeCB.setSelectedIndex(0);
         clothesTypeCB.setSelectedIndex(0);
 
-        // Call updateFieldVisibility so hidden fields disappear again after clearing
+        //callinf the visible function so the form is set to default fields after clearing
         visibile();
     }
     private void clearFormBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormBTNActionPerformed
@@ -395,7 +397,6 @@ public class AddClothesForm extends javax.swing.JFrame {
     private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
        
         String type;
-        // since the clothesTypeCB is a dropdown i am using getSelectedItem and converting the selection into a string so that it can used in the if statements
         type = clothesTypeCB.getSelectedItem().toString();
         
         
@@ -481,7 +482,7 @@ public class AddClothesForm extends javax.swing.JFrame {
             jacket.setHooded(isHooded);
             jacket.setWaterproof(isWaterproof);
             
-            
+            //adding to the arrayList
             ReuseManager.addItem(jacket);
             
       
@@ -529,7 +530,7 @@ public class AddClothesForm extends javax.swing.JFrame {
     }//GEN-LAST:event_saveListingBTNActionPerformed
 
     private void clothesTypeCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clothesTypeCBActionPerformed
-
+     
         visibile();
     }//GEN-LAST:event_clothesTypeCBActionPerformed
 
