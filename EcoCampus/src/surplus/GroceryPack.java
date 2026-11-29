@@ -21,7 +21,7 @@ public class GroceryPack extends SurplusItem {
         this.storageType = "Ambient";
     }
 
-    // Constructor 
+    // overloaded Constructor 
     public GroceryPack(String title, double discountedPrice, String pickupDeadline,String bestBeforeDate, String storageType) {
         super(title, "Grocery Pack", discountedPrice, pickupDeadline);
         this.bestBeforeDate = bestBeforeDate;
