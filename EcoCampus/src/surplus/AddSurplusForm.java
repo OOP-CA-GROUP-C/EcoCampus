@@ -410,9 +410,9 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
         // TODO add your handling code here:
-        String title = foodTitleTF1.getText().trim().replace(";", ",");
+        String title = foodTitleTF1.getText().trim();
         String priceText = DiscountedPriceTF.getText().trim();
-        String deadline = pickupDeadlineTF.getText().trim().replace(";", ",");
+        String deadline = pickupDeadlineTF.getText().trim();
         String category = (String) CategoryCB.getSelectedItem();
 
         if (title.isEmpty() || priceText.isEmpty() || deadline.isEmpty()) {
@@ -430,7 +430,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
             SurplusItem newItem = null;
 
             if ("Prepared Meal".equals(category)) {
-                String dietary = dietaryTF.getText().trim().replace(";", ",");
+                String dietary = dietaryTF.getText().trim();
                 String portionsText = portionsTF.getText().trim();
 
                 if (dietary.isEmpty() || portionsText.isEmpty()) {
@@ -446,7 +446,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
             } else if ("Bakery Pack".equals(category)) {
                 String countText = itemCountTF.getText().trim();
-                String allergens = AllergnTF.getText().trim().replace(";", ",");
+                String allergens = AllergnTF.getText().trim();
 
                 if (countText.isEmpty()) {
                     JOptionPane.showMessageDialog(this,"Please enter the Item Count for the Bakery Pack.");
@@ -463,8 +463,8 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 newItem = new BakeryPack(title, price, deadline, itemCount, allergens);
 
             } else if ("Grocery Pack".equals(category)) {
-                String bestBefore = bestBeforeTF.getText().trim().replace(";", ",");
-                String storage = storageTF.getText().trim().replace(";", ",");
+                String bestBefore = bestBeforeTF.getText().trim();
+                String storage = storageTF.getText().trim();
 
                 if (bestBefore.isEmpty() || storage.isEmpty()) {
                     JOptionPane.showMessageDialog(this,"Please enter both Best Before Date and Storage Type.");

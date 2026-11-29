@@ -10,7 +10,7 @@ package surplus;
  */
 public abstract class FreshFoodItem extends SurplusItem {
     
-    protected boolean sameDayPickup;
+    protected Boolean sameDayPickup;
     
     //default constructor
     public FreshFoodItem(){
@@ -34,7 +34,7 @@ public abstract class FreshFoodItem extends SurplusItem {
         return sameDayPickup;
     }
 
-    public void setSameDayPickup(boolean sameDayPickup) {
+    public void setSameDayPickup(Boolean sameDayPickup) {
         this.sameDayPickup = sameDayPickup;
     }
     

@@ -286,13 +286,25 @@ public class SurplusMarketForm extends javax.swing.JFrame {
 
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         // TODO add your handling code here:
-        int removed = SurplusManager.getInstance().deleteExpiredListings();
+        int selectedRow = marketPlaceTB.getSelectedRow();
 
-        if (removed > 0) {
-            JOptionPane.showMessageDialog(this, "Deleted " + removed + " expired listing(s).");
-            populateTable(SurplusManager.getInstance().getAllListings());
+        if (selectedRow != -1) {
+            // Delete the specific listing selected in the table
+            int id = (int) marketPlaceTB.getValueAt(selectedRow, 0);
+            boolean deleted = SurplusManager.getInstance().deleteListingById(id);
+            if (deleted) {
+                JOptionPane.showMessageDialog(this, "Selected listing deleted.");
+                populateTable(SurplusManager.getInstance().getAllListings());
+            }
         } else {
-            JOptionPane.showMessageDialog(this, "No expired listings found.");
+            // If no row is selected, remove all expired listings
+            int removed = SurplusManager.getInstance().deleteExpiredListings();
+            if (removed > 0) {
+                JOptionPane.showMessageDialog(this, "Deleted " + removed + " expired listing(s).");
+                populateTable(SurplusManager.getInstance().getAllListings());
+            } else {
+                JOptionPane.showMessageDialog(this, "No expired listings found. Select a row to delete a specific item.");
+            }
         }
     }//GEN-LAST:event_deleteBTNActionPerformed
 
