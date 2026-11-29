@@ -11,6 +11,7 @@ import java.util.ArrayList;
  * @author UtkarshMishra
  */
 public interface SurplusOperations {
+    //abstract methods 
     
     public void addListing(SurplusItem item);
 
