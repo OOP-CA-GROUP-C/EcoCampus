@@ -5,6 +5,7 @@
 package recycling_Shan_Narayanan_Sivakumar;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
  *
@@ -21,7 +22,7 @@ public abstract class RecyclingRecord implements RecyclingOperations, Serializab
         this.id = id;
         this.date = date;
         this.weightKg = weightKg;
-        this.date = java.time.LocalDate.now().toString();
+        this.date = LocalDate.now().toString();
     }
 
     //default constructor
