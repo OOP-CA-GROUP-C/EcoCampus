@@ -8,7 +8,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author Utkarsh Mishra
+ * @author UtkarshMishra
  */
 public class AddSurplusForm extends javax.swing.JFrame {
     
@@ -29,7 +29,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
         boolean isBakery = selected.equals("Bakery Pack");
         boolean isGrocery = selected.equals("Grocery Pack");
 
-        // Prepared Meal: Dietary Type & Portions
+        // Prepared Meal: for this Dietary Type & Portions
         dietaryTF.setEnabled(isMeal);
         portionsTF.setEnabled(isMeal);
         if (!isMeal) {
@@ -37,7 +37,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
             portionsTF.setText("");
         }
 
-        // Bakery Pack: Item Count & Allergen Info
+        // Bakery Pack: Item Count & Allergen Info for this
         itemCountTF.setEnabled(isBakery);
         AllergnTF.setEnabled(isBakery);
         if (!isBakery) {
@@ -45,7 +45,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
             AllergnTF.setText("");
         }
 
-        // Grocery Pack: Best Before Date & Storage Type
+        // Grocery Pack: for this ,Best Before Date & Storage Type
         bestBeforeTF.setEnabled(isGrocery);
         storageTF.setEnabled(isGrocery);
         if (!isGrocery) {
@@ -54,9 +54,8 @@ public class AddSurplusForm extends javax.swing.JFrame {
         }
     }
     
-    /**
-     * Resets all inputs back to empty default state.
-     */
+    //Resets all inputs back to empty default state.
+     
     private void clearForm() {
         foodTitleTF1.setText("");
         DiscountedPriceTF.setText("");
@@ -404,31 +403,35 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void backMainBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backMainBTNActionPerformed
         // TODO add your handling code here:
+        //used to close this and go to main menu
         new SurplusMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backMainBTNActionPerformed
 
     private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
         // TODO add your handling code here:
+        
+        //part used to save the lisitng 
         String title = foodTitleTF1.getText().trim();
         String priceText = DiscountedPriceTF.getText().trim();
         String deadline = pickupDeadlineTF.getText().trim();
         String category = (String) CategoryCB.getSelectedItem();
 
         if (title.isEmpty() || priceText.isEmpty() || deadline.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please fill in Food Title, Discounted Price, and Pickup Deadline.");
+            JOptionPane.showMessageDialog(this, "Please fill in Food Title, Discounted Price, and Pickup Deadline.");//checks if fields are empty
             return;
         }
 
         try {
             double price = Double.parseDouble(priceText);
             if (price < 0) {
-                JOptionPane.showMessageDialog(this, "Discounted price cannot be negative");
+                JOptionPane.showMessageDialog(this, "Discounted price cannot be negative");//checks price positive
                 return;
             }
 
             SurplusItem newItem = null;
-
+            
+            //ensures everything is entered
             if (category.equals("Prepared Meal")){
                 String dietary = dietaryTF.getText().trim();
                 String portionsText = portionsTF.getText().trim();
@@ -510,7 +513,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
+        // Create and display the form 
         java.awt.EventQueue.invokeLater(() -> new AddSurplusForm().setVisible(true));
     }
 
