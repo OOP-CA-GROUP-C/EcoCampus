@@ -146,8 +146,8 @@
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="showAllBTN" min="-2" pref="32" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="claimBTN" pref="33" max="32767" attributes="0"/>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                  <Component id="claimBTN" min="-2" pref="30" max="-2" attributes="0"/>
+                  <EmptySpace pref="15" max="32767" attributes="0"/>
                   <Component id="deleteBTN" min="-2" pref="32" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="backBTN" min="-2" pref="32" max="-2" attributes="0"/>
