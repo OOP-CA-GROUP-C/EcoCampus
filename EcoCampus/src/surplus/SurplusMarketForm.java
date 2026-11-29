@@ -100,7 +100,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         FilterLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         FilterLBL.setText("Filter by Category:");
 
-        filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Prepared Meal", "Bakery Pack", "Grocery Pack", " " }));
+        filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Prepared Meal", "Bakery Pack", "Grocery Pack" }));
         filterCB.addActionListener(this::filterCBActionPerformed);
 
         searchBTN.setBackground(new java.awt.Color(51, 153, 0));
@@ -126,7 +126,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         deleteBTN.setBackground(new java.awt.Color(0, 153, 153));
         deleteBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         deleteBTN.setForeground(new java.awt.Color(255, 255, 255));
-        deleteBTN.setText("Delete Expired ");
+        deleteBTN.setText("Delete ");
         deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
         backMainBTN.setBackground(new java.awt.Color(100, 100, 100));
