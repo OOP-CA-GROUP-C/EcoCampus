@@ -52,8 +52,7 @@ public class ReuseManager implements Serializable {
             return search;
         }
 
-        for (ReuseItem reuse : items) {
-            
+        for (ReuseItem reuse : items) {            
             if(reuse.getCategory().equals(category)){
                 search.add(reuse);
             }
@@ -70,7 +69,7 @@ public class ReuseManager implements Serializable {
             if (items.get(i).getId() == delete) {
                 items.remove(i);
                 writeFile();
-                JOptionPane.showMessageDialog(null, "Deleted the item at index " + i);
+                JOptionPane.showMessageDialog(null, " Item Deleted successfully ");
                 return;
             }
         }
@@ -82,20 +81,21 @@ public class ReuseManager implements Serializable {
     //display item:
     public static String displayItems(){
 
-        if (items.isEmpty()){
+        if (items.equals("")){
             return "no item found";
         }
 
         String display = "";
 
         for(ReuseItem item : items){
-            display ="ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + "\n";
+            display =display+" ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + "\n";
         }
         return display;
     }
     
     //claim item:
     public static String claimedBy(int claimId,String name){
+        
         for(ReuseItem item:items){
             if (item.getId() == claimId){
                 if(item.getStatus().equals("Available")){
@@ -118,6 +118,7 @@ public class ReuseManager implements Serializable {
     }
     
     public static String getTotalClaimedItems(){
+        
         int count = 0;
         for(ReuseItem item:items){
             if(item.getStatus().equals("Not Available")){
@@ -128,6 +129,7 @@ public class ReuseManager implements Serializable {
     }
     
     public static String getTotalNotClaimedItems(){
+        
         int count = 0;
         for(ReuseItem item:items){
             if(item.getStatus().equals("Available")){
@@ -138,6 +140,7 @@ public class ReuseManager implements Serializable {
     }
     
     public static String getTotalCategoryItems() {
+        
         String categories[] = {"Books", "Textbooks", "Novels", "Clothes", "Jackets", "Footwears"};
         String result = "";
 
@@ -149,16 +152,11 @@ public class ReuseManager implements Serializable {
                     count++;
                 }
             }
-            result = "Total Items in "+category + ":  " + count + " \n";
+            result = "Total Items in "+result+category + ":  " + count + " \n";
         }
         return result;    
     }
         
-
-    
-
-
-    
     
     //file handling
     public static void writeFile() {
@@ -184,6 +182,7 @@ public class ReuseManager implements Serializable {
     }
     
     public static boolean isContactValid(String contact){
+        
         boolean hasAt = false;
         boolean hasDot = false;
         
