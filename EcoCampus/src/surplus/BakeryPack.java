@@ -21,7 +21,7 @@ public class BakeryPack extends FreshFoodItem {
         this.allergenInfo="none";
     }
     
-    //overloaded
+    //overloaded constructor
     public BakeryPack(String title, double discountedPrice, String pickupDeadline,int itemCount, String allergenInfo) {
         super(title, "Bakery Pack", discountedPrice, pickupDeadline);
         this.itemCount = itemCount;
@@ -55,7 +55,7 @@ public class BakeryPack extends FreshFoodItem {
     //overriding methods    
     @Override
     public double calculateMoneySaved() {
-        double estimatedFullPrice = itemCount * 2.50;
+        double estimatedFullPrice = itemCount * 2.50; //assuming price for bakerypack to be 2.50
         double saved = estimatedFullPrice - discountedPrice;
         if (saved < 0) {
             saved = 0.0;
@@ -65,7 +65,7 @@ public class BakeryPack extends FreshFoodItem {
     
     @Override
     public double calculateWastePreventedKg() {
-        return itemCount * 0.15;
+        return itemCount * 0.15;  //assuming weight to be 0.15 on avg
     }
 
     @Override
