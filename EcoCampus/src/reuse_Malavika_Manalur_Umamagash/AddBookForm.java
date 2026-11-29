@@ -12,7 +12,7 @@ import javax.swing.JOptionPane;
  */
 
 //This forms adds book items like textbook, book and novel
-public class AddBookForm extends javax.swing.JFrame {
+public class AddBookForm extends javax.swing.JFrame implements Clear {
 
     //declaring variable
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddBookForm.class.getName());
@@ -381,7 +381,8 @@ public class AddBookForm extends javax.swing.JFrame {
     }
 
     //so this is clearForm function set everything to null 
-    private void clearForm() {
+    @Override
+    public void clearForm() {
         titleTF.setText("");
         contactTF.setText("");
         authorTF.setText("");

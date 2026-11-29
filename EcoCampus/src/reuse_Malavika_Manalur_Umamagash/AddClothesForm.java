@@ -10,7 +10,7 @@ import javax.swing.JOptionPane;
  *
  * @author Malavika Manalur Umamagash
  */
-public class AddClothesForm extends javax.swing.JFrame {
+public class AddClothesForm extends javax.swing.JFrame implements Clear{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddClothesForm.class.getName());
 
@@ -367,7 +367,8 @@ public class AddClothesForm extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_conditionCBActionPerformed
     //clear form function sets everything to default empty values 
-    private void clearForm() {
+    @Override
+    public void clearForm() {
         titleTF.setText("");
         contactTF.setText("");
         shoeSizeTF.setText("");
