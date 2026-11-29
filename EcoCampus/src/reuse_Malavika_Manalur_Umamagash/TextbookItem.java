@@ -57,7 +57,7 @@ public class TextbookItem extends BookItem implements Serializable {
         return edition;
     }
     
-    //own mehtods implemented from Reuse interface 
+    //own mehtods for category and details for the particular category
     
     @Override
     public String getCategory(){
