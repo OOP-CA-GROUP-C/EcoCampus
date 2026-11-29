@@ -93,6 +93,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         totalLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         totalLBL.setText("Total no.of Items:");
 
+        totalTA.setEditable(false);
         totalTA.setColumns(20);
         totalTA.setRows(5);
         total.setViewportView(totalTA);
@@ -126,6 +127,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         totalCategoryLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         totalCategoryLBL.setText("Total no.of Items in a category:");
 
+        totalCategoryTA.setEditable(false);
         totalCategoryTA.setColumns(20);
         totalCategoryTA.setRows(5);
         totalCategory.setViewportView(totalCategoryTA);
@@ -156,6 +158,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         claimLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         claimLBL.setText("Total no.of Claimed Items:");
 
+        claimTA.setEditable(false);
         claimTA.setColumns(20);
         claimTA.setRows(5);
         claim.setViewportView(claimTA);
@@ -188,6 +191,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         notClaimLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         notClaimLBL.setText("Total no.of Not Claimed:");
 
+        notClaimTA.setEditable(false);
         notClaimTA.setColumns(20);
         notClaimTA.setRows(5);
         notClaim.setViewportView(notClaimTA);
@@ -237,11 +241,11 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(totalPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(claimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(64, 64, 64)
+                        .addGap(55, 55, 55)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(totalCategoryPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(notClaimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(0, 42, Short.MAX_VALUE))))
+                        .addGap(0, 51, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

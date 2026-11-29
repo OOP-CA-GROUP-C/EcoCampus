@@ -37,12 +37,12 @@
                           <Component id="totalPL" max="32767" attributes="0"/>
                           <Component id="claimPL" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="totalCategoryPL" max="32767" attributes="0"/>
                           <Component id="notClaimPL" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace min="0" pref="42" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="51" max="32767" attributes="0"/>
                   </Group>
               </Group>
           </Group>
@@ -181,6 +181,7 @@
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="totalTA">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="columns" type="int" value="20"/>
                 <Property name="rows" type="int" value="5"/>
               </Properties>
@@ -239,6 +240,7 @@
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="totalCategoryTA">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="columns" type="int" value="20"/>
                 <Property name="rows" type="int" value="5"/>
               </Properties>
@@ -299,6 +301,7 @@
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="claimTA">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="columns" type="int" value="20"/>
                 <Property name="rows" type="int" value="5"/>
               </Properties>
@@ -359,6 +362,7 @@
           <SubComponents>
             <Component class="javax.swing.JTextArea" name="notClaimTA">
               <Properties>
+                <Property name="editable" type="boolean" value="false"/>
                 <Property name="columns" type="int" value="20"/>
                 <Property name="rows" type="int" value="5"/>
               </Properties>
