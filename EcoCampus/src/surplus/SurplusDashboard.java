@@ -296,6 +296,7 @@ public class SurplusDashboard extends javax.swing.JFrame {
 
     private void backMainBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backMainBTNActionPerformed
         // TODO add your handling code here:
+        //closes this GUI and goes to menu
         new SurplusMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backMainBTNActionPerformed
