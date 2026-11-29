@@ -54,7 +54,7 @@ public class PreparedMeal extends FreshFoodItem{
     //override menthods
     @Override
     public double calculateMoneySaved() {
-        double estimatedFullPrice = portions * 8.00;
+        double estimatedFullPrice = portions * 8.00;  //price here by default is set to 8 for a PreparedMeal
         double saved = estimatedFullPrice - discountedPrice;
         if (saved < 0) {
             saved = 0.0;
