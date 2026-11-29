@@ -101,6 +101,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         FilterLBL.setText("Filter by Category:");
 
         filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Prepared Meal", "Bakery Pack", "Grocery Pack", " " }));
+        filterCB.addActionListener(this::filterCBActionPerformed);
 
         searchBTN.setBackground(new java.awt.Color(51, 153, 0));
         searchBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -294,6 +295,10 @@ public class SurplusMarketForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "No expired listings found.");
         }
     }//GEN-LAST:event_deleteBTNActionPerformed
+
+    private void filterCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_filterCBActionPerformed
 
     /**
      * @param args the command line arguments
