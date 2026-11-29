@@ -270,6 +270,7 @@ public class ItemListForm extends javax.swing.JFrame {
             
         }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null,"Please enter a valid ID");
+            System.out.println(e);
         }
     }//GEN-LAST:event_claimBTNActionPerformed
 

@@ -162,30 +162,6 @@ public class ReuseManager implements Serializable {
         return result;    
     }
         
-    
-    //file handling
-    public static void writeFile() {
-        //declaring the file output objects
-        File outFile;
-        FileOutputStream outStream;
-        ObjectOutputStream outObj;
-
-        try{
-            //creating the file output objects 
-            outFile = new File("reuse.dat");
-            outStream = new FileOutputStream(outFile);
-            outObj = new ObjectOutputStream(outStream);
-
-            outObj.writeObject(items);
-            outObj.close();
-
-        }catch (IOException e) {            
-            JOptionPane.showMessageDialog(null, e);
-
-        }
-        
-
-    }
     //own method for mail validation 
     public static boolean isContactValid(String contact){
         
@@ -213,6 +189,8 @@ public class ReuseManager implements Serializable {
         
     }
     
+    
+    //file handling
     public static void readFile(){
         
         File inputFile;
@@ -240,17 +218,33 @@ public class ReuseManager implements Serializable {
             }
         //Input output exception    
         }catch (IOException  e){
-            JOptionPane.showMessageDialog(null,e);
+            System.out.println(e);
         //class not found exception    
         }catch(ClassNotFoundException e){
-            JOptionPane.showMessageDialog(null, e);
+            System.out.println(e);
         }
+    }
         
-        
-        
-                
-        
-        
+           //file handling
+    public static void writeFile() {
+        //declaring the file output objects
+        File outFile;
+        FileOutputStream outStream;
+        ObjectOutputStream outObj;
+
+        try{
+            //creating the file output objects 
+            outFile = new File("reuse.dat");
+            outStream = new FileOutputStream(outFile);
+            outObj = new ObjectOutputStream(outStream);
+
+            outObj.writeObject(items);
+            outObj.close();
+
+        }catch (IOException e) {            
+            System.out.println(e);
+
+        }    
         
     }
         
