@@ -89,7 +89,7 @@ public class ReuseManager implements Serializable {
         String display = "";
 
         for(ReuseItem item : items){
-            display = display + "ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + " |Status: "+item.getStatus()+ "\n";
+            display ="ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + "\n";
         }
         return display;
     }
@@ -120,7 +120,7 @@ public class ReuseManager implements Serializable {
     public static String getTotalClaimedItems(){
         int count = 0;
         for(ReuseItem item:items){
-            if(!item.getStatus().equals("Available")){
+            if(item.getStatus().equals("Not Available")){
                 count++;
             }
         }
@@ -128,13 +128,17 @@ public class ReuseManager implements Serializable {
     }
     
     public static String getTotalNotClaimedItems(){
-        int notClaimed;
-        notClaimed = items.size() - Integer.parseInt(getTotalClaimedItems());
-        return "Not Claimed Items: "+notClaimed;
+        int count = 0;
+        for(ReuseItem item:items){
+            if(item.getStatus().equals("Available")){
+                count++;
+            }
+        }
+        return "Not Claimed Items: "+count;
     }
     
     public static String getTotalCategoryItems() {
-        String categories[] = {"Books", "Textbooks", "Novel", "Clothes", "Jackets", "Footwears"};
+        String categories[] = {"Books", "Textbooks", "Novels", "Clothes", "Jackets", "Footwears"};
         String result = "";
 
         for (String category : categories) {
