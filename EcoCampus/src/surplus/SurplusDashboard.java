@@ -233,10 +233,10 @@ public class SurplusDashboard extends javax.swing.JFrame {
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(73, 73, 73)
+                        .addGap(75, 75, 75)
                         .addComponent(activeListingsLBL))
                     .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(114, 114, 114)
+                        .addGap(122, 122, 122)
                         .addComponent(activeListingsNum)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );

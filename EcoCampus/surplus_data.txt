@@ -1,0 +1,1 @@
+PreparedMeal;1;pizza;10.0;13:00;Claimed;true;vegan;2
