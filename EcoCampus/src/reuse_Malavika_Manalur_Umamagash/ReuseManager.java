@@ -82,7 +82,7 @@ public class ReuseManager implements Serializable {
     public static String displayItems(){
         //checking for empty values 
         if (items.isEmpty()){
-            return "no item found";
+            return "no items added yet";
         }
 
         String display = "";
