@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package recycle_Shan_Narayananan_Sivakumar;
+package recycle_Shan_Narayanan_Sivakumar;
 
 import java.util.ArrayList;
 

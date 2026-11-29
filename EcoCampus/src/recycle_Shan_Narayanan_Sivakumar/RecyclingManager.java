@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycle_Shan_Narayananan_Sivakumar;
+package recycle_Shan_Narayanan_Sivakumar;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -22,7 +22,7 @@ public class RecyclingManager implements Serializable{
     //declaring variables
     private ArrayList<RecyclingRecord> records; 
 
-    //defalut constructor
+    //default constructor
     public RecyclingManager() {
         records = new ArrayList<>();
         
