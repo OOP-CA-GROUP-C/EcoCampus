@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package recycle_Shan_Narayanan_Sivakumar;
+package recycling_Shan_Narayanan_Sivakumar;
 
 import javax.swing.JOptionPane;
 
@@ -468,15 +468,15 @@ public class AddRecyclingForm extends javax.swing.JFrame{
                     clear();
                 }
             }else if(weight < 0){
-                 JOptionPane.showMessageDialog(null,"You have entered a negative number for weight \nPlease enter a valid number for weight. \n                     Try Again!");
-                 clear();
+                JOptionPane.showMessageDialog(null,"You have entered a negative number for weight \nPlease enter a valid number for weight. \n                     Try Again!");
+                weightTF.setText("");
             }else{
                 JOptionPane.showMessageDialog(null,"You have entered 0 for weight \nPlease enter a valid number for weight. \n                      Try Again!");
-                clear();
+                weightTF.setText("");
            }
        }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, "You have entered a invalid weight\n                 Try Again!");
-            clear();
+            weightTF.setText("");
         }
         
     }//GEN-LAST:event_saveRecordBTNActionPerformed
