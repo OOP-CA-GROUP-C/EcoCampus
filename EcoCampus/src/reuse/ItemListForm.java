@@ -200,7 +200,7 @@ public class ItemListForm extends javax.swing.JFrame {
         String display = "";
         
         for(ReuseItem item: results){
-            display = "ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
+            display =display+ " ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
         }
         
         //setting to display the text
@@ -242,18 +242,20 @@ public class ItemListForm extends javax.swing.JFrame {
     private void claimBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimBTNActionPerformed
         
         String num = JOptionPane.showInputDialog(null,"Please enter the ID of the item which you need to claim:");
-        String name = JOptionPane.showInputDialog(null,"Please enter your name:");
+        
         
         if(num == null){
             return;
         }
-        
-        if(name == null){
+            
+        if((num.trim()).equals("")){
+            JOptionPane.showMessageDialog(null,"Please enter a ID to claim it");
             return;
         }
         
-        if((num.trim()).equals("")){
-            JOptionPane.showMessageDialog(null,"Please enter a ID to claim it");
+        String name = JOptionPane.showInputDialog(null,"Please enter your name:");
+        
+        if(name == null){
             return;
         }
         
@@ -267,7 +269,7 @@ public class ItemListForm extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null,ReuseManager.claimedBy(claimId, name));
             
         }catch(NumberFormatException e){
-            JOptionPane.showConfirmDialog(null,e);
+            JOptionPane.showMessageDialog(null,"Please enter a valid ID");
         }
     }//GEN-LAST:event_claimBTNActionPerformed
 
