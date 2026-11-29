@@ -65,7 +65,7 @@ public class FootwearItem extends ClothingItem implements Reuse {
     
     @Override
     public String getDetails(){
-        return "[Contact: "+getContact()+" |Status: "+getStatus()+"Type: "+fType+" ]";
+        return "[Contact: "+getContact()+" |Status: "+getStatus()+" Type: "+fType+" ]";
     }
     
     
