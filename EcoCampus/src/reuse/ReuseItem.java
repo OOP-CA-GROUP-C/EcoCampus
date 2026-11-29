@@ -64,10 +64,6 @@ public abstract class ReuseItem implements Reuse, Serializable{
     public void setStatus(String status) {
         this.status = status;
     }
-
-    
-    
-    
     
     //getters
 
