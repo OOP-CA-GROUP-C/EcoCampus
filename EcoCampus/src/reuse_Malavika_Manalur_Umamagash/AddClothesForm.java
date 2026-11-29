@@ -75,7 +75,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
         fTypeLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         fTypeLBL.setText("Type:");
 
-        conditionCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None selected", "New", "Good", "Poor", " " }));
+        conditionCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "New", "Good", "Slightly damaged", "Poor" }));
         conditionCB.addActionListener(this::conditionCBActionPerformed);
 
         conditionLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
