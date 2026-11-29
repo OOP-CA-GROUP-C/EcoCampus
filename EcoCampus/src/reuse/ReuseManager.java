@@ -32,6 +32,7 @@ public class ReuseManager implements Serializable {
     //add item:
     //ReuseItem item is a runtime polymorphism as ResueItem is the parent class and remaining classes are inheriting from them
     public static void addItem(ReuseItem item) {
+        
         //setting id because every item can be easily deleted or displayed by refering to that id
         item.setId(id);
         id++;
@@ -113,6 +114,7 @@ public class ReuseManager implements Serializable {
     
     //statistic summary form
     public static String getTotalItems(){
+        
         return "Total Items: "+items.size();
         
     }
@@ -152,7 +154,7 @@ public class ReuseManager implements Serializable {
                     count++;
                 }
             }
-            result = "Total Items in "+result+category + ":  " + count + " \n";
+            result = result+"Total Items in "+category + ":  " + count + " \n";
         }
         return result;    
     }
