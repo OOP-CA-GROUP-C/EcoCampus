@@ -14,26 +14,26 @@ public class BottleRecord extends PlasticRecord implements Serializable{
     //declare variables
     private boolean capOn;
     private String material;
-
-    //overloaded constructor
-    public BottleRecord(boolean capOn, String material, int id, String date, double weightKg) {
-        super(id, date, weightKg);
-        this.capOn = capOn;
-        this.material = material;
-    }
-
-    //overloaded constructor
-    public BottleRecord(boolean capOn, int id, String date, double weightKg) {
-        super(id, date, weightKg);
-        this.capOn = capOn;
-        material = "Bottle";
-    }
     
     //default constructor
     public BottleRecord() {
        material = "Bottle";
     }
     
+    //overloaded constructor
+    public BottleRecord(boolean capOn, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.capOn = capOn;
+        material = "Bottle";
+    }
+
+    //full constructor
+    public BottleRecord(boolean capOn, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.capOn = capOn;
+        this.material = material;
+    }
+
     //set methods()
     public void setCap(boolean capOn) {
         this.capOn = capOn;

@@ -14,12 +14,10 @@ public class CardboardRecord extends PaperRecord implements Serializable{
     //declare variables
     private boolean flattened;
     private String material;
-
-    //overloaded constructor
-    public CardboardRecord(boolean flattened, String material, int id, String date, double weightKg) {
-        super(id, date, weightKg);
-        this.flattened = flattened;
-        this.material = material;
+    
+    //default constructor
+    public CardboardRecord() {
+        material = "Cardboard";
     }
 
     //overloaded constructor
@@ -28,12 +26,16 @@ public class CardboardRecord extends PaperRecord implements Serializable{
         this.flattened = flattened;
         material = "Cardboard";
     }
-
-    //default constructor
-    public CardboardRecord() {
-        material = "Cardboard";
-    }
     
+    //full constructor
+    public CardboardRecord(boolean flattened, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.flattened = flattened;
+        this.material = material;
+    }
+
+
+
     //set method
     public void setFlattened(boolean flattened) {
         this.flattened = flattened;

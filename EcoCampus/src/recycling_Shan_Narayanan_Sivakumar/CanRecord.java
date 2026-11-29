@@ -15,16 +15,13 @@ public class CanRecord extends RecyclingRecord implements Serializable, Recyclin
     private double pointsPerKg, points;
     private String material;
     private boolean crushed;
-
-    //overloaded constructor
-    public CanRecord(double pointsPerKg, double points, String material, boolean crushed, int id, String date, double weightKg) {
-        super(id, date, weightKg);
-        this.pointsPerKg = pointsPerKg;
-        this.points = points;
-        this.material = material;
-        this.crushed = crushed;
+    
+    //default constructor
+    public CanRecord() {
+       pointsPerKg = 5.0;
+       material = "Can";
     }
-
+    
     //overloaded constructor
     public CanRecord(boolean crushed, int id, String date, double weightKg) {
         super(id, date, weightKg);
@@ -34,10 +31,13 @@ public class CanRecord extends RecyclingRecord implements Serializable, Recyclin
         material = "Can";
     }
 
-    //default constructor
-    public CanRecord() {
-       pointsPerKg = 5.0;
-       material = "Can";
+    //full constructor
+    public CanRecord(double pointsPerKg, double points, String material, boolean crushed, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.pointsPerKg = pointsPerKg;
+        this.points = points;
+        this.material = material;
+        this.crushed = crushed;
     }
 
     //set method

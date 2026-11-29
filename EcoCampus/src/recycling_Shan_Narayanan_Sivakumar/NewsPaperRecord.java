@@ -14,14 +14,12 @@ public class NewsPaperRecord extends PaperRecord implements Serializable{
     //decalre variables
     private boolean bundled;
     private String material;
-
-    //overloaded constructor
-    public NewsPaperRecord(boolean bundled, String material, int id, String date, double weightKg) {
-        super(id, date, weightKg);
-        this.bundled = bundled;
-        this.material = material;
+    
+    //defualt constructor
+    public NewsPaperRecord() {
+        material = "NewsPaper";
     }
-
+    
     //overloaded constructor
     public NewsPaperRecord(boolean bundled, int id, String date, double weightKg) {
         super(id, date, weightKg);
@@ -29,9 +27,11 @@ public class NewsPaperRecord extends PaperRecord implements Serializable{
         material = "NewsPaper";
     }
 
-    //defualt constructor
-    public NewsPaperRecord() {
-        material = "NewsPaper";
+    //full constructor
+    public NewsPaperRecord(boolean bundled, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.bundled = bundled;
+        this.material = material;
     }
 
     //set method

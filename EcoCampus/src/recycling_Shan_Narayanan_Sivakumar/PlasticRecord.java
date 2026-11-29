@@ -14,12 +14,11 @@ public class PlasticRecord extends RecyclingRecord implements Serializable, Recy
     //declare variables
     private double pointsPerKg, points;
     private String material;
-
-    public PlasticRecord(double pointsPerKg, double points, String material, int id, String date, double weightKg) {
-        super(id, date, weightKg);
-        this.pointsPerKg = pointsPerKg;
-        this.points = points;
-        this.material = material;
+    
+    //default constructor
+    public PlasticRecord() {
+        pointsPerKg = 10.0;
+        material = "Plastic";
     }
 
     //overloaded constructor
@@ -30,12 +29,15 @@ public class PlasticRecord extends RecyclingRecord implements Serializable, Recy
         material = "Plastic";
     }
 
-    //default constructor
-    public PlasticRecord() {
-        pointsPerKg = 10.0;
-        material = "Plastic";
+    //full constructor
+    public PlasticRecord(double pointsPerKg, double points, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.pointsPerKg = pointsPerKg;
+        this.points = points;
+        this.material = material;
     }
 
+    
     //override methods
     @Override
     public String getMaterial() {
