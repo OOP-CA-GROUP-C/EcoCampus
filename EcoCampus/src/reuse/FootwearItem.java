@@ -35,8 +35,6 @@ public class FootwearItem extends ClothingItem implements Reuse {
         this.shoeSize = shoeSize;
         this.fType = fType;
     }
-
-    
     
     //setter
 
@@ -58,8 +56,6 @@ public class FootwearItem extends ClothingItem implements Reuse {
         return fType;
     }
     
-    
-        
     //own mehtods implemented from Reuse interface
     
     @Override
