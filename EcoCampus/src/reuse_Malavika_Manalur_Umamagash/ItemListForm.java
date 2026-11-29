@@ -20,7 +20,8 @@ public class ItemListForm extends javax.swing.JFrame {
      */
     //default constructor
     public ItemListForm() {
-        initComponents();         
+        initComponents();
+        itemTA.setText(ReuseManager.displayItems());
     }
 
     /**

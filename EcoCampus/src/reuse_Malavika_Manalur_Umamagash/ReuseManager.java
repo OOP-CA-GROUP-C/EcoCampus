@@ -75,9 +75,7 @@ public class ReuseManager implements Serializable {
                 return;
             }
         }
-        
-        JOptionPane.showMessageDialog(null,"Item Not found");
-        
+        JOptionPane.showMessageDialog(null,"Item Not found");   
     }
 
     //display item:
@@ -90,7 +88,7 @@ public class ReuseManager implements Serializable {
         String display = "";
 
         for(ReuseItem item : items){
-            display =display+" ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + "\n";
+            display = display+" ID: " + item.getId() + " | Title: " + item.getTitle() + " | Condition: " + item.getCondition() + " |Details: " + item.getDetails() + "\n";
         }
         return display;
     }
