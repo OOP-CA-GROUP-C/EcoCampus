@@ -20,6 +20,8 @@ public class SurplusFileHandler {
     
     private final String fileName;
     
+    //constructor 
+    
     public SurplusFileHandler() {
         this("surplus_data.txt");
     }
@@ -53,7 +55,7 @@ public class SurplusFileHandler {
         ArrayList<SurplusItem> loadedItems = new ArrayList<>();
         File file = new File(fileName);
 
-        // If this is the first time running the app, no file exists yet
+        // If this is the first time running the app and no file exists yet
         if (!file.exists()) {
             return loadedItems;
         }
