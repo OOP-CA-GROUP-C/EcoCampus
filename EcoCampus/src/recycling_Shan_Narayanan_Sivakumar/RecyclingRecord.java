@@ -62,8 +62,10 @@ public abstract class RecyclingRecord implements RecyclingOperations, Serializab
     }
     
     //abstract methods
+    @Override
     public abstract double computePoints();
     
+    @Override
     public abstract String getMaterial();
     
     public String printDetails(){
