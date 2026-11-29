@@ -17,6 +17,11 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
      */
     public ReuseSummaryForm() {
         initComponents();
+        ReuseManager.readFile();
+        totalTA.setText(ReuseManager.getTotalItems());
+        totalCategoryTA.setText(ReuseManager.getTotalItems());
+        claimTA.setText(ReuseManager.getTotalItems());
+        notClaimTA.setText(ReuseManager.getTotalItems());
     }
 
     /**
@@ -33,19 +38,19 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         heading1LBL = new javax.swing.JLabel();
         totalPL = new javax.swing.JPanel();
         totalLBL = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        total = new javax.swing.JScrollPane();
         totalTA = new javax.swing.JTextArea();
         totalCategoryPL = new javax.swing.JPanel();
         totalCategoryLBL = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        totalCategory = new javax.swing.JScrollPane();
         totalCategoryTA = new javax.swing.JTextArea();
         claimPL = new javax.swing.JPanel();
         claimLBL = new javax.swing.JLabel();
-        jScrollPane4 = new javax.swing.JScrollPane();
-        jTextArea4 = new javax.swing.JTextArea();
-        claimTA = new javax.swing.JPanel();
+        claim = new javax.swing.JScrollPane();
+        claimTA = new javax.swing.JTextArea();
+        notClaimPL = new javax.swing.JPanel();
         notClaimLBL = new javax.swing.JLabel();
-        jScrollPane3 = new javax.swing.JScrollPane();
+        notClaim = new javax.swing.JScrollPane();
         notClaimTA = new javax.swing.JTextArea();
         backBTN = new javax.swing.JButton();
 
@@ -89,7 +94,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
 
         totalTA.setColumns(20);
         totalTA.setRows(5);
-        jScrollPane1.setViewportView(totalTA);
+        total.setViewportView(totalTA);
 
         javax.swing.GroupLayout totalPLLayout = new javax.swing.GroupLayout(totalPL);
         totalPL.setLayout(totalPLLayout);
@@ -102,7 +107,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                         .addComponent(totalLBL))
                     .addGroup(totalPLLayout.createSequentialGroup()
                         .addGap(29, 29, 29)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(total, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         totalPLLayout.setVerticalGroup(
@@ -111,7 +116,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(totalLBL)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(total, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -122,7 +127,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
 
         totalCategoryTA.setColumns(20);
         totalCategoryTA.setRows(5);
-        jScrollPane2.setViewportView(totalCategoryTA);
+        totalCategory.setViewportView(totalCategoryTA);
 
         javax.swing.GroupLayout totalCategoryPLLayout = new javax.swing.GroupLayout(totalCategoryPL);
         totalCategoryPL.setLayout(totalCategoryPLLayout);
@@ -131,7 +136,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, totalCategoryPLLayout.createSequentialGroup()
                 .addContainerGap(26, Short.MAX_VALUE)
                 .addGroup(totalCategoryPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(totalCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(totalCategoryLBL))
                 .addGap(30, 30, 30))
         );
@@ -141,7 +146,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(totalCategoryLBL)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(totalCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(23, Short.MAX_VALUE))
         );
 
@@ -150,9 +155,9 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         claimLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         claimLBL.setText("Total no.of Claimed Items:");
 
-        jTextArea4.setColumns(20);
-        jTextArea4.setRows(5);
-        jScrollPane4.setViewportView(jTextArea4);
+        claimTA.setColumns(20);
+        claimTA.setRows(5);
+        claim.setViewportView(claimTA);
 
         javax.swing.GroupLayout claimPLLayout = new javax.swing.GroupLayout(claimPL);
         claimPL.setLayout(claimPLLayout);
@@ -164,7 +169,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                 .addGap(53, 53, 53))
             .addGroup(claimPLLayout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(claim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(31, Short.MAX_VALUE))
         );
         claimPLLayout.setVerticalGroup(
@@ -173,39 +178,39 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(claimLBL)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(claim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
-        claimTA.setBackground(new java.awt.Color(231, 230, 230));
+        notClaimPL.setBackground(new java.awt.Color(231, 230, 230));
 
         notClaimLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 16)); // NOI18N
         notClaimLBL.setText("Total no.of Not Claimed:");
 
         notClaimTA.setColumns(20);
         notClaimTA.setRows(5);
-        jScrollPane3.setViewportView(notClaimTA);
+        notClaim.setViewportView(notClaimTA);
 
-        javax.swing.GroupLayout claimTALayout = new javax.swing.GroupLayout(claimTA);
-        claimTA.setLayout(claimTALayout);
-        claimTALayout.setHorizontalGroup(
-            claimTALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(claimTALayout.createSequentialGroup()
+        javax.swing.GroupLayout notClaimPLLayout = new javax.swing.GroupLayout(notClaimPL);
+        notClaimPL.setLayout(notClaimPLLayout);
+        notClaimPLLayout.setHorizontalGroup(
+            notClaimPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(notClaimPLLayout.createSequentialGroup()
                 .addGap(53, 53, 53)
                 .addComponent(notClaimLBL)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, claimTALayout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, notClaimPLLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(notClaim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26))
         );
-        claimTALayout.setVerticalGroup(
-            claimTALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(claimTALayout.createSequentialGroup()
+        notClaimPLLayout.setVerticalGroup(
+            notClaimPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(notClaimPLLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(notClaimLBL)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(notClaim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -234,7 +239,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                         .addGap(64, 64, 64)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(totalCategoryPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(claimTA, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(notClaimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 42, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
@@ -248,7 +253,7 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(claimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(claimTA, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(notClaimPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
                 .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -285,22 +290,24 @@ public class ReuseSummaryForm extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new ReuseSummaryForm().setVisible(true));
     }
+    
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBTN;
+    private javax.swing.JScrollPane claim;
     private javax.swing.JLabel claimLBL;
     private javax.swing.JPanel claimPL;
-    private javax.swing.JPanel claimTA;
+    private javax.swing.JTextArea claimTA;
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel heading1LBL;
     private javax.swing.JLabel headingLBL;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JTextArea jTextArea4;
+    private javax.swing.JScrollPane notClaim;
     private javax.swing.JLabel notClaimLBL;
+    private javax.swing.JPanel notClaimPL;
     private javax.swing.JTextArea notClaimTA;
+    private javax.swing.JScrollPane total;
+    private javax.swing.JScrollPane totalCategory;
     private javax.swing.JLabel totalCategoryLBL;
     private javax.swing.JPanel totalCategoryPL;
     private javax.swing.JTextArea totalCategoryTA;
