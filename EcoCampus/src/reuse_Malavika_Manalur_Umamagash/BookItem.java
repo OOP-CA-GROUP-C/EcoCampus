@@ -4,11 +4,13 @@
  */
 package reuse_Malavika_Manalur_Umamagash;
 
+import java.io.Serializable;
+
 /**
  *
  * @author malavikaumamagash
  */
-public class BookItem extends ReuseItem implements Reuse{
+public class BookItem extends ReuseItem implements Reuse,Serializable{
     
     //declare and create variable
     
