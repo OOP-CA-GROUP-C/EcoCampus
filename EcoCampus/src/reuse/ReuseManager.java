@@ -183,28 +183,27 @@ public class ReuseManager implements Serializable {
     
     public static boolean isContactValid(String contact){
         
-        boolean hasAt = false;
-        boolean hasDot = false;
+        //I use indexOf to know which index is @ located
+        int atIndex = contact.indexOf('@');
+        //lastIndexOf is to know which index is . appearing last
+        int dotIndex = contact.lastIndexOf('.');
         
-        for(int i = 0;i <contact.length();i++){
-            if(contact.charAt(i) == '@'){
-                hasAt = true;
-            }
-            
-            if(contact.charAt(i) == '.'){
-                hasDot =  true;
-            }
+        if(atIndex < 1){
+            //returning false because @ cannot be a first word in a valid email id
+            return false; 
         }
         
-        if(hasAt){
-            if(hasDot){
-                return true;
-            }else{
-                return false;
-            }
-        }else{
+        if(dotIndex < atIndex + 2){
+            //returning false because either there is no dot before @ or there nothing between @ and dot
             return false;
         }
+        
+        if(dotIndex == contact.length()-1){
+            //returning false because . cannot be the last character
+            return false;
+        }
+        
+        return true; //all condition satisfied 
         
     }
     
