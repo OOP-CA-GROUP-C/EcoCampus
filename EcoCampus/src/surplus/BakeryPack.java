@@ -29,7 +29,7 @@ public class BakeryPack extends FreshFoodItem {
     }
     
     //full constructor
-    public BakeryPack( int id, String title, double discountedPrice, String pickupDeadline, String status, Boolean sameDayPickup,int itemCount, String allergenInfo) {
+    public BakeryPack( int id, String title, double discountedPrice, String pickupDeadline, String status, boolean sameDayPickup,int itemCount, String allergenInfo) {
         super(id, title, "Bakery Pack", discountedPrice, pickupDeadline, status, sameDayPickup);
         this.itemCount = itemCount;
         this.allergenInfo = allergenInfo;

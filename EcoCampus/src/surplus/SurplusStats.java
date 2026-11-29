@@ -60,7 +60,7 @@ public class SurplusStats {
         this.wastePreventedKg = wastePreventedKg;
     }
     
-    //display headers    
+    //formating the dashboard values  
     public String getFormattedMoneySaved() {
         return "€" + String.format("%.2f", moneySaved);
     }

@@ -10,7 +10,7 @@ package surplus;
  */
 public abstract class FreshFoodItem extends SurplusItem {
     
-    protected Boolean sameDayPickup;
+    protected boolean sameDayPickup;
     
     //default constructor
     public FreshFoodItem(){
@@ -25,7 +25,7 @@ public abstract class FreshFoodItem extends SurplusItem {
     }
     
     //full constructor
-    public FreshFoodItem(int id,String title, String category, double discountedPrice, String pickupDeadline, String status , Boolean sameDayPickup){
+    public FreshFoodItem(int id,String title, String category, double discountedPrice, String pickupDeadline, String status , boolean sameDayPickup){
         super(id,title,category,discountedPrice,pickupDeadline,status);
         this.sameDayPickup= sameDayPickup;
     }
@@ -34,7 +34,7 @@ public abstract class FreshFoodItem extends SurplusItem {
         return sameDayPickup;
     }
 
-    public void setSameDayPickup(Boolean sameDayPickup) {
+    public void setSameDayPickup(boolean sameDayPickup) {
         this.sameDayPickup = sameDayPickup;
     }
     
