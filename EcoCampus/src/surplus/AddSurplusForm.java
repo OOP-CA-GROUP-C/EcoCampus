@@ -4,6 +4,8 @@
  */
 package surplus;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Utkarsh Mishra
@@ -391,6 +393,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void CategoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryCBActionPerformed
         // TODO add your handling code here:
+        updateCategoryFields();
     }//GEN-LAST:event_CategoryCBActionPerformed
 
     private void DiscountedPriceTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DiscountedPriceTFActionPerformed
@@ -409,7 +412,96 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
         // TODO add your handling code here:
-        updateCategoryFields();
+        String title = foodTitleTF1.getText().trim().replace(";", ",");
+        String priceText = DiscountedPriceTF.getText().trim();
+        String deadline = pickupDeadlineTF.getText().trim().replace(";", ",");
+        String category = (String) CategoryCB.getSelectedItem();
+
+        if (title.isEmpty() || priceText.isEmpty() || deadline.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Please fill in Food Title, Discounted Price, and Pickup Deadline.",
+                    "Missing Information", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            double price = Double.parseDouble(priceText);
+            if (price < 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Discounted price cannot be negative.",
+                        "Invalid Price", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            SurplusItem newItem = null;
+
+            if ("Prepared Meal".equals(category)) {
+                String dietary = dietaryTF.getText().trim().replace(";", ",");
+                String portionsText = portionsTF.getText().trim();
+
+                if (dietary.isEmpty() || portionsText.isEmpty()) {
+                    JOptionPane.showMessageDialog(this,
+                            "Please enter both Dietary Type and Portions.",
+                            "Missing Information", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                int portions = Integer.parseInt(portionsText);
+                if (portions <= 0) {
+                    JOptionPane.showMessageDialog(this,
+                            "Portions must be at least 1.",
+                            "Invalid Input", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                newItem = new PreparedMeal(title, price, deadline, dietary, portions);
+
+            } else if ("Bakery Pack".equals(category)) {
+                String countText = itemCountTF.getText().trim();
+                String allergens = AllergnTF.getText().trim().replace(";", ",");
+
+                if (countText.isEmpty()) {
+                    JOptionPane.showMessageDialog(this,
+                            "Please enter the Item Count for the Bakery Pack.",
+                            "Missing Information", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                if (allergens.isEmpty()) {
+                    allergens = "None";
+                }
+                int itemCount = Integer.parseInt(countText);
+                if (itemCount <= 0) {
+                    JOptionPane.showMessageDialog(this,
+                            "Item count must be at least 1.",
+                            "Invalid Input", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                newItem = new BakeryPack(title, price, deadline, itemCount, allergens);
+
+            } else if ("Grocery Pack".equals(category)) {
+                String bestBefore = bestBeforeTF.getText().trim().replace(";", ",");
+                String storage = storageTF.getText().trim().replace(";", ",");
+
+                if (bestBefore.isEmpty() || storage.isEmpty()) {
+                    JOptionPane.showMessageDialog(this,
+                            "Please enter both Best Before Date and Storage Type.",
+                            "Missing Information", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                newItem = new GroceryPack(title, price, deadline, bestBefore, storage);
+            }
+
+            if (newItem != null) {
+                SurplusManager.getInstance().addListing(newItem);
+                JOptionPane.showMessageDialog(this,
+                        "Listing saved successfully!\n" + newItem.getDetails(),
+                        "Success", JOptionPane.INFORMATION_MESSAGE);
+                clearForm();
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter valid numbers for Price, Portions, or Item Count.",
+                    "Invalid Number", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_saveListingBTNActionPerformed
 
     private void clearFormBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormBTNActionPerformed
