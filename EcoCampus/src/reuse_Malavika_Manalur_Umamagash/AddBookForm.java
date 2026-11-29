@@ -116,7 +116,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
         editionLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         editionLBL.setText("Edition:");
 
-        conditionCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None selected", "New", "Good", "poor", "slightly damaged" }));
+        conditionCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None selected", "New", "Good", "Slightly damaged", "Poor" }));
         conditionCB.addActionListener(this::conditionCBActionPerformed);
 
         genreLBL.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N

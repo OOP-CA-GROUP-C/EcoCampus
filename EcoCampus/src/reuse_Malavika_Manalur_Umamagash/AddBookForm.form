@@ -291,8 +291,8 @@
                 <StringItem index="0" value="None selected"/>
                 <StringItem index="1" value="New"/>
                 <StringItem index="2" value="Good"/>
-                <StringItem index="3" value="poor"/>
-                <StringItem index="4" value="slightly damaged"/>
+                <StringItem index="3" value="Slightly damaged"/>
+                <StringItem index="4" value="Poor"/>
               </StringArray>
             </Property>
           </Properties>
