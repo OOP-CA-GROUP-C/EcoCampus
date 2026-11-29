@@ -418,18 +418,14 @@ public class AddSurplusForm extends javax.swing.JFrame {
         String category = (String) CategoryCB.getSelectedItem();
 
         if (title.isEmpty() || priceText.isEmpty() || deadline.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Please fill in Food Title, Discounted Price, and Pickup Deadline.",
-                    "Missing Information", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Please fill in Food Title, Discounted Price, and Pickup Deadline.");
             return;
         }
 
         try {
             double price = Double.parseDouble(priceText);
             if (price < 0) {
-                JOptionPane.showMessageDialog(this,
-                        "Discounted price cannot be negative.",
-                        "Invalid Price", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Discounted price cannot be negative");
                 return;
             }
 
@@ -440,16 +436,12 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 String portionsText = portionsTF.getText().trim();
 
                 if (dietary.isEmpty() || portionsText.isEmpty()) {
-                    JOptionPane.showMessageDialog(this,
-                            "Please enter both Dietary Type and Portions.",
-                            "Missing Information", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(this,"Please enter both Dietary Type and Portions.");
                     return;
                 }
                 int portions = Integer.parseInt(portionsText);
                 if (portions <= 0) {
-                    JOptionPane.showMessageDialog(this,
-                            "Portions must be at least 1.",
-                            "Invalid Input", JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.showMessageDialog(this,"Portions must be at least 1.");
                     return;
                 }
                 newItem = new PreparedMeal(title, price, deadline, dietary, portions);
