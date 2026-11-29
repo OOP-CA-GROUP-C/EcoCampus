@@ -4,11 +4,13 @@
  */
 package reuse_Malavika_Manalur_Umamagash;
 
+import java.io.Serializable;
+
 /**
  *
  * @author malavikaumamagash
  */
-public class ClothingItem extends ReuseItem implements Reuse{
+public class ClothingItem extends ReuseItem implements Reuse,Serializable{
     
     //declaring variable
     private String size;
