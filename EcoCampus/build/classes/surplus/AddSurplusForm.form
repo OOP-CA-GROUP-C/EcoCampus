@@ -226,9 +226,6 @@
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="foodTitleTF1">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Enter food title"/>
-      </Properties>
     </Component>
     <Container class="javax.swing.JPanel" name="headerPL1">
       <Properties>

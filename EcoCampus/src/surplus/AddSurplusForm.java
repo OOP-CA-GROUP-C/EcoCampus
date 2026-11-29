@@ -164,8 +164,6 @@ public class AddSurplusForm extends javax.swing.JFrame {
         discountedPriceLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         discountedPriceLBL.setText("Discounted price (euro):");
 
-        foodTitleTF1.setText("Enter food title");
-
         headerPL1.setBackground(new java.awt.Color(52, 73, 94));
 
         saveListingBTN.setBackground(new java.awt.Color(51, 102, 0));
