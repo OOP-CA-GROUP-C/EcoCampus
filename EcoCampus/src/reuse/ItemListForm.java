@@ -240,6 +240,7 @@ public class ItemListForm extends javax.swing.JFrame {
     }//GEN-LAST:event_deleteBTNActionPerformed
 
     private void claimBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimBTNActionPerformed
+        
         String num = JOptionPane.showInputDialog(null,"Please enter the ID of the item which you need to claim:");
         String name = JOptionPane.showInputDialog(null,"Please enter your name:");
         
