@@ -54,7 +54,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
         }
     }
     
-    //Resets all inputs back to empty default state.
+    //Resets all inputs back to empty state.
      
     private void clearForm() {
         foodTitleTF1.setText("");
