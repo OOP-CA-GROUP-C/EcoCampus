@@ -56,7 +56,13 @@ public class NovelItem extends BookItem implements Reuse, Serializable{
     
     @Override
     public String getDetails(){
-        return super.getDetails();
+        String cover;
+        if(hardback){
+            cover = "Hardback";
+        }else{
+            cover = "Paperback";
+        }
+        return "[Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" |Status: "+getStatus()+" |Cover: "+cover+" ]";
     }
     
 }

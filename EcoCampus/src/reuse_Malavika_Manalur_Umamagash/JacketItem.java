@@ -64,7 +64,20 @@ public class JacketItem extends ClothingItem implements Reuse,Serializable{
     
     @Override
     public String getDetails(){
-        return super.getDetails();
+        String hood;
+        if(hooded){
+            hood = "Yes";
+        }else{
+            hood = "No";
+        }
+        
+        String water;
+        if(waterproof){
+            water = "Yes";
+        }else{
+            water = "Yes";
+        }
+        return "[Size: "+getSize()+" | Contact: "+getContact()+" |Status: "+getStatus()+" | Waterproof: "+water+" | Hood: "+hood+" ]";
     }
     
     
