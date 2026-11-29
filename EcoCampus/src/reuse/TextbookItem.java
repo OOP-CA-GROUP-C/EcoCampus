@@ -68,7 +68,7 @@ public class TextbookItem extends BookItem implements Serializable {
     
     @Override
     public String getDetails(){
-        return super.getDetails()+" | Subject: "+subject+" | Edition: "+edition+" ]";
+        return "[ Author: " + getAuthor() + " | Genre: " + getGenre() +" | Contact: " + getContact()+" |Status: "+getStatus()+" | Subject: "+subject+" | Edition: "+edition+" ]";
     }
     
     
