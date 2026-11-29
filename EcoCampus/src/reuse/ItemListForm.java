@@ -235,14 +235,7 @@ public class ItemListForm extends javax.swing.JFrame {
         }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, e);
             
-        }
-        
-        
-   
-        
-        
-        
-        
+        } 
         
     }//GEN-LAST:event_deleteBTNActionPerformed
 
