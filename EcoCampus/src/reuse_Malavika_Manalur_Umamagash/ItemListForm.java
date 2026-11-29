@@ -18,9 +18,9 @@ public class ItemListForm extends javax.swing.JFrame {
     /**
      * Creates new form ItemListForm
      */
+    //default constructor
     public ItemListForm() {
-        initComponents();    
-        
+        initComponents();         
     }
 
     /**
@@ -193,14 +193,15 @@ public class ItemListForm extends javax.swing.JFrame {
     private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
 
         String category = searchCB.getSelectedItem().toString();
-        
         //adding the results to the results arraylist by calling the method and passing the variable category
-        ArrayList<ReuseItem> results = ReuseManager.searchItem(category);
+        ArrayList<ReuseItem> results = new ArrayList<>();
+        //I used addAll here as i need to transfer the search ArrayList to results ArrayList
+        results.addAll(ReuseManager.searchItem(category));
         
         String display = "";
         
         for(ReuseItem item: results){
-            display =display+ " ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
+            display = display+ " ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
         }
         
         //setting to display the text
@@ -222,7 +223,7 @@ public class ItemListForm extends javax.swing.JFrame {
     private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
         
         String input = JOptionPane.showInputDialog(null, "Enter the ID in numbers which need to be deleted");
-        
+        //checking if the value is null and displaying a errror message
         if(input == null){
             return;
         }
@@ -233,7 +234,7 @@ public class ItemListForm extends javax.swing.JFrame {
             itemTA.setText(ReuseManager.displayItems());
             
         }catch(NumberFormatException e){
-            JOptionPane.showMessageDialog(null, e);
+            JOptionPane.showMessageDialog(null,"Please enter a valid ID");
             
         } 
         
@@ -242,8 +243,7 @@ public class ItemListForm extends javax.swing.JFrame {
     private void claimBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimBTNActionPerformed
         
         String num = JOptionPane.showInputDialog(null,"Please enter the ID of the item which you need to claim:");
-        
-        
+        //checking for null values and empty values and validating for name and number 
         if(num == null){
             return;
         }

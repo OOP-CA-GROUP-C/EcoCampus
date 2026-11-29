@@ -17,6 +17,7 @@ public class AddClothesForm extends javax.swing.JFrame {
     /**
      * Creates new form AddClothesForm
      */
+    //default constructor
     public AddClothesForm() {
         initComponents();
         //calling the visibile function
