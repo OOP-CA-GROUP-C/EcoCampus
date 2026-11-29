@@ -24,7 +24,7 @@ public abstract class FreshFoodItem extends SurplusItem {
         this.sameDayPickup= true;
     }
     
-    //complete constructor
+    //full constructor
     public FreshFoodItem(int id,String title, String category, double discountedPrice, String pickupDeadline, String status , Boolean sameDayPickup){
         super(id,title,category,discountedPrice,pickupDeadline,status);
         this.sameDayPickup= sameDayPickup;
@@ -38,6 +38,8 @@ public abstract class FreshFoodItem extends SurplusItem {
         this.sameDayPickup = sameDayPickup;
     }
     
+    
+    //sameDayPickup is a boolean so easy to see if yes or no 
     @Override
     public String getDetails() {
         String pickupText;
