@@ -33,7 +33,7 @@ public class ReuseManager implements Serializable {
     //ReuseItem item is a runtime polymorphism as ResueItem is the parent class and remaining classes are inheriting from them
     public static void addItem(ReuseItem item) {
         
-        //setting id because every item can be easily deleted or displayed by refering to that id
+        //setting id so item can be deleted and displayed by refering to that id
         item.setId(id);
         id++;
         items.add(item);//item can be book tb(textbook) novel,clothes,jacket or even fw which is being added to the arraylist
@@ -45,14 +45,14 @@ public class ReuseManager implements Serializable {
 
     //search item:
     public static ArrayList<ReuseItem> searchItem(String category) {
-
+        //new arrayList search is created 
         ArrayList<ReuseItem> search = new ArrayList<>();
-
+        //checking the category for none selected and validationg 
         if (category.equals("None selected")) {
             JOptionPane.showMessageDialog(null, "Please select a category for searching");
             return search;
         }
-
+        //using for each loop for every reuse in items arraylist and then adding the object to the arraylist 
         for (ReuseItem reuse : items) {            
             if(reuse.getCategory().equals(category)){
                 search.add(reuse);
@@ -64,8 +64,9 @@ public class ReuseManager implements Serializable {
     }
 
     //delete item:
+    //deleting item by getting their id from ItemListForm gui and checking if it matches if yes then deleting 
     public static void deleteItems(int delete) {
-
+        //using for loop
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i).getId() == delete) {
                 items.remove(i);
@@ -81,7 +82,7 @@ public class ReuseManager implements Serializable {
 
     //display item:
     public static String displayItems(){
-
+        //checking for empty values 
         if (items.equals("")){
             return "no item found";
         }
@@ -96,9 +97,10 @@ public class ReuseManager implements Serializable {
     
     //claim item:
     public static String claimedBy(int claimId,String name){
-        
+        //for loop through items arraylist
         for(ReuseItem item:items){
             if (item.getId() == claimId){
+                //checking the getStatus method if yes then the user can claim 
                 if(item.getStatus().equals("Available")){
                     item.setAvailable(false);
                     writeFile();
@@ -113,14 +115,15 @@ public class ReuseManager implements Serializable {
     
     
     //statistic summary form
+    //getting the total number of items 
     public static String getTotalItems(){
-        
+        //so for this i just used .size() method to get the total
         return "Total Items: "+items.size();
         
     }
-    
+    //getting the total number of claimed items
     public static String getTotalClaimedItems(){
-        
+        //counting the total number of not available from getStatus method
         int count = 0;
         for(ReuseItem item:items){
             if(item.getStatus().equals("Not Available")){
@@ -129,9 +132,9 @@ public class ReuseManager implements Serializable {
         }
         return "Claimed Items: "+count;
     }
-    
+    //getting the total number of not claimed items
     public static String getTotalNotClaimedItems(){
-        
+        //counting the total number of available items from the getStatus method
         int count = 0;
         for(ReuseItem item:items){
             if(item.getStatus().equals("Available")){
@@ -140,15 +143,15 @@ public class ReuseManager implements Serializable {
         }
         return "Not Claimed Items: "+count;
     }
-    
+    //getting the total number of items in a particular category
     public static String getTotalCategoryItems() {
-        
+        //storing all the category in a list
         String categories[] = {"Books", "Textbooks", "Novels", "Clothes", "Jackets", "Footwears"};
         String result = "";
-
+        //this loop runs along the list
         for (String category : categories) {
             int count = 0;
-
+            //this list runs along the arraylist 
             for (ReuseItem item : items) {
                 if (item.getCategory().equals(category)) {
                     count++;
@@ -162,12 +165,13 @@ public class ReuseManager implements Serializable {
     
     //file handling
     public static void writeFile() {
-        
+        //declaring the file output objects
         File outFile;
         FileOutputStream outStream;
         ObjectOutputStream outObj;
 
         try{
+            //creating the file output objects 
             outFile = new File("reuse.dat");
             outStream = new FileOutputStream(outFile);
             outObj = new ObjectOutputStream(outStream);
@@ -182,10 +186,10 @@ public class ReuseManager implements Serializable {
         
 
     }
-    
+    //own method for mail validation 
     public static boolean isContactValid(String contact){
         
-        //I use indexOf to know which index is @ located
+        //I used indexOf to know which index is @ located
         int atIndex = contact.indexOf('@');
         //lastIndexOf is to know which index is . appearing last
         int dotIndex = contact.lastIndexOf('.');
@@ -214,7 +218,7 @@ public class ReuseManager implements Serializable {
         File inputFile;
         FileInputStream inputStream;
         ObjectInputStream inputObj;
-        
+        //file name is reuse.dat
         inputFile = new File("reuse.dat");
         if(!inputFile.exists()){
             return;
@@ -228,16 +232,16 @@ public class ReuseManager implements Serializable {
             items = (ArrayList<ReuseItem>) inputObj.readObject();
             inputObj.close();
             
-            // continue the ids after the highest saved one, so no id is used twice
+            //the id continues
             for (ReuseItem item : items) {
                 if (item.getId() >= id) {
                     id = item.getId() + 1;
                 }
             }
-            
+        //Input output exception    
         }catch (IOException  e){
             JOptionPane.showMessageDialog(null,e);
-            
+        //class not found exception    
         }catch(ClassNotFoundException e){
             JOptionPane.showMessageDialog(null, e);
         }
