@@ -39,8 +39,14 @@ public abstract class FreshFoodItem extends SurplusItem {
     }
     
     @Override
-    public String getDetails(){
-        return super.getDetails() + " | Same-Day Pickup: " + (sameDayPickup ? "Yes" : "No");
+    public String getDetails() {
+        String pickupText;
+        if (sameDayPickup) {
+            pickupText = "Yes";
+        } else {
+            pickupText = "No";
+        }
+        return super.getDetails() + " | Same-Day Pickup: " + pickupText;
     }
     
 }
