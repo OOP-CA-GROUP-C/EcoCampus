@@ -4,13 +4,11 @@
  */
 package recycling_Shan_Narayanan_Sivakumar;
 
-import java.io.Serializable;
-
 /**
  *
  * @author Shan Narayanan
  */
-public class NewsPaperRecord extends PaperRecord implements Serializable{
+public class NewsPaperRecord extends PaperRecord{
     //decalre variables
     private boolean bundled;
     private String material;

@@ -4,13 +4,11 @@
  */
 package recycling_Shan_Narayanan_Sivakumar;
 
-import java.io.Serializable;
-
 /**
  *
  * @author Shan Narayanan
  */
-public class CardboardRecord extends PaperRecord implements Serializable{
+public class CardboardRecord extends PaperRecord{
     //declare variables
     private boolean flattened;
     private String material;

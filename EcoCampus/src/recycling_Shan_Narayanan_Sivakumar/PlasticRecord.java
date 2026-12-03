@@ -4,13 +4,11 @@
  */
 package recycling_Shan_Narayanan_Sivakumar;
 
-import java.io.Serializable;
-
 /**
  *
  * @author Shan Narayanan
  */
-public class PlasticRecord extends RecyclingRecord implements Serializable, RecyclingOperations{
+public class PlasticRecord extends RecyclingRecord implements RecyclingOperations{
     //declare variables
     private double pointsPerKg, points;
     private String material;

@@ -4,13 +4,11 @@
  */
 package recycling_Shan_Narayanan_Sivakumar;
 
-import java.io.Serializable;
-
 /**
  *
  * @author Shan Narayanan
  */
-public class BottleRecord extends PlasticRecord implements Serializable{
+public class BottleRecord extends PlasticRecord{
     //declare variables
     private boolean capOn;
     private String material;
