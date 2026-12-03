@@ -306,12 +306,12 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
     }// </editor-fold>//GEN-END:initComponents
 
     //so this visible function sets visibility according to the category which users selects
-    private void visibile() {
+    private void visibile(){
         //setting the bookType from the combo box to bookType variable
         //since the bookTypeCB is a dropdown i am using getSelectedItem and converting the selection into a string so that it can used in the if statements
         String bookType = bookTypeCB.getSelectedItem().toString();
         //setting visibilty according to the category
-        if (bookType.equals("Book")) {
+        if(bookType.equals("Book")){
 
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
@@ -330,7 +330,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             editionTF.setVisible(false);
             isHardbackCHB.setVisible(false);
 
-        } else if (bookType.equals("Textbook")) {
+        }else if (bookType.equals("Textbook")){
 
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
@@ -351,7 +351,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
 
             isHardbackCHB.setVisible(false);
 
-        } else if (bookType.equals("Novel")) {
+        }else if (bookType.equals("Novel")){
 
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
@@ -371,7 +371,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
 
             isHardbackCHB.setVisible(true);
 
-        } else {
+        }else{
             subjectLBL.setVisible(false);
             subjectTF.setVisible(false);
             editionLBL.setVisible(false);
@@ -383,7 +383,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
     //so this is clearForm function set everything to null 
     //from interface Clear
     @Override
-    public void clearForm() {
+    public void clearForm(){
         titleTF.setText("");
         contactTF.setText("");
         authorTF.setText("");
@@ -472,8 +472,8 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
         }
 
 
-        //setting items for their respective category    
-        if (type.equals("Book")) {
+        //setting items based on their category    
+        if(type.equals("Book")){
             
             if(genre.trim().equals("")){
                JOptionPane.showMessageDialog(null,"Please enter a Genre to add this item");
@@ -487,14 +487,14 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             book.setContact(contact);
             book.setCondition(condition);
             book.setGenre(genre);
-
+            //adding to the arraylist in ReuseManager
             ReuseManager.addItem(book);
             //success message for the user
             JOptionPane.showMessageDialog(null, "Book added successfully ");
 
-        } else if (type.equals("Textbook")) {
+        }else if (type.equals("Textbook")){
 
-            if (subject.trim().equals("")) {
+            if(subject.trim().equals("")){
                 JOptionPane.showMessageDialog(null, "Please enter a Subject to add this item");
                 return;
             }
@@ -502,13 +502,13 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             //validation for edition to check whether its a number
             int edition;
 
-            try {
+            try{
                 edition = Integer.parseInt(num);
                 if(edition <= 0){
                 JOptionPane.showMessageDialog(null,"Edition must be more than 0");
                 return;
                 }
-            } catch (NumberFormatException e) {
+            }catch (NumberFormatException e){
                 JOptionPane.showMessageDialog(null, "Please enter a valid number for the edition.");
                 return;
             }
@@ -521,14 +521,14 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             tb.setCondition(condition);
             tb.setSubject(subject);
             tb.setEdition(edition);
-
+            //adding to the arraylist in ReuseManager
             ReuseManager.addItem(tb);
             //success message for the user
             JOptionPane.showMessageDialog(null, "Textbook added successfully ");
 
-        } else if (type.equals("Novel")) {
+        }else if (type.equals("Novel")){
 
-            if (genre.trim().equals("")) {
+            if(genre.trim().equals("")){
                 JOptionPane.showMessageDialog(null, "Please enter a Genre to add this item");
                 return;
 
@@ -541,7 +541,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             novel.setCondition(condition);
             novel.setGenre(genre);
             novel.setHardback(isHardback);
-
+            //adding to the arraylist in ReuseManager
             ReuseManager.addItem(novel);
             //success message for the user
             JOptionPane.showMessageDialog(null, "Novel added successfully ");
