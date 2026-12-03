@@ -67,7 +67,7 @@ public class FootwearItem extends ClothingItem implements Reuse,Serializable {
     
     @Override
     public String getDetails(){
-        return "[Contact: "+getContact()+" |Status: "+getStatus()+" |Shoe Size: " + shoeSize +" Type: "+fType+" ]";//here i didnt use super.getDetails as the getDetails method in the ClothingItem class has [] so it would be messy while adding a new variable
+        return "[Title: "+getTitle()+" |Contact: "+getContact()+" |Status: "+getStatus()+" |Shoe Size: " + shoeSize +" Type: "+fType+" ]";//here i didnt use super.getDetails as the getDetails method in the ClothingItem class has [] so it would be messy while adding a new variable
     }
     
     
