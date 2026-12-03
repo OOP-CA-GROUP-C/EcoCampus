@@ -238,6 +238,7 @@ public class SearchManageForm extends javax.swing.JFrame{
         // TODO add your handling code here:
     }//GEN-LAST:event_totalLBLActionPerformed
 
+    //delete button
     private void materialDeleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialDeleteBTNActionPerformed
         // TODO add your handling code here:
         String input = JOptionPane.showInputDialog(null, "Enter the id of the record to delete:");
@@ -256,12 +257,14 @@ public class SearchManageForm extends javax.swing.JFrame{
 
     }//GEN-LAST:event_materialDeleteBTNActionPerformed
 
+    //show all button
     private void showAllBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_showAllBTNActionPerformed
         // TODO add your handling code here:
         searchMaterialTF.setText("");
         loadRecords(manager.getRecords());
     }//GEN-LAST:event_showAllBTNActionPerformed
 
+    //sreach by material button
     private void materialSearchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialSearchBTNActionPerformed
         // TODO add your handling code here:
         String search = searchMaterialTF.getText().trim();
@@ -272,6 +275,7 @@ public class SearchManageForm extends javax.swing.JFrame{
         }
     }//GEN-LAST:event_materialSearchBTNActionPerformed
 
+    //material textfield
     private void searchMaterialTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchMaterialTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchMaterialTFActionPerformed
