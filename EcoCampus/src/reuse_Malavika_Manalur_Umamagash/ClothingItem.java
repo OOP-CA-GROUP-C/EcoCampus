@@ -56,7 +56,7 @@ public class ClothingItem extends ReuseItem implements Reuse,Serializable{
     
     @Override
     public String getDetails(){
-        return "[Size: "+size+" | Contact: "+getContact()+" |Status: "+getStatus()+" ]";
+        return "[Title: "+getTitle()+" |Size: "+size+" | Contact: "+getContact()+" |Status: "+getStatus()+" ]";
     }
     
     
