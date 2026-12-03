@@ -508,8 +508,9 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
                 JOptionPane.showMessageDialog(null,"Edition must be more than 0");
                 return;
                 }
-            }catch (NumberFormatException e){
+            }catch(NumberFormatException e){
                 JOptionPane.showMessageDialog(null, "Please enter a valid number for the edition.");
+                System.out.println(e);
                 return;
             }
 
@@ -524,9 +525,9 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             //adding to the arraylist in ReuseManager
             ReuseManager.addItem(tb);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Textbook added successfully ");
+            JOptionPane.showMessageDialog(null, "Textbook added successfully");
 
-        }else if (type.equals("Novel")){
+        }else if(type.equals("Novel")){
 
             if(genre.trim().equals("")){
                 JOptionPane.showMessageDialog(null, "Please enter a Genre to add this item");
@@ -544,7 +545,7 @@ public class AddBookForm extends javax.swing.JFrame implements Clear {
             //adding to the arraylist in ReuseManager
             ReuseManager.addItem(novel);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Novel added successfully ");
+            JOptionPane.showMessageDialog(null, "Novel added successfully");
         }
 
         //clears the form and resets all the value
