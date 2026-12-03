@@ -69,7 +69,7 @@ public class TextbookItem extends BookItem implements Reuse,Serializable {
     
     @Override
     public String getDetails(){
-        return  "[Author: " + getAuthor() +" | Contact: " + getContact()+" |Status: "+getStatus()+" | Subject: "+subject+" | Edition: "+edition+" ]";//here i didnt use super.getDetails as the getDetails method in the BookItem class has [] so it would be messy while adding a new variable  
+        return  "[Title: "+getTitle()+" |Author: " + getAuthor() +" | Contact: " + getContact()+" |Status: "+getStatus()+" | Subject: "+subject+" | Edition: "+edition+" ]";//here i didnt use super.getDetails as the getDetails method in the BookItem class has [] so it would be messy while adding a new variable  
     }
     
     
