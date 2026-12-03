@@ -20,17 +20,16 @@ import javax.swing.JOptionPane;
  */
 public class ReuseManager implements Serializable {
 
-    //declaring ArrayList
+    //declaring and creating a ArrayList
     private static ArrayList<ReuseItem> items = new ArrayList<>();
     private static int id = 1;
 
-    // creating a arraylist
+    //default constructor:
     public ReuseManager() {
 
     }
 
-    //add item:
-    //ReuseItem item is a runtime polymorphism as ResueItem is the parent class and remaining classes are inheriting from them
+    //add item
     public static void addItem(ReuseItem item) {
         
         //setting id so item can be deleted and displayed by refering to that id
@@ -52,7 +51,7 @@ public class ReuseManager implements Serializable {
             JOptionPane.showMessageDialog(null, "Please select a category for searching");
             return search;
         }
-        //using for each loop for every reuse in items arraylist and then adding the object to the arraylist 
+        //I have used for each loop to go through the list
         for (ReuseItem reuse : items) {            
             if(reuse.getCategory().equals(category)){
                 search.add(reuse);
@@ -146,7 +145,7 @@ public class ReuseManager implements Serializable {
         //storing all the category in a list
         String categories[] = {"Books", "Textbooks", "Novels", "Clothes", "Jackets", "Footwears"};
         String result = "";
-        //this loop runs along the list
+        //this loop runs along the array
         for (String category : categories) {
             int count = 0;
             //this list runs along the arraylist 
@@ -239,7 +238,7 @@ public class ReuseManager implements Serializable {
             outObj.writeObject(items);
             outObj.close();
 
-        }catch (IOException e) {            
+        }catch (IOException e){            
             System.out.println(e);
 
         }    
