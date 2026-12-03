@@ -289,11 +289,10 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
     }// </editor-fold>//GEN-END:initComponents
     //so this visible function sets visibility according to the category which users selects
     private void visibile() {
-        //since the clothesTypeCB is a dropdown i am using getSelectedItem and converting the selection into a string so that it can used in the if statements
+        
         String selected = clothesTypeCB.getSelectedItem().toString();
 
         if (selected.equals("Clothes")){
-            // Basic clothes: only needs Title, Condition, and Size
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -310,8 +309,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             fTypeLBL.setVisible(false);
             fTypeTF.setVisible(false);
 
-        }else if (selected.equals("Jacket")){
-            //Jacket adds Hooded and Waterproof checkboxes  
+        }else if (selected.equals("Jacket")){  
             titleLBL.setVisible(true);
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
@@ -336,7 +334,6 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             titleTF.setVisible(true);
             contactLBL.setVisible(true);
             contactTF.setVisible(true);
-
             conditionLBL.setVisible(true);
             conditionCB.setVisible(true); 
             
@@ -437,8 +434,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
         
         if(condition.equals("None selected")){
             JOptionPane.showMessageDialog(null,"Please select a Condition to add this item");
-            return;
-              
+            return;             
         }
              
         if(type.equals("None selected")){
@@ -468,7 +464,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             
             ReuseManager.addItem(clothes);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Clothing added successfully ");
+            JOptionPane.showMessageDialog(null, "Clothing added successfully");
             
             
         }else if (type.equals("Jacket")){
@@ -489,7 +485,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             //adding to the arrayList
             ReuseManager.addItem(jacket);
             //success message for the user
-            JOptionPane.showMessageDialog(null, "Jacket added successfully ");
+            JOptionPane.showMessageDialog(null, "Jacket added successfully");
             
       
 
@@ -507,14 +503,15 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             
             double shoeSize;
             
-            try {
+            try{
                 shoeSize = Double.parseDouble(num);
                 if(shoeSize <= 0 || shoeSize > 60){
                     JOptionPane.showMessageDialog(null,"Please enter a valid shoe size it should be between 1 and 60");
                     return;
                 }
-            } catch (NumberFormatException e) {
+            }catch(NumberFormatException e){
                 JOptionPane.showMessageDialog(null,"Please enter a valid number for shoe size");
+                System.out.println(e);
                 return; 
             }
             
