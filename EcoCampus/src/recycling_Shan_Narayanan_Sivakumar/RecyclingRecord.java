@@ -68,6 +68,7 @@ public abstract class RecyclingRecord implements RecyclingOperations, Serializab
     @Override
     public abstract String getMaterial();
     
+    //print details method
     public String printDetails(){
         return "Id: " + id + " | Date: " + date + " | Weight: " + weightKg + "kg";
     }
