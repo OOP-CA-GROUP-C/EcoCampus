@@ -461,7 +461,7 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             clothes.setCondition(condition);
             clothes.setSize(size);
           
-            
+            //adding to the arrayList
             ReuseManager.addItem(clothes);
             //success message for the user
             JOptionPane.showMessageDialog(null, "Clothing added successfully");
@@ -523,8 +523,9 @@ public class AddClothesForm extends javax.swing.JFrame implements Clear{
             fw.setCondition(condition);
             fw.setShoeSize(shoeSize);
             fw.setFType(fType);
-            
+            //adding to the arrayList
             ReuseManager.addItem(fw);
+            //success msg for user
             JOptionPane.showMessageDialog(null, "Footwear added successfully");
         }
 
