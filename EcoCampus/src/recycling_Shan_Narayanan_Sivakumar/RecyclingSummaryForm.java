@@ -337,7 +337,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame{
         
     }
     
-    //back button
+    //back button/
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         // TODO add your handling code here:
         new RecyclingMenu().setVisible(true);
