@@ -312,6 +312,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         displayTA.setText("Plastic: 10.0 \nBottle: 10.0 \nPaper: 7.0 \nNewsPaper: 7.0 \nCardboard: 7.0 \nCan:5.0 (+2 bonus if crushed)");
     }
     
+    //selecting material combo box
     private void materialCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialCBActionPerformed
         // TODO add your handling code here:
         String selectedType = materialCB.getSelectedItem().toString();
@@ -333,6 +334,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         }
     }//GEN-LAST:event_materialCBActionPerformed
 
+    //back button
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         // TODO add your handling code here:
         new RecyclingMenu().setVisible(true);
@@ -347,6 +349,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         trueFalseBTNG.clearSelection();
     }
     
+    //clear button
     private void clearBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBTNActionPerformed
         // TODO add your handling code here:
         clear();
@@ -356,6 +359,7 @@ public class AddRecyclingForm extends javax.swing.JFrame{
         // TODO add your handling code here:
     }//GEN-LAST:event_pointsTFActionPerformed
 
+    //saving record button
     private void saveRecordBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveRecordBTNActionPerformed
         // TODO add your handling code here:
         String material = materialCB.getSelectedItem().toString();
