@@ -10,7 +10,7 @@ import surplus.SurplusMenu;
 
 /**
  *
- * @author HP
+ * @author UtkarshMishra
  */
 public class MainMenu extends javax.swing.JFrame {
     
