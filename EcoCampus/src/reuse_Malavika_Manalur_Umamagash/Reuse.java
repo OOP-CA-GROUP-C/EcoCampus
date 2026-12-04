@@ -8,7 +8,7 @@ package reuse_Malavika_Manalur_Umamagash;
  *
  * @author malavikaumamagash
  */
-public interface Reuse {
+public interface Reuse{
     
     //every form that implements reuse must provide its own methods
     

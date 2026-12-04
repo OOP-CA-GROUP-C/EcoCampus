@@ -10,7 +10,7 @@ import java.io.Serializable;
  *
  * @author malavikaumamagash
  */
-public class TextbookItem extends BookItem implements Reuse,Serializable {
+public class TextbookItem extends BookItem implements Reuse{
     
     //variable
     

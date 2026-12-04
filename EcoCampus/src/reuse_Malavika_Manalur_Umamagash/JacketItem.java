@@ -10,7 +10,7 @@ import java.io.Serializable;
  *
  * @author malavikaumamagash
  */
-public class JacketItem extends ClothingItem implements Reuse,Serializable{
+public class JacketItem extends ClothingItem implements Reuse{
     
     //variable
     private boolean hooded;
