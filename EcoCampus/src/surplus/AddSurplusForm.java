@@ -4,9 +4,11 @@
  */
 package surplus;
 
+import javax.swing.JOptionPane;
+
 /**
  *
- * @author Utkarsh Mishra
+ * @author UtkarshMishra
  */
 public class AddSurplusForm extends javax.swing.JFrame {
     
@@ -17,6 +19,55 @@ public class AddSurplusForm extends javax.swing.JFrame {
      */
     public AddSurplusForm() {
         initComponents();
+        updateCategoryFields();
+    }
+    
+    private void updateCategoryFields() {
+        String selected = (String) CategoryCB.getSelectedItem();
+
+        boolean isMeal = selected.equals("Prepared Meal");
+        boolean isBakery = selected.equals("Bakery Pack");
+        boolean isGrocery = selected.equals("Grocery Pack");
+
+        // Prepared Meal: for this Dietary Type & Portions
+        dietaryTF.setEnabled(isMeal);
+        portionsTF.setEnabled(isMeal);
+        if (!isMeal) {
+            dietaryTF.setText("");
+            portionsTF.setText("");
+        }
+
+        // Bakery Pack: Item Count & Allergen Info for this
+        itemCountTF.setEnabled(isBakery);
+        AllergnTF.setEnabled(isBakery);
+        if (!isBakery) {
+            itemCountTF.setText("");
+            AllergnTF.setText("");
+        }
+
+        // Grocery Pack: for this ,Best Before Date & Storage Type
+        bestBeforeTF.setEnabled(isGrocery);
+        storageTF.setEnabled(isGrocery);
+        if (!isGrocery) {
+            bestBeforeTF.setText("");
+            storageTF.setText("");
+        }
+    }
+    
+    //Resets all inputs back to empty state.
+     
+    private void clearForm() {
+        foodTitleTF1.setText("");
+        DiscountedPriceTF.setText("");
+        pickupDeadlineTF.setText("");
+        CategoryCB.setSelectedIndex(0);
+        dietaryTF.setText("");
+        portionsTF.setText("");
+        itemCountTF.setText("");
+        AllergnTF.setText("");
+        bestBeforeTF.setText("");
+        storageTF.setText("");
+        updateCategoryFields();
     }
 
     /**
@@ -52,13 +103,13 @@ public class AddSurplusForm extends javax.swing.JFrame {
         dietaryTF = new javax.swing.JTextField();
         AllergnLBL = new javax.swing.JLabel();
         bestBeforeLBL = new javax.swing.JLabel();
-        dietaryTF1 = new javax.swing.JTextField();
+        itemCountTF = new javax.swing.JTextField();
         dietaryLBL2 = new javax.swing.JLabel();
         AllergnTF = new javax.swing.JTextField();
         portionsLBL1 = new javax.swing.JLabel();
         storageLBL = new javax.swing.JLabel();
         bestBeforeTF = new javax.swing.JTextField();
-        dietaryTF4 = new javax.swing.JTextField();
+        portionsTF = new javax.swing.JTextField();
         storageTF = new javax.swing.JTextField();
 
         jTextArea1.setColumns(20);
@@ -112,18 +163,18 @@ public class AddSurplusForm extends javax.swing.JFrame {
         discountedPriceLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         discountedPriceLBL.setText("Discounted price (euro):");
 
-        foodTitleTF1.setText("Enter food title");
-
         headerPL1.setBackground(new java.awt.Color(52, 73, 94));
 
         saveListingBTN.setBackground(new java.awt.Color(51, 102, 0));
         saveListingBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         saveListingBTN.setForeground(new java.awt.Color(255, 255, 255));
         saveListingBTN.setText("Save Listing");
+        saveListingBTN.addActionListener(this::saveListingBTNActionPerformed);
 
         clearFormBTN.setBackground(new java.awt.Color(204, 204, 204));
         clearFormBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         clearFormBTN.setText("Clear Form");
+        clearFormBTN.addActionListener(this::clearFormBTNActionPerformed);
 
         backMainBTN.setBackground(new java.awt.Color(100, 100, 100));
         backMainBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
@@ -171,7 +222,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
         dietaryLBL.setText("Dietary Type:");
 
         AllergnLBL.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        AllergnLBL.setText("Allergn Info:");
+        AllergnLBL.setText("Allergen Info:");
 
         bestBeforeLBL.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         bestBeforeLBL.setText("Best Before Date:");
@@ -190,13 +241,13 @@ public class AddSurplusForm extends javax.swing.JFrame {
         jLayeredPane1.setLayer(dietaryTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(AllergnLBL, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(bestBeforeLBL, javax.swing.JLayeredPane.DEFAULT_LAYER);
-        jLayeredPane1.setLayer(dietaryTF1, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        jLayeredPane1.setLayer(itemCountTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(dietaryLBL2, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(AllergnTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(portionsLBL1, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(storageLBL, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(bestBeforeTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
-        jLayeredPane1.setLayer(dietaryTF4, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        jLayeredPane1.setLayer(portionsTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
         jLayeredPane1.setLayer(storageTF, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
         javax.swing.GroupLayout jLayeredPane1Layout = new javax.swing.GroupLayout(jLayeredPane1);
@@ -214,7 +265,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addComponent(dietaryLBL2, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
-                        .addComponent(dietaryTF1))
+                        .addComponent(itemCountTF))
                     .addComponent(AllergnTF)
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -228,7 +279,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addComponent(portionsLBL1, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
-                        .addComponent(dietaryTF4))
+                        .addComponent(portionsTF))
                     .addGroup(jLayeredPane1Layout.createSequentialGroup()
                         .addComponent(storageLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -247,10 +298,10 @@ public class AddSurplusForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(portionsLBL1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dietaryTF4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(portionsTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(dietaryTF1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(itemCountTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(dietaryLBL2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jLayeredPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -339,6 +390,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void CategoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryCBActionPerformed
         // TODO add your handling code here:
+        updateCategoryFields();
     }//GEN-LAST:event_CategoryCBActionPerformed
 
     private void DiscountedPriceTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DiscountedPriceTFActionPerformed
@@ -351,9 +403,94 @@ public class AddSurplusForm extends javax.swing.JFrame {
 
     private void backMainBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backMainBTNActionPerformed
         // TODO add your handling code here:
+        //used to close this and go to main menu
         new SurplusMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backMainBTNActionPerformed
+
+    private void saveListingBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveListingBTNActionPerformed
+        // TODO add your handling code here:
+        
+        //part used to save the lisitng 
+        String title = foodTitleTF1.getText().trim();
+        String priceText = DiscountedPriceTF.getText().trim();
+        String deadline = pickupDeadlineTF.getText().trim();
+        String category = (String) CategoryCB.getSelectedItem();
+
+        if (title.isEmpty() || priceText.isEmpty() || deadline.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill in Food Title, Discounted Price, and Pickup Deadline.");//checks if fields are empty
+            return;
+        }
+
+        try {
+            double price = Double.parseDouble(priceText);
+            if (price < 0) {
+                JOptionPane.showMessageDialog(this, "Discounted price cannot be negative");//checks price positive
+                return;
+            }
+
+            SurplusItem newItem = null;
+            
+            //ensures everything is entered
+            if (category.equals("Prepared Meal")){
+                String dietary = dietaryTF.getText().trim();
+                String portionsText = portionsTF.getText().trim();
+
+                if (dietary.isEmpty() || portionsText.isEmpty()) {
+                    JOptionPane.showMessageDialog(this,"Please enter both Dietary Type and Portions.");
+                    return;
+                }
+                int portions = Integer.parseInt(portionsText);
+                if (portions <= 0) {
+                    JOptionPane.showMessageDialog(this,"Portions must be at least 1.");
+                    return;
+                }
+                newItem = new PreparedMeal(title, price, deadline, dietary, portions);
+
+            } else if (category.equals("Bakery Pack")) {
+                String countText = itemCountTF.getText().trim();
+                String allergens = AllergnTF.getText().trim();
+
+                if (countText.isEmpty()) {
+                    JOptionPane.showMessageDialog(this,"Please enter the Item Count for the Bakery Pack.");
+                    return;
+                }
+                if (allergens.isEmpty()) {
+                    allergens = "None";
+                }
+                int itemCount = Integer.parseInt(countText);
+                if (itemCount <= 0) {
+                    JOptionPane.showMessageDialog(this,"Item count must be at least 1.");
+                    return;
+                }
+                newItem = new BakeryPack(title, price, deadline, itemCount, allergens);
+
+            } else if (category.equals("Grocery Pack")) {
+                String bestBefore = bestBeforeTF.getText().trim();
+                String storage = storageTF.getText().trim();
+
+                if (bestBefore.isEmpty() || storage.isEmpty()) {
+                    JOptionPane.showMessageDialog(this,"Please enter both Best Before Date and Storage Type.");
+                    return;
+                }
+                newItem = new GroceryPack(title, price, deadline, bestBefore, storage);
+            }
+
+            if (newItem != null) {
+                SurplusManager.getInstance().addListing(newItem);
+                JOptionPane.showMessageDialog(this,"Listing saved successfully!\n" + newItem.getDetails());
+                clearForm();
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,"Please enter valid numbers for Price, Portions, or Item Count.");
+        }
+    }//GEN-LAST:event_saveListingBTNActionPerformed
+
+    private void clearFormBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormBTNActionPerformed
+        // TODO add your handling code here:
+        clearForm();
+    }//GEN-LAST:event_clearFormBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -376,7 +513,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
+        // Create and display the form 
         java.awt.EventQueue.invokeLater(() -> new AddSurplusForm().setVisible(true));
     }
 
@@ -394,9 +531,7 @@ public class AddSurplusForm extends javax.swing.JFrame {
     private javax.swing.JLabel dietaryLBL;
     private javax.swing.JLabel dietaryLBL2;
     private javax.swing.JTextField dietaryTF;
-    private javax.swing.JTextField dietaryTF1;
     private javax.swing.JTextField dietaryTF2;
-    private javax.swing.JTextField dietaryTF4;
     private javax.swing.JLabel discountedPriceLBL;
     private javax.swing.JLabel foodTitleLBL1;
     private javax.swing.JTextField foodTitleTF1;
@@ -404,12 +539,14 @@ public class AddSurplusForm extends javax.swing.JFrame {
     private javax.swing.JPanel headerPL1;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
+    private javax.swing.JTextField itemCountTF;
     private javax.swing.JLayeredPane jLayeredPane1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel pickupDeadlineLBL;
     private javax.swing.JTextField pickupDeadlineTF;
     private javax.swing.JLabel portionsLBL1;
+    private javax.swing.JTextField portionsTF;
     private javax.swing.JButton saveListingBTN;
     private javax.swing.JLabel storageLBL;
     private javax.swing.JTextField storageTF;

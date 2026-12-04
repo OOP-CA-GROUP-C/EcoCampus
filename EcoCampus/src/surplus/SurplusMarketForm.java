@@ -4,6 +4,10 @@
  */
 package surplus;
 
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Utkarsh Mishra
@@ -17,6 +21,23 @@ public class SurplusMarketForm extends javax.swing.JFrame {
      */
     public SurplusMarketForm() {
         initComponents();
+        populateTable(SurplusManager.getInstance().getAllListings());
+    }
+    
+    private void populateTable(ArrayList<SurplusItem> items) {
+        DefaultTableModel model = (DefaultTableModel) marketPlaceTable.getModel();
+        model.setRowCount(0); // Clears the default empty rows
+
+        for (SurplusItem item : items) { //adding columns
+            model.addRow(new Object[]{
+                item.getId(),
+                item.getTitle(),
+                item.getCategory(),
+                String.format("€%.2f", item.getDiscountedPrice()),
+                item.getPickupDeadline(),
+                item.getStatus()
+            });
+        }
     }
 
     /**
@@ -40,7 +61,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         deleteBTN = new javax.swing.JButton();
         backMainBTN = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        marketPlaceTB = new javax.swing.JTable();
+        marketPlaceTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(640, 430));
@@ -79,17 +100,20 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         FilterLBL.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         FilterLBL.setText("Filter by Category:");
 
-        filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Prepared Meal", "Bakery Pack", "Grocery Pack", " " }));
+        filterCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Prepared Meal", "Bakery Pack", "Grocery Pack" }));
+        filterCB.addActionListener(this::filterCBActionPerformed);
 
         searchBTN.setBackground(new java.awt.Color(51, 153, 0));
         searchBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         searchBTN.setForeground(new java.awt.Color(255, 255, 255));
         searchBTN.setText("Search");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
 
         availableBTN.setBackground(new java.awt.Color(102, 153, 0));
         availableBTN.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         availableBTN.setForeground(new java.awt.Color(255, 255, 255));
         availableBTN.setText("Show Available");
+        availableBTN.addActionListener(this::availableBTNActionPerformed);
 
         headerPL1.setBackground(new java.awt.Color(52, 73, 94));
 
@@ -97,11 +121,13 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         claimSelectedBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         claimSelectedBTN.setForeground(new java.awt.Color(255, 255, 255));
         claimSelectedBTN.setText("Claim Selected ");
+        claimSelectedBTN.addActionListener(this::claimSelectedBTNActionPerformed);
 
         deleteBTN.setBackground(new java.awt.Color(0, 153, 153));
         deleteBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         deleteBTN.setForeground(new java.awt.Color(255, 255, 255));
-        deleteBTN.setText("Delete Expired ");
+        deleteBTN.setText("Delete ");
+        deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
         backMainBTN.setBackground(new java.awt.Color(100, 100, 100));
         backMainBTN.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
@@ -133,7 +159,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
-        marketPlaceTB.setModel(new javax.swing.table.DefaultTableModel(
+        marketPlaceTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -178,7 +204,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(marketPlaceTB);
+        jScrollPane1.setViewportView(marketPlaceTable);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -226,6 +252,66 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_backMainBTNActionPerformed
 
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+        // TODO add your handling code here:
+        String selectedCategory = (String) filterCB.getSelectedItem();
+        ArrayList<SurplusItem> results = SurplusManager.getInstance().searchByCategory(selectedCategory);
+        populateTable(results);
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void availableBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_availableBTNActionPerformed
+        // TODO add your handling code here:
+        populateTable(SurplusManager.getInstance().getAvailableListings());
+    }//GEN-LAST:event_availableBTNActionPerformed
+
+    private void claimSelectedBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimSelectedBTNActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = marketPlaceTable.getSelectedRow();
+
+        if (selectedRow == -1) {//checks if a row is even selected
+            JOptionPane.showMessageDialog(this, "Please select a listing first.");
+            return;
+        }
+
+        int id = (int) marketPlaceTable.getValueAt(selectedRow, 0);
+        boolean claimed = SurplusManager.getInstance().claimListing(id);
+
+        if (claimed) {
+            JOptionPane.showMessageDialog(this, "Listing claimed successfully!");
+            populateTable(SurplusManager.getInstance().getAllListings());
+        } else {
+            JOptionPane.showMessageDialog(this, "This listing is already claimed or expired.");
+        }
+    }//GEN-LAST:event_claimSelectedBTNActionPerformed
+
+    private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = marketPlaceTable.getSelectedRow();
+
+        if (selectedRow != -1) {
+            // Delete the specific listing selected in the table
+            int id = (int) marketPlaceTable.getValueAt(selectedRow, 0);
+            boolean deleted = SurplusManager.getInstance().deleteListingById(id);
+            if (deleted) {
+                JOptionPane.showMessageDialog(this, "Selected listing deleted.");
+                populateTable(SurplusManager.getInstance().getAllListings());
+            }
+        } else {
+            // If no row is selected then remove all expired listings
+            int removed = SurplusManager.getInstance().deleteExpiredListings();
+            if (removed > 0) {
+                JOptionPane.showMessageDialog(this, "Deleted " + removed + " expired listing(s).");
+                populateTable(SurplusManager.getInstance().getAllListings());
+            } else {
+                JOptionPane.showMessageDialog(this, "No expired listings found. Select a row to delete a specific item.");
+            }
+        }
+    }//GEN-LAST:event_deleteBTNActionPerformed
+
+    private void filterCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_filterCBActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -263,7 +349,7 @@ public class SurplusMarketForm extends javax.swing.JFrame {
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable marketPlaceTB;
+    private javax.swing.JTable marketPlaceTable;
     private javax.swing.JButton searchBTN;
     // End of variables declaration//GEN-END:variables
 }

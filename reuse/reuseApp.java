@@ -2,12 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package surplus;
+package reuse;
 
 /**
  *
- * @author Utkarsh Mishra
+ * @author Malavika Manalur Umamagash
  */
-public class surplusApp {
-    //test
+public class reuseApp {
+    
 }

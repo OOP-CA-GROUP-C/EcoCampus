@@ -6,7 +6,7 @@ package main;
 
 /**
  *
- * @author Shan Narayanan
+ * @author UtkarshMishra
  */
 public class EcoCampusApp {
 
