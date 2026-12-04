@@ -2,43 +2,52 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycling;
-
-import java.io.Serializable;
+package recycling_Shan_Narayanan_Sivakumar;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class CardboardRecord extends PaperRecord implements Serializable{
+public class CardboardRecord extends PaperRecord{
+    //declare variables
     private boolean flattened;
     private String material;
+    
+    //default constructor
+    public CardboardRecord() {
+        material = "Cardboard";
+    }
 
+    //overloaded constructor
     public CardboardRecord(boolean flattened, int id, String date, double weightKg) {
         super(id, date, weightKg);
         this.flattened = flattened;
         material = "Cardboard";
     }
-
-    public CardboardRecord() {
-        material = "Cardboard";
+    
+    //full constructor
+    public CardboardRecord(boolean flattened, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.flattened = flattened;
+        this.material = material;
     }
 
+
+
+    //set method
+    public void setFlattened(boolean flattened) {
+        this.flattened = flattened;
+    }
+    
+    //get method
     public boolean getFlattened() {
         return flattened;
     }
 
-    public void setFlattened(boolean flattened) {
-        this.flattened = flattened;
-    }
-
+    //override method
     @Override
-    public double computePoints() {
-        if(flattened){
-            return super.computePoints() + 2;
-        }else{
-            return super.computePoints();
-        }
+    public String getMaterial(){
+        return material;
     }
     
     @Override

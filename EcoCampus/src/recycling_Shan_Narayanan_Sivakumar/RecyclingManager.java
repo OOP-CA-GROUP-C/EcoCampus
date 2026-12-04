@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycling;
+package recycling_Shan_Narayanan_Sivakumar;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -12,74 +12,83 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author Shan Narayanan
  */
 public class RecyclingManager implements Serializable{
-    private ArrayList<RecyclingRecord> records;
-    private double totalWeight; 
+    //declaring variables
+    private ArrayList<RecyclingRecord> records; 
 
+    //default constructor
     public RecyclingManager() {
         records = new ArrayList<>();
         
     }
-    //
+    
+    //adding records
     public void addRecord(RecyclingRecord record){
         if(record != null){
-            record.setId(records.size() + 1);
+            int id = 0;
+            for(RecyclingRecord r :  records){
+                if(r.getId() > id){
+                    id = r.getId();
+                }
+            }
+            record.setId(id + 1);
             records.add(record);
         }else{
             System.out.println("Error!! you have'nt entered anything");
         }
     }
     
+    //getting records
     public ArrayList<RecyclingRecord> getRecords(){
         return records;
     }
     
+    //searching by material
     public ArrayList<RecyclingRecord> searchByMaterial(String material){
         ArrayList<RecyclingRecord> temp = new ArrayList<>();
-        for (RecyclingRecord r : records) {
-            if (r.getMaterial() != null && r.getMaterial().equalsIgnoreCase(material)){
+        for(RecyclingRecord r : records){
+            if(r.getMaterial().equalsIgnoreCase(material)){
                 temp.add(r);
             }
         }
         return temp;
     }
     
-    public double getTotalPoints(){
-        double total = 0;
-        for(RecyclingRecord r : records){
-            total += r.computePoints();
-        }
-        return total;
-    }
-    
+    //getting total number of entries
     public int getCount(){
         return records.size();
     }
     
-    public ArrayList<RecyclingRecord> showAll(){
-        return records;
-    }
-    
-    public void deleteRecord(int index){
-        if (index >= 0 && index < records.size()) {
-            records.remove(index);
-        }else{
-            System.out.println("The record does not exist");
+    //deleting from records with id
+    public void deleteRecord(int id){
+        int count = 0;
+        for(RecyclingRecord r : records){
+            if(r.getId() == id){
+                records.remove(r);
+                JOptionPane.showMessageDialog(null, "You have successfully deleted that record!");
+                count += 1;
+                break;
+            }
+        }
+        if(count == 0){
+            JOptionPane.showMessageDialog(null, "There is no such record that exists!");
         }
     }
-    
-    public void writeToFile() {
+
+    //writting to file
+    public void writeToFile(){
        File outFile;
        FileOutputStream fStream;
        ObjectOutputStream oStream;
        
        try{
-           outFile = new File("output.dat");
+           outFile = new File("recycling.dat");
            fStream = new FileOutputStream(outFile);
            oStream = new ObjectOutputStream(fStream);
            
@@ -87,34 +96,43 @@ public class RecyclingManager implements Serializable{
            
            oStream.close();
        }catch(IOException e){
-           System.out.println("Errror!!");
+           System.out.println("Error!!"+e);
        }
     }
     
-    public void readFromFile() {
+    //reading from file
+    public void readFromFile(){
         File inFile;
         FileInputStream fStream;
         ObjectInputStream oStream;
         
         try{   
-            inFile = new File("output.dat");
-            if (!inFile.exists()) {
-                return;
-            }
+            inFile = new File("recycling.dat");
             fStream = new FileInputStream(inFile);
             oStream = new ObjectInputStream(fStream);
             records = (ArrayList<RecyclingRecord>) oStream.readObject();
             
             oStream.close();
         }catch(IOException e){
-            System.out.println("Error!!");
+            System.out.println("Please add a record");
         }catch(ClassNotFoundException e){
-            System.out.println("Error!!");
+            System.out.println("Error" + e);
         }
         
     }
     
-    public double getTotalWeight(){ 
+    //gettting total points
+    public double getTotalPoints(){
+        double totalPoints = 0;
+        for(RecyclingRecord r : records){
+            totalPoints += r.computePoints();
+        }
+        return totalPoints;
+    }
+    
+    //getting total weight
+    public double getTotalWeight(){
+        double totalWeight = 0;
         for(RecyclingRecord r : records){
             totalWeight += r.getWeightKg();
         }

@@ -2,43 +2,50 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycling;
-
-import java.io.Serializable;
+package recycling_Shan_Narayanan_Sivakumar;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class NewsPaperRecord extends PaperRecord implements Serializable{
+public class NewsPaperRecord extends PaperRecord{
+    //decalre variables
     private boolean bundled;
     private String material;
-
+    
+    //defualt constructor
+    public NewsPaperRecord() {
+        material = "NewsPaper";
+    }
+    
+    //overloaded constructor
     public NewsPaperRecord(boolean bundled, int id, String date, double weightKg) {
         super(id, date, weightKg);
         this.bundled = bundled;
         material = "NewsPaper";
     }
 
-    public NewsPaperRecord() {
-        material = "NewsPaper";
+    //full constructor
+    public NewsPaperRecord(boolean bundled, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.bundled = bundled;
+        this.material = material;
     }
 
-    public boolean getBundled() {
-        return bundled;
-    }
-
+    //set method
     public void setBundled(boolean bundled) {
         this.bundled = bundled;
     }
     
+    //get method
+    public boolean getBundled() {
+        return bundled;
+    }
+    
+    //override method
     @Override
-    public double computePoints() {
-        if(bundled){
-            return super.computePoints() + 2;
-        }else{
-            return super.computePoints();
-        }
+    public String getMaterial(){
+        return material;
     }
     
     @Override

@@ -2,19 +2,25 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycling;
-
-import java.io.Serializable;
+package recycling_Shan_Narayanan_Sivakumar;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class CanRecord extends RecyclingRecord implements Serializable{
+public class CanRecord extends RecyclingRecord implements RecyclingOperations{
+    //declare variables
     private double pointsPerKg, points;
     private String material;
     private boolean crushed;
-
+    
+    //default constructor
+    public CanRecord() {
+       pointsPerKg = 5.0;
+       material = "Can";
+    }
+    
+    //overloaded constructor
     public CanRecord(boolean crushed, int id, String date, double weightKg) {
         super(id, date, weightKg);
         this.crushed = crushed;
@@ -23,19 +29,26 @@ public class CanRecord extends RecyclingRecord implements Serializable{
         material = "Can";
     }
 
-    public CanRecord() {
-       pointsPerKg = 5.0;
-       material = "Can";
+    //full constructor
+    public CanRecord(double pointsPerKg, double points, String material, boolean crushed, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.pointsPerKg = pointsPerKg;
+        this.points = points;
+        this.material = material;
+        this.crushed = crushed;
     }
 
-    public boolean getCrushed() {
-        return crushed;
-    }
-
+    //set method
     public void setCrushed(boolean crushed) {
         this.crushed = crushed;
     }
     
+    //get method
+    public boolean getCrushed() {
+        return crushed;
+    }
+
+    //override methods
     @Override
     public String getMaterial() {
         return material;
@@ -44,7 +57,7 @@ public class CanRecord extends RecyclingRecord implements Serializable{
     @Override
     public double computePoints() {
         if(crushed){
-            points = (pointsPerKg * weightKg) - 2;
+            points = (pointsPerKg * weightKg) + 2;
         }else{
             points = pointsPerKg * weightKg;
         }
@@ -53,7 +66,7 @@ public class CanRecord extends RecyclingRecord implements Serializable{
 
     @Override
     public String printDetails() {
-        return super.printDetails() + " | Material: " + material + " | Points: " + points;
+        return super.printDetails() + " | Material: " + material + " | Points: " + points + " | Crushed: " + crushed;
     }
     
 }

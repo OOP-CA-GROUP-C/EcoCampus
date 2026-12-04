@@ -2,9 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package recycling;
+package recycling_Shan_Narayanan_Sivakumar;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
@@ -12,7 +11,7 @@ import javax.swing.JOptionPane;
  *
  * @author Shan Narayanan
  */
-public class SearchManageForm extends javax.swing.JFrame implements Serializable{
+public class SearchManageForm extends javax.swing.JFrame{
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchManageForm.class.getName());
     private RecyclingManager manager;
@@ -20,12 +19,12 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
     /**
      * Creates new form SearchManageForm
      */
+    //constructor
     public SearchManageForm() {
         initComponents();
         manager = new RecyclingManager();
         manager.readFromFile();
-        loadRecords(manager.showAll());
-        totalLBL.setText("Total Records: " + manager.getCount());
+        loadRecords(manager.getRecords());
     }
 
     /**
@@ -37,8 +36,6 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         headerPL = new javax.swing.JPanel();
         headingLBL = new javax.swing.JLabel();
         headingLBL1 = new javax.swing.JLabel();
@@ -51,21 +48,8 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
         materialDeleteBTN = new javax.swing.JButton();
         backBTN = new javax.swing.JButton();
         totalLBL = new javax.swing.JTextField();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        displayPane = new javax.swing.JScrollPane();
         displayTA = new javax.swing.JTextArea();
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -88,7 +72,7 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
                 .addComponent(headingLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(headingLBL1)
-                .addContainerGap(277, Short.MAX_VALUE))
+                .addContainerGap(272, Short.MAX_VALUE))
         );
         headerPLLayout.setVerticalGroup(
             headerPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -118,6 +102,8 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
         showAllBTN.setText("Show All");
         showAllBTN.addActionListener(this::showAllBTNActionPerformed);
 
+        searchMaterialTF.addActionListener(this::searchMaterialTFActionPerformed);
+
         javax.swing.GroupLayout searchbyPLLayout = new javax.swing.GroupLayout(searchbyPL);
         searchbyPL.setLayout(searchbyPLLayout);
         searchbyPLLayout.setHorizontalGroup(
@@ -126,7 +112,7 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
                 .addGap(15, 15, 15)
                 .addGroup(searchbyPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(searchbyPLLayout.createSequentialGroup()
-                        .addComponent(searchMaterialTF, javax.swing.GroupLayout.DEFAULT_SIZE, 334, Short.MAX_VALUE)
+                        .addComponent(searchMaterialTF, javax.swing.GroupLayout.DEFAULT_SIZE, 336, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
                         .addComponent(materialSearchBTN)
                         .addGap(7, 7, 7)
@@ -191,7 +177,7 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
 
         displayTA.setColumns(20);
         displayTA.setRows(5);
-        jScrollPane2.setViewportView(displayTA);
+        displayPane.setViewportView(displayTA);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -201,13 +187,11 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
             .addComponent(footerPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(46, 46, 46)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 547, Short.MAX_VALUE)
-                    .addComponent(searchbyPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(totalLBL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(totalLBL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(displayPane, javax.swing.GroupLayout.DEFAULT_SIZE, 547, Short.MAX_VALUE)
+                        .addComponent(searchbyPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -217,7 +201,7 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
                 .addGap(44, 44, 44)
                 .addComponent(searchbyPL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(displayPane, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(totalLBL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(40, 40, 40)
@@ -234,6 +218,7 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
         this.dispose();
     }//GEN-LAST:event_backBTNActionPerformed
 
+    //loading records
     private void loadRecords(ArrayList<RecyclingRecord> records) {
         String msge = "";
 
@@ -246,39 +231,54 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
             }
         }
         displayTA.setText(msge);
+        totalLBL.setText("Total Records: " + records.size());
     }
 
     private void totalLBLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_totalLBLActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_totalLBLActionPerformed
 
+    //delete button
     private void materialDeleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialDeleteBTNActionPerformed
         // TODO add your handling code here:
-        String input = JOptionPane.showInputDialog(null, "Enter record number to delete:");
-        if (input != null) {
-            int index = Integer.parseInt(input) - 1;
-            manager.deleteRecord(index);
-            manager.writeToFile();
-            loadRecords(manager.showAll());
+        String input = JOptionPane.showInputDialog(null, "Enter the id of the record to delete:");
+        if(input != null){
+            try{
+                int id = Integer.parseInt(input);
+                manager.deleteRecord(id);
+                manager.writeToFile();
+                loadRecords(manager.getRecords());
+            }catch(NumberFormatException e){
+                JOptionPane.showMessageDialog(null, "You have entered the id in a invalid format(Enter number)");
+            }
+        }else{
+            JOptionPane.showMessageDialog(null, "You haven't entered any value!");
         }
 
     }//GEN-LAST:event_materialDeleteBTNActionPerformed
 
+    //show all button
     private void showAllBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_showAllBTNActionPerformed
         // TODO add your handling code here:
         searchMaterialTF.setText("");
-        loadRecords(manager.showAll());
+        loadRecords(manager.getRecords());
     }//GEN-LAST:event_showAllBTNActionPerformed
 
+    //sreach by material button
     private void materialSearchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_materialSearchBTNActionPerformed
         // TODO add your handling code here:
         String search = searchMaterialTF.getText().trim();
         if(search.isEmpty()){
-            loadRecords(manager.showAll());
+            loadRecords(manager.getRecords());
         }else{
             loadRecords(manager.searchByMaterial(search));
         }
     }//GEN-LAST:event_materialSearchBTNActionPerformed
+
+    //material textfield
+    private void searchMaterialTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchMaterialTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchMaterialTFActionPerformed
 
     /**
      * @param args the command line arguments
@@ -307,14 +307,12 @@ public class SearchManageForm extends javax.swing.JFrame implements Serializable
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBTN;
+    private javax.swing.JScrollPane displayPane;
     private javax.swing.JTextArea displayTA;
     private javax.swing.JPanel footerPL;
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
     private javax.swing.JButton materialDeleteBTN;
     private javax.swing.JButton materialSearchBTN;
     private javax.swing.JLabel searchMaterialBL;

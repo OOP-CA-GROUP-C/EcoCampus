@@ -2,16 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package recycling;
+package recycling_Shan_Narayanan_Sivakumar;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializable{
+public class RecyclingSummaryForm extends javax.swing.JFrame{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RecyclingSummaryForm.class.getName());
     private RecyclingManager manager;
@@ -19,6 +18,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
     /**
      * Creates new form RecyclingSummaryForm
      */
+    //constructor
     public RecyclingSummaryForm() {
         initComponents();
         manager = new RecyclingManager();
@@ -42,14 +42,14 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         summaryTable = new javax.swing.JTable();
         footerPL1 = new javax.swing.JPanel();
         backBTN = new javax.swing.JButton();
-        jPanel6 = new javax.swing.JPanel();
+        totalPointsPane = new javax.swing.JPanel();
         pointsLBL = new javax.swing.JLabel();
         totalPointsLBL = new javax.swing.JLabel();
         ptsLBL = new javax.swing.JLabel();
-        jPanel7 = new javax.swing.JPanel();
+        totalEntriesPane = new javax.swing.JPanel();
         entriesLBL = new javax.swing.JLabel();
         totalEntriesLBL = new javax.swing.JLabel();
-        jPanel8 = new javax.swing.JPanel();
+        totalWeightPane = new javax.swing.JPanel();
         weightLBL = new javax.swing.JLabel();
         kgLBL = new javax.swing.JLabel();
         totalWeightLBL = new javax.swing.JLabel();
@@ -127,8 +127,8 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
                 .addGap(18, 18, 18))
         );
 
-        jPanel6.setBackground(new java.awt.Color(231, 230, 230));
-        jPanel6.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        totalPointsPane.setBackground(new java.awt.Color(231, 230, 230));
+        totalPointsPane.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
         pointsLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         pointsLBL.setText("Total Points");
@@ -139,35 +139,35 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         ptsLBL.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         ptsLBL.setText("Pts");
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
+        javax.swing.GroupLayout totalPointsPaneLayout = new javax.swing.GroupLayout(totalPointsPane);
+        totalPointsPane.setLayout(totalPointsPaneLayout);
+        totalPointsPaneLayout.setHorizontalGroup(
+            totalPointsPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalPointsPaneLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addComponent(pointsLBL)
                 .addContainerGap(24, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, totalPointsPaneLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(totalPointsLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ptsLBL)
                 .addGap(19, 19, 19))
         );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
+        totalPointsPaneLayout.setVerticalGroup(
+            totalPointsPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalPointsPaneLayout.createSequentialGroup()
                 .addContainerGap(16, Short.MAX_VALUE)
                 .addComponent(pointsLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(totalPointsPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(ptsLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(totalPointsLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
-        jPanel7.setBackground(new java.awt.Color(231, 230, 230));
-        jPanel7.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        totalEntriesPane.setBackground(new java.awt.Color(231, 230, 230));
+        totalEntriesPane.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
         entriesLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         entriesLBL.setText("Total Entries");
@@ -175,23 +175,23 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         totalEntriesLBL.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         totalEntriesLBL.setText("---");
 
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel7Layout.createSequentialGroup()
+        javax.swing.GroupLayout totalEntriesPaneLayout = new javax.swing.GroupLayout(totalEntriesPane);
+        totalEntriesPane.setLayout(totalEntriesPaneLayout);
+        totalEntriesPaneLayout.setHorizontalGroup(
+            totalEntriesPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalEntriesPaneLayout.createSequentialGroup()
+                .addGroup(totalEntriesPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(totalEntriesPaneLayout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addComponent(entriesLBL))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addGap(45, 45, 45)
+                    .addGroup(totalEntriesPaneLayout.createSequentialGroup()
+                        .addGap(44, 44, 44)
                         .addComponent(totalEntriesLBL)))
                 .addContainerGap(24, Short.MAX_VALUE))
         );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
+        totalEntriesPaneLayout.setVerticalGroup(
+            totalEntriesPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalEntriesPaneLayout.createSequentialGroup()
                 .addContainerGap(16, Short.MAX_VALUE)
                 .addComponent(entriesLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -199,8 +199,8 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
                 .addContainerGap())
         );
 
-        jPanel8.setBackground(new java.awt.Color(231, 230, 230));
-        jPanel8.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        totalWeightPane.setBackground(new java.awt.Color(231, 230, 230));
+        totalWeightPane.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
 
         weightLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         weightLBL.setText("Total weight");
@@ -211,29 +211,29 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         totalWeightLBL.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         totalWeightLBL.setText("---");
 
-        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
-        jPanel8.setLayout(jPanel8Layout);
-        jPanel8Layout.setHorizontalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        javax.swing.GroupLayout totalWeightPaneLayout = new javax.swing.GroupLayout(totalWeightPane);
+        totalWeightPane.setLayout(totalWeightPaneLayout);
+        totalWeightPaneLayout.setHorizontalGroup(
+            totalWeightPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalWeightPaneLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(totalWeightPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(weightLBL)
-                    .addGroup(jPanel8Layout.createSequentialGroup()
+                    .addGroup(totalWeightPaneLayout.createSequentialGroup()
                         .addComponent(totalWeightLBL)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(kgLBL)))
                 .addContainerGap(24, Short.MAX_VALUE))
         );
-        jPanel8Layout.setVerticalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
+        totalWeightPaneLayout.setVerticalGroup(
+            totalWeightPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(totalWeightPaneLayout.createSequentialGroup()
                 .addContainerGap(16, Short.MAX_VALUE)
                 .addComponent(weightLBL)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(totalWeightPaneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(kgLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, totalWeightPaneLayout.createSequentialGroup()
                         .addComponent(totalWeightLBL, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap())))
         );
@@ -248,11 +248,11 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(summaryTB)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(totalWeightPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(62, 62, 62)
-                        .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(totalPointsPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(totalEntriesPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(47, 47, 47))
             .addComponent(footerPL1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
@@ -262,9 +262,9 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
                 .addComponent(headerPL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(totalPointsPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(totalWeightPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(totalEntriesPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
                 .addComponent(summaryTB, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(46, 46, 46)
@@ -274,6 +274,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
+    //loading summary
     private void loadSummary(){
         double plasticWeight = 0;
         double plasticPoints = 0;
@@ -326,8 +327,8 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         summaryTable.setValueAt(totalWeight, 3, 2);
         summaryTable.setValueAt(totalPoints, 3, 3);
         
-        String totalWeightTxt = String.valueOf(totalWeight);
-        String totalPointsTxt = String.valueOf(totalPoints);
+        String totalWeightTxt = String.valueOf(String.format("%.2f",totalWeight));
+        String totalPointsTxt = String.valueOf(String.format("%.2f",totalPoints));
         String totalCountTxt = String.valueOf(totalCount);
         
         totalWeightLBL.setText(totalWeightTxt);
@@ -336,6 +337,7 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
         
     }
     
+    //back button/
     private void backBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTNActionPerformed
         // TODO add your handling code here:
         new RecyclingMenu().setVisible(true);
@@ -374,17 +376,17 @@ public class RecyclingSummaryForm extends javax.swing.JFrame implements Serializ
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
     private javax.swing.JLabel kgLBL;
     private javax.swing.JLabel pointsLBL;
     private javax.swing.JLabel ptsLBL;
     private javax.swing.JScrollPane summaryTB;
     private javax.swing.JTable summaryTable;
     private javax.swing.JLabel totalEntriesLBL;
+    private javax.swing.JPanel totalEntriesPane;
     private javax.swing.JLabel totalPointsLBL;
+    private javax.swing.JPanel totalPointsPane;
     private javax.swing.JLabel totalWeightLBL;
+    private javax.swing.JPanel totalWeightPane;
     private javax.swing.JLabel weightLBL;
     // End of variables declaration//GEN-END:variables
 }

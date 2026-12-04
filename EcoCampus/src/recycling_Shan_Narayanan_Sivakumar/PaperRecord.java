@@ -2,18 +2,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycling;
-
-import java.io.Serializable;
+package recycling_Shan_Narayanan_Sivakumar;
 
 /**
  *
  * @author Shan Narayanan
  */
-public class PaperRecord extends RecyclingRecord implements Serializable{
+public class PaperRecord extends RecyclingRecord implements RecyclingOperations{
+    //declare variables
     private double pointsPerKg, points;
     private String material;
-
+    
+    //default constructor
+    public PaperRecord() {
+        pointsPerKg = 7.0;
+        material = "Paper";
+    }
+    
+    //overloaded constructor
     public PaperRecord(int id, String date, double weightKg) {
         super(id, date, weightKg);
         pointsPerKg = 7.0;
@@ -21,11 +27,15 @@ public class PaperRecord extends RecyclingRecord implements Serializable{
         material = "Paper";
     }
 
-    public PaperRecord() {
-        pointsPerKg = 7.0;
-        material = "Paper";
+    //full constructor
+    public PaperRecord(double pointsPerKg, double points, String material, int id, String date, double weightKg) {
+        super(id, date, weightKg);
+        this.pointsPerKg = pointsPerKg;
+        this.points = points;
+        this.material = material;
     }
 
+    //override methods
     @Override
     public String getMaterial() {
         return material;

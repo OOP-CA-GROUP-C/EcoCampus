@@ -2,30 +2,35 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package recycling;
+package recycling_Shan_Narayanan_Sivakumar;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 /**
  *
  * @author Shan Narayanan
  */
 public abstract class RecyclingRecord implements RecyclingOperations, Serializable{
+    //declaring variables
     protected int id;
     protected String date;
     protected double weightKg;
 
+    //overloaded constructor
     public RecyclingRecord(int id, String date, double weightKg) {
         this.id = id;
         this.date = date;
         this.weightKg = weightKg;
-        this.date = java.time.LocalDate.now().toString();
+        this.date = LocalDate.now().toString();
     }
 
+    //default constructor
     public RecyclingRecord() {
         this.date = java.time.LocalDate.now().toString();
     }
 
+    //set methods
     public void setId(int id) {
         this.id = id;
     }
@@ -43,6 +48,7 @@ public abstract class RecyclingRecord implements RecyclingOperations, Serializab
         this.weightKg = weightKg;
     }
 
+    //get methods
     public int getId() {
         return id;
     }
@@ -55,10 +61,14 @@ public abstract class RecyclingRecord implements RecyclingOperations, Serializab
         return weightKg;
     }
     
+    //abstract methods
+    @Override
     public abstract double computePoints();
     
+    @Override
     public abstract String getMaterial();
     
+    //print details method
     public String printDetails(){
         return "Id: " + id + " | Date: " + date + " | Weight: " + weightKg + "kg";
     }
