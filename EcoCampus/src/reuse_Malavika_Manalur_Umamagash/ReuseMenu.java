@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package reuse;
+package reuse_Malavika_Manalur_Umamagash;
 
 import main.MainMenu;
 
 /**
  *
- * @author Malavika Manalur Umamagash
+ * @author malavikaumamagash
  */
 public class ReuseMenu extends javax.swing.JFrame {
     
@@ -19,6 +19,7 @@ public class ReuseMenu extends javax.swing.JFrame {
      */
     public ReuseMenu() {
         initComponents();
+        ReuseManager.readFile();
     }
 
     /**
@@ -36,6 +37,7 @@ public class ReuseMenu extends javax.swing.JFrame {
         headerPL = new javax.swing.JPanel();
         headingLBL = new javax.swing.JLabel();
         defineHeaderBL = new javax.swing.JLabel();
+        reuseSummary = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -79,7 +81,7 @@ public class ReuseMenu extends javax.swing.JFrame {
                     .addGroup(headerPLLayout.createSequentialGroup()
                         .addGap(236, 236, 236)
                         .addComponent(headingLBL)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(226, Short.MAX_VALUE))
         );
         headerPLLayout.setVerticalGroup(
             headerPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -91,18 +93,25 @@ public class ReuseMenu extends javax.swing.JFrame {
                 .addGap(12, 12, 12))
         );
 
+        reuseSummary.setBackground(new java.awt.Color(0, 153, 51));
+        reuseSummary.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        reuseSummary.setForeground(new java.awt.Color(255, 255, 255));
+        reuseSummary.setText("Reuse Statistic summary");
+        reuseSummary.addActionListener(this::reuseSummaryActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(headerPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(217, 217, 217)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(itemListBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(addItemBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(exitMainMenuBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(214, Short.MAX_VALUE))
-            .addComponent(headerPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(exitMainMenuBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 209, Short.MAX_VALUE)
+                    .addComponent(reuseSummary, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -112,9 +121,11 @@ public class ReuseMenu extends javax.swing.JFrame {
                 .addComponent(addItemBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33)
                 .addComponent(itemListBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
+                .addGap(33, 33, 33)
+                .addComponent(reuseSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
                 .addComponent(exitMainMenuBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 86, Short.MAX_VALUE))
+                .addGap(19, 19, 19))
         );
 
         pack();
@@ -124,6 +135,7 @@ public class ReuseMenu extends javax.swing.JFrame {
         // TODO add your handling code here:
         new AddItemForm().setVisible(true);
         this.dispose();
+        
     }//GEN-LAST:event_addItemBTNActionPerformed
 
     private void itemListBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemListBTNActionPerformed
@@ -137,6 +149,12 @@ public class ReuseMenu extends javax.swing.JFrame {
         new MainMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_exitMainMenuBTNActionPerformed
+
+    private void reuseSummaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reuseSummaryActionPerformed
+        new ReuseSummaryForm().setVisible(true);
+        this.dispose();
+        
+    }//GEN-LAST:event_reuseSummaryActionPerformed
 
     /**
      * @param args the command line arguments
@@ -170,5 +188,6 @@ public class ReuseMenu extends javax.swing.JFrame {
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JButton itemListBTN;
+    private javax.swing.JButton reuseSummary;
     // End of variables declaration//GEN-END:variables
 }

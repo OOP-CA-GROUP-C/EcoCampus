@@ -2,13 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package reuse;
+package reuse_Malavika_Manalur_Umamagash;
 
-import reuse.ReuseMenu;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 /**
  *
- * @author Malavika Manalur Umamagash
+ * @author malavikaumamagash
  */
 public class ItemListForm extends javax.swing.JFrame {
     
@@ -17,8 +18,10 @@ public class ItemListForm extends javax.swing.JFrame {
     /**
      * Creates new form ItemListForm
      */
+    //default constructor
     public ItemListForm() {
         initComponents();
+        itemTA.setText(ReuseManager.displayItems());
     }
 
     /**
@@ -38,14 +41,11 @@ public class ItemListForm extends javax.swing.JFrame {
         searchCB = new javax.swing.JComboBox<>();
         searchBTN = new javax.swing.JButton();
         showAllBTN = new javax.swing.JButton();
-        showContactBTN = new javax.swing.JButton();
-        markUnavailableBTN = new javax.swing.JButton();
+        deleteBTN = new javax.swing.JButton();
         backBTN = new javax.swing.JButton();
+        claimBTN = new javax.swing.JButton();
         itemSP = new javax.swing.JScrollPane();
-        itemTable = new javax.swing.JTable();
-        extraDetailsPL = new javax.swing.JPanel();
-        itemDetailsLBL = new javax.swing.JLabel();
-        detailsHintLBL = new javax.swing.JLabel();
+        itemTA = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -85,33 +85,37 @@ public class ItemListForm extends javax.swing.JFrame {
         filterLBL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         filterLBL.setText("Filter by Category");
 
-        searchCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Textbook", "Novel", "Jacket", "Footwear" }));
+        searchCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None selected", "Books", "Textbooks", "Novels", "Clothes", "Jackets", "Footwears" }));
 
         searchBTN.setBackground(new java.awt.Color(27, 94, 32));
         searchBTN.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         searchBTN.setForeground(new java.awt.Color(255, 255, 255));
         searchBTN.setText("Search");
+        searchBTN.addActionListener(this::searchBTNActionPerformed);
 
         showAllBTN.setBackground(new java.awt.Color(27, 94, 32));
         showAllBTN.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         showAllBTN.setForeground(new java.awt.Color(255, 255, 255));
         showAllBTN.setText("Show All");
+        showAllBTN.addActionListener(this::showAllBTNActionPerformed);
 
-        showContactBTN.setBackground(new java.awt.Color(27, 94, 32));
-        showContactBTN.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        showContactBTN.setForeground(new java.awt.Color(255, 255, 255));
-        showContactBTN.setText("Show Contact Info");
-
-        markUnavailableBTN.setBackground(new java.awt.Color(0, 153, 153));
-        markUnavailableBTN.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        markUnavailableBTN.setForeground(new java.awt.Color(255, 255, 255));
-        markUnavailableBTN.setText("Mark Unavailable");
+        deleteBTN.setBackground(new java.awt.Color(0, 153, 153));
+        deleteBTN.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        deleteBTN.setForeground(new java.awt.Color(255, 255, 255));
+        deleteBTN.setText("Delete");
+        deleteBTN.addActionListener(this::deleteBTNActionPerformed);
 
         backBTN.setBackground(new java.awt.Color(100, 100, 100));
         backBTN.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         backBTN.setForeground(new java.awt.Color(255, 255, 255));
         backBTN.setText("Back");
         backBTN.addActionListener(this::backBTNActionPerformed);
+
+        claimBTN.setBackground(new java.awt.Color(27, 94, 32));
+        claimBTN.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        claimBTN.setForeground(new java.awt.Color(255, 255, 255));
+        claimBTN.setText("Claim Item");
+        claimBTN.addActionListener(this::claimBTNActionPerformed);
 
         javax.swing.GroupLayout sidebarPLLayout = new javax.swing.GroupLayout(sidebarPL);
         sidebarPL.setLayout(sidebarPLLayout);
@@ -120,12 +124,14 @@ public class ItemListForm extends javax.swing.JFrame {
             .addGroup(sidebarPLLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(sidebarPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(filterLBL)
+                    .addComponent(claimBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(sidebarPLLayout.createSequentialGroup()
+                        .addComponent(filterLBL)
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(searchCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(searchBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(showAllBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(showContactBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 178, Short.MAX_VALUE)
-                    .addComponent(markUnavailableBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(deleteBTN, javax.swing.GroupLayout.DEFAULT_SIZE, 178, Short.MAX_VALUE)
                     .addComponent(backBTN, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -138,93 +144,21 @@ public class ItemListForm extends javax.swing.JFrame {
                 .addComponent(searchCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
                 .addComponent(searchBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(showAllBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
-                .addComponent(showContactBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(markUnavailableBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(claimBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
+                .addComponent(deleteBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(backBTN, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        itemTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "ID", "Title", "Category", "Condition", "Status"
-            }
-        ) {
-            Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
-            }
-        });
-        itemSP.setViewportView(itemTable);
-
-        extraDetailsPL.setBackground(new java.awt.Color(234, 236, 234));
-        extraDetailsPL.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-
-        itemDetailsLBL.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        itemDetailsLBL.setText("Item Details");
-
-        detailsHintLBL.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
-        detailsHintLBL.setText("Select an item to see its details");
-
-        javax.swing.GroupLayout extraDetailsPLLayout = new javax.swing.GroupLayout(extraDetailsPL);
-        extraDetailsPL.setLayout(extraDetailsPLLayout);
-        extraDetailsPLLayout.setHorizontalGroup(
-            extraDetailsPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(extraDetailsPLLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(extraDetailsPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(itemDetailsLBL)
-                    .addComponent(detailsHintLBL))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        extraDetailsPLLayout.setVerticalGroup(
-            extraDetailsPLLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(extraDetailsPLLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(itemDetailsLBL)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(detailsHintLBL)
-                .addContainerGap())
-        );
+        itemTA.setEditable(false);
+        itemTA.setColumns(20);
+        itemTA.setRows(5);
+        itemSP.setViewportView(itemTA);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -234,9 +168,7 @@ public class ItemListForm extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(sidebarPL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(itemSP, javax.swing.GroupLayout.DEFAULT_SIZE, 428, Short.MAX_VALUE)
-                    .addComponent(extraDetailsPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(itemSP, javax.swing.GroupLayout.DEFAULT_SIZE, 403, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -247,9 +179,7 @@ public class ItemListForm extends javax.swing.JFrame {
                     .addComponent(sidebarPL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(16, 16, 16)
-                        .addComponent(itemSP, javax.swing.GroupLayout.DEFAULT_SIZE, 266, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(extraDetailsPL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(itemSP)
                         .addContainerGap())))
         );
 
@@ -261,6 +191,91 @@ public class ItemListForm extends javax.swing.JFrame {
         new ReuseMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backBTNActionPerformed
+
+    private void searchBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBTNActionPerformed
+
+        String category = searchCB.getSelectedItem().toString();
+        //adding the results to the results arraylist by calling the method and passing the variable category
+        ArrayList<ReuseItem> results = new ArrayList<>();
+        //I used addAll here as i need to transfer the search ArrayList to results ArrayList
+        results.addAll(ReuseManager.searchItem(category));
+        
+        String display = "";
+        
+        for(ReuseItem item: results){
+            display = display+ " ID: "+item.getId()+" | Title: "+item.getTitle()+" | Condition: "+item.getCondition()+" |Details: "+item.getDetails()+"\n";
+        }
+        
+        //setting to display the text
+        itemTA.setText(display);
+        
+        
+        
+        
+    }//GEN-LAST:event_searchBTNActionPerformed
+
+    private void showAllBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_showAllBTNActionPerformed
+        
+        String t = ReuseManager.displayItems();
+        //setting to the textarea
+        itemTA.setText(t);
+                
+    }//GEN-LAST:event_showAllBTNActionPerformed
+
+    private void deleteBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBTNActionPerformed
+        
+        String input = JOptionPane.showInputDialog(null, "Enter the ID in numbers which need to be deleted");
+        //checking if the value is null and displaying a errror message
+        if(input == null){
+            return;
+        }
+        
+        try{
+            int delete  = Integer.parseInt(input.trim());
+            ReuseManager.deleteItems(delete);
+            itemTA.setText(ReuseManager.displayItems());
+            
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null,"Please enter a valid ID");
+            
+        } 
+        
+    }//GEN-LAST:event_deleteBTNActionPerformed
+
+    private void claimBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimBTNActionPerformed
+        
+        String num = JOptionPane.showInputDialog(null,"Please enter the ID of the item which you need to claim:");
+        //checking for null values and empty values and validating for name and number 
+        if(num == null){
+            return;
+        }
+            
+        if((num.trim()).equals("")){
+            JOptionPane.showMessageDialog(null,"Please enter a ID to claim it");
+            return;
+        }
+        
+        String name = JOptionPane.showInputDialog(null,"Please enter your name:");
+        
+        if(name == null){
+            return;
+        }
+        
+        if((name.trim()).equals("")){
+            JOptionPane.showMessageDialog(null,"Please enter your name");
+            return;
+        }
+        
+        try{
+            int claimId = Integer.parseInt(num.trim());
+            JOptionPane.showMessageDialog(null,ReuseManager.claimedBy(claimId, name));
+            itemTA.setText(ReuseManager.displayItems());
+            
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null,"Please enter a valid ID");
+            System.out.println(e);
+        }
+    }//GEN-LAST:event_claimBTNActionPerformed
 
     /**
      * @param args the command line arguments
@@ -289,20 +304,17 @@ public class ItemListForm extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBTN;
-    private javax.swing.JLabel detailsHintLBL;
-    private javax.swing.JPanel extraDetailsPL;
+    private javax.swing.JButton claimBTN;
+    private javax.swing.JButton deleteBTN;
     private javax.swing.JLabel filterLBL;
     private javax.swing.JPanel headerPL;
     private javax.swing.JLabel headingLBL;
     private javax.swing.JLabel headingLBL1;
-    private javax.swing.JLabel itemDetailsLBL;
     private javax.swing.JScrollPane itemSP;
-    private javax.swing.JTable itemTable;
-    private javax.swing.JButton markUnavailableBTN;
+    private javax.swing.JTextArea itemTA;
     private javax.swing.JButton searchBTN;
     private javax.swing.JComboBox<String> searchCB;
     private javax.swing.JButton showAllBTN;
-    private javax.swing.JButton showContactBTN;
     private javax.swing.JPanel sidebarPL;
     // End of variables declaration//GEN-END:variables
 }

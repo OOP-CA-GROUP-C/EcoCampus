@@ -1,23 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
-  <NonVisualComponents>
-    <Container class="javax.swing.JScrollPane" name="jScrollPane2">
-      <AuxValues>
-        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
-      </AuxValues>
-
-      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
-      <SubComponents>
-        <Component class="javax.swing.JTextArea" name="jTextArea1">
-          <Properties>
-            <Property name="columns" type="int" value="20"/>
-            <Property name="rows" type="int" value="5"/>
-          </Properties>
-        </Component>
-      </SubComponents>
-    </Container>
-  </NonVisualComponents>
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -42,10 +25,10 @@
       <Group type="103" groupAlignment="0" attributes="0">
           <Component id="headerPL" alignment="1" max="32767" attributes="0"/>
           <Group type="102" alignment="1" attributes="0">
-              <EmptySpace pref="45" max="32767" attributes="0"/>
+              <EmptySpace pref="37" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
+                      <Component id="clothesTypeLBL" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="clothesTypeCB" min="-2" pref="145" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
@@ -59,13 +42,6 @@
                   </Group>
               </Group>
           </Group>
-          <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="220" max="-2" attributes="0"/>
-                  <Component id="jComboBox3" min="-2" pref="199" max="-2" attributes="0"/>
-                  <EmptySpace pref="221" max="32767" attributes="0"/>
-              </Group>
-          </Group>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
@@ -74,27 +50,20 @@
               <Component id="headerPL" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="clothesTypeLBL" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="clothesTypeCB" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="7" max="-2" attributes="0"/>
               <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="0" pref="13" max="32767" attributes="0"/>
-          </Group>
-          <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="204" max="-2" attributes="0"/>
-                  <Component id="jComboBox3" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace pref="204" max="32767" attributes="0"/>
-              </Group>
+              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Component class="javax.swing.JLabel" name="jLabel1">
+    <Component class="javax.swing.JLabel" name="clothesTypeLBL">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="16" style="1"/>
@@ -124,42 +93,39 @@
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="1" attributes="0">
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Component id="titleLB" min="-2" pref="48" max="-2" attributes="0"/>
-                                          <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Component id="brandLBL" min="-2" pref="54" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                      </Group>
-                                  </Group>
+                                  <EmptySpace min="-2" pref="13" max="-2" attributes="0"/>
+                                  <Component id="titleLBL" min="-2" pref="48" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="5" max="-2" attributes="0"/>
                               </Group>
-                              <Group type="102" alignment="0" attributes="0">
+                              <Group type="102" attributes="0">
                                   <EmptySpace min="-2" pref="79" max="-2" attributes="0"/>
-                                  <Component id="conditionLBL" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="shoeSizeLBL" alignment="1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="fTypeLBL" alignment="1" min="-2" pref="54" max="-2" attributes="0"/>
+                                      <Component id="sizeLBL" alignment="1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="conditionLBL" alignment="1" min="-2" pref="82" max="-2" attributes="0"/>
+                                      <Component id="contactLBL" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               </Group>
                           </Group>
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="conditionCB" min="-2" pref="199" max="-2" attributes="0"/>
-                              <Component id="titleTF" min="-2" pref="199" max="-2" attributes="0"/>
-                              <Component id="brandTF" min="-2" pref="199" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <Component id="conditionCB" pref="199" max="32767" attributes="0"/>
+                              <Component id="sizeCB" pref="199" max="32767" attributes="0"/>
+                              <Component id="shoeSizeTF" alignment="0" max="32767" attributes="0"/>
+                              <Component id="titleTF" alignment="0" max="32767" attributes="0"/>
+                              <Component id="fTypeTF" alignment="0" max="32767" attributes="0"/>
+                              <Component id="contactTF" alignment="0" max="32767" attributes="0"/>
                           </Group>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="-2" pref="123" max="-2" attributes="0"/>
-                          <Component id="sizeLBL" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="hoodedCHB" min="-2" max="-2" attributes="0"/>
-                              <Component id="sizeCB" min="-2" pref="199" max="-2" attributes="0"/>
-                              <Component id="waterproofCHB" alignment="0" min="-2" max="-2" attributes="0"/>
-                          </Group>
+                          <EmptySpace min="-2" pref="167" max="-2" attributes="0"/>
+                          <Component id="waterproofCHB" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                          <Component id="hoodedCHB" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace pref="195" max="32767" attributes="0"/>
+                  <EmptySpace pref="201" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -168,35 +134,46 @@
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="titleLB" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="titleLBL" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="titleTF" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="conditionCB" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="contactLBL" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="contactTF" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="conditionLBL" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="conditionCB" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="brandLBL" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="brandTF" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="sizeLBL" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="sizeLBL" alignment="3" min="-2" pref="17" max="-2" attributes="0"/>
                       <Component id="sizeCB" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Component id="hoodedCHB" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Component id="waterproofCHB" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="1" attributes="0">
+                      <Component id="shoeSizeLBL" min="-2" max="-2" attributes="0"/>
+                      <Component id="shoeSizeTF" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="1" attributes="0">
+                      <Component id="fTypeLBL" min="-2" max="-2" attributes="0"/>
+                      <Component id="fTypeTF" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="waterproofCHB" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="hoodedCHB" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
                   <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JLabel" name="titleLB">
+        <Component class="javax.swing.JLabel" name="titleLBL">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
@@ -212,40 +189,22 @@
             <Property name="text" type="java.lang.String" value="size:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="brandLBL">
+        <Component class="javax.swing.JLabel" name="fTypeLBL">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI" size="14" style="1"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Brand:"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JLabel" name="titleTF">
-          <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="e.g. running shoes"/>
-            <Property name="opaque" type="boolean" value="true"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JLabel" name="brandTF">
-          <Properties>
-            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="ff" green="ff" red="ff" type="rgb"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="e.g. puma"/>
-            <Property name="opaque" type="boolean" value="true"/>
+            <Property name="text" type="java.lang.String" value="Type:"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JComboBox" name="conditionCB">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
               <StringArray count="4">
-                <StringItem index="0" value="new"/>
-                <StringItem index="1" value="good"/>
-                <StringItem index="2" value="poor"/>
-                <StringItem index="3" value=" "/>
+                <StringItem index="0" value="New"/>
+                <StringItem index="1" value="Good"/>
+                <StringItem index="2" value="Slightly damaged"/>
+                <StringItem index="3" value="Poor"/>
               </StringArray>
             </Property>
           </Properties>
@@ -267,13 +226,14 @@
         <Component class="javax.swing.JComboBox" name="sizeCB">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="6">
-                <StringItem index="0" value="M"/>
-                <StringItem index="1" value="L"/>
-                <StringItem index="2" value="XL"/>
-                <StringItem index="3" value="S"/>
-                <StringItem index="4" value="XS"/>
-                <StringItem index="5" value=" "/>
+              <StringArray count="7">
+                <StringItem index="0" value="None selected"/>
+                <StringItem index="1" value="XS"/>
+                <StringItem index="2" value="S"/>
+                <StringItem index="3" value="M"/>
+                <StringItem index="4" value="L"/>
+                <StringItem index="5" value="XL"/>
+                <StringItem index="6" value="XXL"/>
               </StringArray>
             </Property>
           </Properties>
@@ -292,6 +252,43 @@
         <Component class="javax.swing.JCheckBox" name="waterproofCHB">
           <Properties>
             <Property name="text" type="java.lang.String" value="WaterProof"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="shoeSizeLBL">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="1"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="   Shoe Size:"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="shoeSizeTF">
+          <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="e.g. 7"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="titleTF">
+          <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="e.g. running shoes"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="fTypeTF">
+          <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="e.g Shoe, Sandals, Heels, flip-flops"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="contactLBL">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Helvetica Neue" size="14" style="1"/>
+            </Property>
+            <Property name="text" type="java.lang.String" value="Contact"/>
+            <Property name="toolTipText" type="java.lang.String" value="e.g x@gmail.com"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JTextField" name="contactTF">
+          <Properties>
+            <Property name="toolTipText" type="java.lang.String" value="e.g x@gmail.com"/>
           </Properties>
         </Component>
       </SubComponents>
@@ -352,6 +349,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Save Item"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="saveListingBTNActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="clearFormBTN">
           <Properties>
@@ -446,35 +446,20 @@
         </Component>
       </SubComponents>
     </Container>
-    <Component class="javax.swing.JComboBox" name="jComboBox3">
+    <Component class="javax.swing.JComboBox" name="clothesTypeCB">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="6">
-            <StringItem index="0" value="M"/>
-            <StringItem index="1" value="L"/>
-            <StringItem index="2" value="XL"/>
-            <StringItem index="3" value="S"/>
-            <StringItem index="4" value="XS"/>
-            <StringItem index="5" value=" "/>
+          <StringArray count="4">
+            <StringItem index="0" value="None selected"/>
+            <StringItem index="1" value="Clothes"/>
+            <StringItem index="2" value="Jacket"/>
+            <StringItem index="3" value="Footwear"/>
           </StringArray>
         </Property>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jComboBox3ActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="clothesTypeCBActionPerformed"/>
       </Events>
-      <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-      </AuxValues>
-    </Component>
-    <Component class="javax.swing.JComboBox" name="clothesTypeCB">
-      <Properties>
-        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="2">
-            <StringItem index="0" value="shoes"/>
-            <StringItem index="1" value="clothes"/>
-          </StringArray>
-        </Property>
-      </Properties>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
