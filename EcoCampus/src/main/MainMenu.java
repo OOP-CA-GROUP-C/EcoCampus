@@ -5,7 +5,7 @@
 package main;
 
 import recycling_Shan_Narayanan_Sivakumar.RecyclingMenu;
-import reuse.ReuseMenu;
+import reuse_Malavika_Manalur_Umamagash.ReuseMenu;
 import surplus.SurplusMenu;
 
 /**
