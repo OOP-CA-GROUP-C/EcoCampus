@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package surplus;
+package surplus_Utkarsh_Mishra;
 
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -64,7 +64,6 @@ public class SurplusMarketForm extends javax.swing.JFrame {
         marketPlaceTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(640, 430));
 
         headerPL.setBackground(new java.awt.Color(27, 94, 32));
 
